@@ -15,6 +15,8 @@ Read [Welcome](01-welcome.md) and [Getting Started](02-getting-started.md) first
 
 Use the search box and the sidebar, or the Previous / Index / Next links at the end of each chapter.
 
+The tutorial videos have started. Watch them in [Welcome: Tutorial videos](01-welcome.md#tutorial-videos).
+
 ## Table of contents
 
 1. [Welcome](01-welcome.md) — what Larry Seyer Drums is, and what this beta includes

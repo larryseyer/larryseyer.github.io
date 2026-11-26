@@ -34,6 +34,15 @@ DEFAULT_SRC = os.path.join(HERE, 'content')
 DEFAULT_OUT = os.path.join(REPO, 'pages', 'projects', 'larry-seyer-drums-manual')
 HASHES_PATH = os.path.join(HERE, 'banned_hashes.json')
 SITE = 'https://larryseyer.com'
+
+# Tutorial video playlists on YouTube, one per device setting. Paste the
+# playlist ID (the part after "list=" in the playlist link). An empty string
+# shows a "coming soon" note for that device instead of a player.
+TUTORIAL_PLAYLISTS = {
+    'mac': 'PLOWvwOadf9-8',   # Larry Seyer Drums Tutorial (Mac & iPad)
+    'iphone': '',             # not created yet
+}
+TUTORIAL_MARKER = '{{tutorial-videos}}'
 URL_BASE = SITE + '/pages/projects/larry-seyer-drums-manual'
 IMG = SITE + '/images/projects/larry-seyer-drums-logo-black-1200.png?v=20261109'
 TOUCH = '../../../images/projects/larry-seyer-drums-touch-icon.png?v=20261109'
@@ -411,6 +420,11 @@ def convert_blocks(text: str, refs: dict, slugs_by_file: dict, used_ids: set,
             i += 1
             continue
 
+        if stripped == TUTORIAL_MARKER:
+            out.extend(tutorial_video_blocks())
+            i += 1
+            continue
+
         dm = re.match(r'^:::\s*(iphone|mac)\s*$', stripped, re.I)
         if dm:
             kind = dm.group(1).lower()
@@ -495,12 +509,52 @@ def convert_blocks(text: str, refs: dict, slugs_by_file: dict, used_ids: set,
 DEVICE_BLOCK_START = '<div class="manual-device-block"'
 
 
+def playlist_url(list_id: str) -> str:
+    return 'https://www.youtube.com/playlist?list=' + list_id
+
+
+def tutorial_video_blocks() -> list:
+    """The tutorial playlist for each device setting, as a pair of device
+    blocks, so the device switches swap them like the pictures."""
+    names = {'mac': 'Mac &amp; iPad', 'iphone': 'iPhone'}
+    labels = {'mac': 'On Mac and iPad', 'iphone': 'On iPhone'}
+    blocks = []
+    for kind in ('mac', 'iphone'):
+        list_id = TUTORIAL_PLAYLISTS.get(kind, '').strip()
+        if list_id:
+            inner = (
+                '<div class="manual-video">'
+                '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=%s" '
+                'title="Larry Seyer Drums tutorial videos (%s)" loading="lazy" '
+                'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; '
+                'picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" '
+                'allowfullscreen></iframe></div>'
+                '<p class="manual-video-link"><a href="%s" target="_blank" rel="noopener">'
+                'Watch the %s tutorial videos on YouTube</a></p>'
+                % (html.escape(list_id), names[kind], html.escape(playlist_url(list_id)), names[kind])
+            )
+        else:
+            other = TUTORIAL_PLAYLISTS.get('mac' if kind == 'iphone' else 'iphone', '').strip()
+            inner = '<p class="manual-video-soon">The %s tutorial videos are coming soon.' % names[kind]
+            if other:
+                other_name = names['mac' if kind == 'iphone' else 'iphone']
+                inner += (' Until then, the <a href="%s" target="_blank" rel="noopener">%s '
+                          'tutorial videos</a> are a good place to start.'
+                          % (html.escape(playlist_url(other)), other_name))
+            inner += '</p>'
+        blocks.append(
+            '<div class="manual-device-block" data-device="%s">'
+            '<p class="manual-device-label">%s</p>%s</div>' % (kind, labels[kind], inner)
+        )
+    return blocks
+
+
 def picture_switch_html() -> str:
     # The small switch that sits above a device-specific picture. It is the
     # same control as the chapter switch, so manual.js keeps them all linked.
     return (
         '<div class="manual-device-switch manual-device-switch--inline" role="group" '
-        'aria-label="Show this picture for">'
+        'aria-label="Show this for">'
         '<button type="button" class="manual-device-switch__btn" data-device="iphone" '
         'aria-pressed="false">iPhone</button>'
         '<button type="button" class="manual-device-switch__btn" data-device="mac" '
@@ -518,7 +572,7 @@ def group_device_blocks(out: list) -> list:
     def flush():
         if not run:
             return
-        if any('<img' in item for item in run):
+        if any('<img' in item or 'manual-video' in item for item in run):
             grouped.append('<div class="manual-device-group">' + picture_switch_html()
                            + '\n' + '\n'.join(run) + '\n</div>')
         else:
@@ -1176,6 +1230,9 @@ def self_test() -> list:
         errors.append('self-test: device blocks missing: ' + dhtml[:500])
     if dhtml.count('manual-device-group') != 1 or 'manual-device-switch--inline' not in dhtml:
         errors.append('self-test: picture switch missing above the device pair')
+    vids = convert_markdown(TUTORIAL_MARKER + '\n', {}, 'self-test-videos.md').html
+    if 'manual-device-switch--inline' not in vids or vids.count('manual-device-block') != 2:
+        errors.append('self-test: tutorial video blocks missing')
     if 'On iPhone' not in dhtml or 'On Mac and iPad' not in dhtml:
         errors.append('self-test: device labels missing')
     if 'images/phone.png' not in dhtml or 'images/mac.png' not in dhtml:
