@@ -18,7 +18,11 @@ Hosts list the plug-in as an instrument. Logic Pro files Audio Units under the m
 
 ## What changes inside a host
 
-The editor is the same full app: the top bar, all four pages, and the transport. A few things are different:
+On a Mac, a new plug-in opens on **Quick Pick** while **Show Quick Pick at startup** is on, the same as the app. Press **Full App** for the full app: the top bar, all four pages, and the transport. Each plug-in remembers whether it was in Quick Pick or the full app, and a saved project reopens that way. A fresh plug-in with no song saved in the project plays the Quick Pick pair you last chose, so it makes sound right away.
+
+A trial or purchase asked for in a plug-in opens in the app. (In this beta a TestFlight copy already counts as the full version, so you shouldn't need either.)
+
+A few things are different inside a host:
 
 - The **host owns the audio device and MIDI routing**, so there is no audio-device page and no “Larry Seyer Drums IN/OUT” ports.
 - There's a fifth clock source, **HOST**. Host Sync is the default in a plug-in: play, stop, position and tempo all come from the host. The sync source belongs to the device, not the project, so each plug-in instance opens on the source you last chose in a plug-in.
@@ -56,25 +60,23 @@ A plug-in does not invent outputs. The host learns the output list when it loads
 
 Once those pairs are enabled:
 
-- **Auto** is meant to use the host's enabled outputs, and to stay on the main stereo pair when the host hasn't enabled more. In **this beta, Auto in a plug-in still stays on the main pair** even if the host has enabled more outputs. For separate outputs in this beta, use **Force Multi-Out**.
-- **Force Multi-Out** uses the enabled outputs.
+- **Auto** follows the host's own choice of a stereo or multi-output instrument in desktop plug-in formats. The AUv3 in this beta doesn't get that choice from the host, so **Auto stays on the main stereo pair in the AUv3**. For separate outputs in this beta, use **Force Multi-Out**.
+- **Force Multi-Out** uses every output the host has enabled.
 - **Force Stereo** is always the main pair.
 
-**Rescan Outputs** is a standalone-app button. It asks the audio device again. It is not a plug-in step — except for one current-build workaround below.
+### On a Mac plug-in
 
-### On a Mac plug-in, today
+**Force Multi-Out** and **Force Stereo** now take effect right away in a running plug-in, with no reload and no rescan.
 
-The intended behaviour is that Force Multi-Out starts using the enabled outputs the moment you pick it. In the current build, a plug-in that's **already running** may stay on the stereo mix after you choose Force Multi-Out.
-
-**Until that is fixed:** choose **Force Multi-Out**, then press **Rescan Outputs**, or reload the plug-in in the host. If Force Multi-Out was already saved when the plug-in loaded, it should use the enabled pairs from the start.
+**Rescan Outputs** is a standalone-app button. It asks the audio device again.
 
 ### On iPhone and iPad
 
-On the iPhone and iPad AUv3, the host only learns the output list at load. **Force Multi-Out takes effect the next time the host loads the plug-in.** Reload it. Rescan Outputs does not change the list here.
+On the iPhone and iPad AUv3, **Force Multi-Out** and **Force Stereo** take effect right away too.
 
 Stereo is the default on iPhone and iPad. AUM can route the extra outputs. GarageBand is expected to stay stereo only.
 
-Output names in the host are defaults, not fixed destinations. Drum strips default to their own pair. **FX returns default to the main pair**, so assign them if you want them on their own tracks. All four players' kicks sum on one pair, so per-drum multi-out does not, by itself, give each player its own kick track.
+Output names in the host are defaults, not fixed destinations. Drum strips default to their own pair. On a multi-out route, **each player's reverb and delay returns go to their own separate outputs** in the host. Returns you assign yourself are saved with the song. Force Stereo still carries the complete mix. All four players' kicks sum on one pair, so per-drum multi-out does not, by itself, give each player its own kick track.
 
 On a per-drum route, each strip's own processing is included, and the player volume is applied, but the sound **bypasses the player bus and master processing**.
 
@@ -90,11 +92,11 @@ On a per-drum route, each strip's own processing is included, and the player vol
 
 ## The AUv3 on iPhone and iPad
 
-A Mac or desktop host opens the full Larry Seyer Drums pages in the plug-in window, not Quick Pick. The compact window below is what you get on iPhone and iPad.
+The compact window below is what you get on iPhone and iPad.
 
 Load Larry Seyer Drums as an instrument in a host such as GarageBand or AUM. The README also names Quantiloop Pro and Loopy Pro. After an install, reload the host slot: switch away, let it load, then switch back.
 
-The plug-in window itself is **Quick Pick** — the twenty buttons, sized to the host's window — plus **Open full Larry Seyer Drums** and a status line that says **Playing** or **Editing in Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
+The plug-in window itself is **Quick Pick** — the twenty buttons, sized to the host's window, with more of them fitting when the device is held sideways — plus **Open full Larry Seyer Drums** and a status line that says **Playing** or **Editing in Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
 
 **Open full Larry Seyer Drums** attaches the app to the playing AUv3, and the app shows “Editing in host” with the bank and slot. If that doesn't appear, there's a “Tap to edit in Larry Seyer Drums” notification, or you can open the app by hand when notifications are off. Show yourself the way back to the host before you're in the middle of a session.
 

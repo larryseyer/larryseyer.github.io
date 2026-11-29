@@ -99,9 +99,11 @@ Songs live in **banks** of slots **0 through 99**. The slot number is also the P
 
 From the three-dot menu's **Song** group you can New, Save, Save As, Rename, Load, Export and Delete. The bank grid is one column of a hundred slots; tap to load or save. A per-slot menu includes **Lock** -- a locked slot has a badge and can't be saved over or deleted.
 
-You can have up to 127 banks. Use the previous/next arrows, the add-bank button, and the bank menu (jump, add, rename, delete). The song stepper only steps to occupied slots and never wraps across banks. Tap the name for the bank list; hold the name to rename the song in place. **Find Song** (Command+F on Mac and iPad) searches across banks.
+The last bank, number 126, is the **Quick Pick** bank. It holds the songs **Full App** makes from the ten Quick Pick beats, one song per beat (beat 3 is song 3). It works like any other bank, and it sits last in the Song menu, under a line.
 
-The standalone app still remembers the last slot you were in, but that is not the first thing you see. If **Show Quick Pick at startup** is on (the default), Quick Pick opens first; **Edit in Full App** then puts you in the full app with the Quick Pick song. Testers can turn that switch off in the three-dot menu, under **App Settings** → **Quick Pick**; the app then opens on the last song instead.
+You can have up to 127 banks. Use the previous/next arrows, the add-bank button, and the bank menu (jump, add, rename, delete). The song stepper only steps to occupied slots and never wraps across banks. Tap the name for the bank list; hold the name to rename the song in place. In the three-dot menu, hold a bank's bar (or right-click it) to rename the bank in place. **Find Song** (Command+F on Mac and iPad) searches across banks.
+
+The standalone app still remembers the last slot you were in, but that is not the first thing you see. If **Show Quick Pick at startup** is on (the default), Quick Pick opens first; **Full App** then puts you in the full app. Testers can turn that switch off in the three-dot menu, under **App Settings** → **Quick Pick**; the app then opens on the last song instead.
 
 A good test: make a new bank, put three short songs in it, and step through them while the app is playing.
 

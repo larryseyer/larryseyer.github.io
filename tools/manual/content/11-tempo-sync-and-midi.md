@@ -65,7 +65,7 @@ The app can send its players' notes out to another instrument, and you can expor
 
 In a host, the host is what routes MIDI out.
 
-**OSC** is also available if you want to control the app from another device or script. It's in App Settings → OSC Control, enabled by default, on port 9100 (replies go to the next port). That's enough to know it exists. If you're testing OSC and you need the command list, ask me for it rather than guessing at addresses.
+**OSC** is also available if you want to control the app from another device or script. Every command in the app can be sent over OSC. It's in App Settings → OSC Control, enabled by default, on port 9100 (replies go to the next port). That's enough to know it exists. If you're testing OSC and you need the command list, ask me for it rather than guessing at addresses.
 
 ---
 

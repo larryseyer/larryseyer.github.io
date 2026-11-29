@@ -1,36 +1,109 @@
 ---
 title: "Sounds and a Feature Called Morph"
-summary: "Kits, Morph, and building your own kit. The Sounds page may still change."
+summary: "Player presets, the Drumkit and Drum Element editors, and Morph."
 ---
 
 > Temporary quick-start for TestFlight testers until the tutorial videos are ready.
 
-> **Provisional chapter.** I still plan to rethink the Sounds page once the rest of the app has settled, and some of the synth kits are still waiting on my ear. What follows is how the page works in this beta. If the screen in front of you looks different, the screen is right — please tell me, and use what you see.
+> **The Sounds page is new in this build.** It was rebuilt into three layers: Player Presets, the Drumkit editor and the Drum Element editor. Some of the synth kits are still waiting on my ear. If the screen in front of you looks different from this chapter, the screen is right — please tell me, and use what you see.
 
-## Choosing a kit
+## Three layers
 
-Open the **Sounds** page, or use the Kit field on a player card.
+The **Sounds** page works on the selected player, in three layers:
 
-Kits are grouped by striker: **Stick**, **Rod**, **Mallet**, **Synths** and **Combo**. “Combo” means a kit that mixes those sources. Step through kits with the ‹ › buttons, or open the chooser, which is split into Factory and User.
+1. **Player Presets** — the list of every player preset. This is where the page opens.
+2. **The Drumkit editor** — press **Edit** to choose, build and shape the kit of the preset that player is playing.
+3. **The Drum Element editor** — the full editor for one sound in that kit.
 
-While a kit loads, you'll see “Loading kit…”. Tap a pad to hear it and to select it. The 6×6 pad grid lights up as the pattern plays.
+**Each layer saves only its own thing.** Save on Player Presets writes a player preset. **Save Kit** in the Drumkit editor writes a kit and changes no preset. **Save Element…** in the Drum Element editor writes a drum element and changes no kit or preset.
 
-A good listen: put Pretty Shuffle on a Stick kit, then a Rod kit, then a Mallet kit.
+The transport and the Players / Songs / Sounds / Mixer tabs stay on screen on every layer, so you can play while you work. When you come back to the Sounds tab you return to the layer you left, unless that player's preset changed in the meantime. Tapping **Sounds** while you're already on it always goes back to Player Presets.
 
-Kits are built by swapping sounds from the supplied library. Larry Seyer Drums does not import your audio samples. The one exception is the click, which can load an audio file. A shared kit or player preset carries settings, not the sample recordings themselves.
+Kits are built by swapping sounds from the supplied library. Larry Seyer Drums does not import your audio samples. The one exception is the click, which can load an audio file. A shared kit, player preset or drum element carries settings, not the sample recordings themselves.
+
+## Player Presets
+
+The header shows the player's badge, **Player Presets**, and a grey line naming what that player is playing, such as **Player 1 · Dry**. A yellow **EDITED** chip appears while that preset holds changes you haven't saved into it. The buttons are **New**, **Save** (only on a preset of your own), **Save As…** and **Edit**.
+
+Under the header are the chips **All · Stick · Mallet · Rod · Combo · Synths · Yours** and a **Search presets** box. The chips only narrow the list; they never load anything. Type in the search box to list every preset with that text in its name. An **×** on the right clears the search.
+
+The list is grouped Stick, Mallet, Rod, Combo, Synths and Yours, with A to Z letter rows under each. Tap a letter to open it. The list opens on the preset the player is playing, with its letter open and a checkmark on its row. **Yours** holds the presets you saved yourself.
+
+- **Tap a row** to load that preset onto the selected player. Loading a preset is one Undo step, and it brings back that preset's own saved mix.
+- **If the player's preset has unsaved edits**, a pick that would replace it asks first, with **Save Changes to …?** and the buttons **Don't Save**, **Cancel** and **Save** (or **Save As…** on a factory preset).
+- **Unsaved Edits:** when a song, Program Change, Quick Pick, MIDI or OSC replaces a preset with unsaved changes, those changes are set aside as that player's **Unsaved Edits** row, at the top of **Yours**. Tap it to get the changes back, or use its own **Save As…**.
+- **Press and hold** one of your own rows (right-click on a Mac) for **Rename…** and **Delete…**.
+- The strip at the foot holds **Also Load Master Fader, Effects and Trim**, the same switch as in the Player Card's menu.
+
+A locked player changes nothing here.
 
 ::: mac
-![Sounds page on the Stick tab, Dry Cleaner Stick, pads lit while Pretty Shuffle plays](images/s16-sounds-page-stick-kit.png "Stick tab, Dry Cleaner Stick, pads lighting while Pretty Shuffle plays.")
+![Player Presets list on Player 1, with Dry highlighted under Stick, the filter chips and the search box](images/s47-sounds-player-presets.png "Player Presets on Player 1. Dry (Dry Cleaner Stick) is highlighted under Stick, with the All to Yours chips and Search presets above.")
 :::
 
 ::: iphone
-![Sounds page on an iPhone in portrait, Stick tab, Dry Cleaner Stick, pads lit while Pretty Shuffle plays](images/s33-iphone-sounds-page.png "Stick tab, Dry Cleaner Stick, pads lighting while Pretty Shuffle plays.")
+![Player Presets list on an iPhone in portrait, with Dry highlighted under Stick](images/s48-iphone-sounds-player-presets.png "Player Presets on iPhone: the header takes two rows, the search box has its own row and the chips scroll sideways.")
 :::
 
+On an iPhone held sideways, the Sounds tab opens on Player Presets in its wide form.
+
+## The Drumkit editor
+
+Press **Edit** on Player Presets. On a Mac or iPad the Drumkit editor is one screen: the header, the striker tabs, the kit picker, the pads and the controls. On a phone it is two screens: the **pads screen**, and a **controls screen** for the selected pad, which the gear opens. **‹ Kit** returns to the pads, and **‹ Presets** goes back up to Player Presets.
+
+The header names the kit you are editing (tap it to rename), with **Kit of …** under it naming the preset the kit belongs to. Every change is heard at once and marks the preset **EDITED**.
+
+- The tabs are **Stick**, **Rod**, **Mallet**, **Synths** and **Combo**. “Combo” means a kit that mixes strikers, or mixes sampled and synthesized sounds.
+- The kit picker steps through kits with **‹ ›**, or tap the name for a chooser split into **Factory Kits** and **User Kits**, with A to Z letters.
+- While a kit loads, you'll see “Loading kit…”.
+- The pads are a 6×6 grid. Tap a pad to hear it and select it. The pads light up as the pattern plays.
+
+**Save Kit** writes over a kit of your own. **Save Kit As…** always asks for a name. A factory kit offers **Save Kit As…** only. Both save the kit file only; the preset keeps its EDITED mark until you save the preset on Player Presets.
+
+A good listen: put Pretty Shuffle on a Stick kit, then a Rod kit, then a Mallet kit.
+
+::: mac
+![Drumkit editor on Dry Cleaner Stick, Kit of Dry, with the Stick tab, the 6×6 pads and the TUNE controls for the kick](images/s16-sounds-page-stick-kit.png "The Drumkit editor on a Mac or iPad: Dry Cleaner Stick, Kit of Dry, Stick tab, the 36 pads, and the TUNE controls for the kick underneath.")
+:::
+
+::: iphone
+![Drumkit editor pads screen on an iPhone in portrait, Dry Cleaner Stick, Stick tab](images/s33-iphone-sounds-page.png "The Drumkit editor's pads screen on iPhone: ‹ Presets, Dry Cleaner Stick, Save Kit As…, the striker tabs, the gear and the 36 pads.")
+:::
+
+## Shaping a sound: SOUND and TUNE
+
+Under the pads (on a phone, on the controls screen) are two views for the selected pad.
+
+**SOUND** chooses what the pad plays. The source buttons are **Synth**, **Stick**, **Mallet**, **Rod** and **Combo**. Tap a sound to put it on the pad. On iPad and Mac you can also drag a sound onto a pad; on iPhone, tap. A snare brings its rim shots and crushes with it; the side-stick is separate. You can mix sources in one kit, such as a synth kick under sampled drums.
+
+**My Elements:** when you have saved drum elements for that kind of drum, they lead the SOUND list under **My Elements**, with the library under **Library**.
+
+**TUNE** has six controls: Pitch, Volume, Attack, Decay, Sustain and Release.
+
+A small, useful test: tune the Pretty Shuffle snare down a semitone and shorten its decay.
+
+## The Drum Element editor
+
+Every sound in the SOUND list has a **☰** handle. Tap it to open the **Drum Element editor**, the full editor for that one sound. Its header has **‹ Kit**, the pad's name with the sound's name under it, and **Save Element…** and **Load Element…**. **‹ Kit** goes back with your edits intact.
+
+- A **recorded sound** opens the sample editor: a waveform, then Tune, Volume, Pan, Attack, Hold, Decay, Sustain, Release and the **Output Bus**.
+- A **synthesized sound** opens the voice editor: buttons 1 to 9 pick the synth machine, pictures of the envelope and pitch sweep redraw as you adjust, and the controls are grouped. A voice with many controls spreads them over pages.
+
+A **drum element** is one drum's sound saved on its own, so you can put it on another kit. It holds the sound and every setting in this editor, across that drum's articulations, but never audio and never the output channel. **Save Element…** asks for a name. **Load Element…** lists only the elements saved from that kind of drum, such as **Snare Elements** on a snare. The four toms share one list, and so do the two crashes.
+
+The kit is still saved with **Save Kit** in the Drumkit editor.
+
+::: mac
+![Drum Element editor on the kick, with the waveform, Tune, Volume, Pan, the amp envelope and the Output Bus](images/s15-sounds-kit-editor.png "The Drum Element editor on the kick of Dry Cleaner Stick: Save Element… and Load Element… at the top right, the waveform, and every shaping control down to the Output Bus.")
+:::
+
+::: iphone
+![Drum Element editor on an iPhone in portrait, on the kick](images/s34-iphone-kit-editor.png "The Drum Element editor on iPhone: ‹ Kit, Kick, Save Element… and Load Element…, then the waveform and the controls.")
+:::
 
 ## A feature called Morph
 
-A feature called Morph blends neighboring recordings so no two hits sound exactly alike.
+A feature called Morph blends neighboring recordings so no two hits sound exactly alike. It works in two directions at once: across velocities, from soft to hard, and, on the snare, across its eight playing zones, from a rimshot on one side through the center to a rimshot on the other side.
 
 The **MORPH** chip in the top bar only reports the state: On, Off or Building. Tap it to see which drums are morphing. You don't switch Morph from the chip.
 
@@ -57,34 +130,13 @@ A clear test: a snare roll with Morph off, then on.
 ![App Settings Morph section on an iPhone with Automatic selected and the drums checklist visible](images/s35-iphone-app-settings-morph.png "Morph Mode is Automatic (recommended). The kick always plays its plain samples.")
 :::
 
-
-## Building your own kit
-
-Edit a kit from the Sounds page. The Edit workspace has a name, Save / Save As, and a SOUND | TUNE inspector. Each piece can come from Synth, Stick, Mallet, Rod or Combo. A snare brings its rims and crushes with it; the side-stick is separate. You can mix sources in one kit.
-
-Your saved kit lands under **User Kits**. Save versus Save As works as usual; Save leaves the Edit workspace. You can delete, export and import a user kit.
-
-A kit is not the same thing as a player preset. A kit is the sounds. A player preset is the sounds plus that player's mix.
-
-On iPad and Mac you can drag a sound onto a pad. On iPhone, use Browse and the Edit screen.
-
-The TUNE side has six sliders: Tune, Volume, Attack, Decay, Sustain and Release. Tune and Volume act on the whole instrument; the envelope is per articulation. Deeper editors sit behind the menu button: a sample editor (waveform, pan, hold, and an **Output Bus** chooser) and a synth voice editor.
-
-::: mac
-![Kit editor Tune view on Dry Cleaner Stick, with Pitch, Volume, Attack, Decay, Sustain and Release](images/s15-sounds-kit-editor.png "The TUNE inspector on Kick, Dry Cleaner Stick, while Pretty Shuffle plays.")
-:::
-
-::: iphone
-![Kit editor Tune view on an iPhone, Dry Cleaner Stick, with Pitch, Volume, Attack, Decay, Sustain and Release](images/s34-iphone-kit-editor.png "The TUNE inspector on Kick, Dry Cleaner Stick, in iPhone portrait.")
-:::
-
-A small, useful test: tune the Pretty Shuffle snare down a semitone and shorten its decay.
-
 ## The synth machines
 
 The Synths tab has machines 1 through 9 (S1–S9 on a narrow phone). One tap loads a whole machine kit. You can also build a hybrid kit, for example a synth kick under sampled drums.
 
-**Synth 3 is being corrected** in this beta, and the other synth kits are still waiting on my listening pass. If a synth kit sounds wrong, it may already be on my list — but I still want the report, especially if it misbehaves, not just if it doesn't sound like a record yet.
+Synth 1 through Synth 8 were reworked in this build to sound much closer to the classic drum machines they recreate. The older Synth Classic kits are retired: a song or player preset saved on one now loads the Default kit, which plays the same sounds. A hi-hat or cymbal pad's Synth list shows each machine once, and Synth 9 has no synthesized hi-hats or cymbals.
+
+The synth kits are still waiting on my listening pass. If a synth kit sounds wrong, it may already be on my list — but I still want the report, especially if it misbehaves, not just if it doesn't sound like a record yet.
 
 ---
 
