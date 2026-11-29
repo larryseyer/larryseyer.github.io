@@ -25,7 +25,6 @@ This is the honest list of things I don't want you to treat as surprises or as b
 
 - **The Sounds page is new and may change.** Player Presets, the Drumkit editor and the Drum Element editor work, but the page is not frozen, and the synth kits are still waiting on my listening pass.
 - **Auto routing in the AUv3.** The AUv3 doesn't learn the host's stereo or multi-output choice, so Auto keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. See [Using the Plug-in in a Host](12-using-the-plugin.md).
-- **Force Multi-Out on iPhone and iPad** takes effect the next time the host loads the plug-in. Reload it in the host; Rescan Outputs does not apply the change there.
 - **Quantize** has new tools I'm still A/B'ing. If it feels wrong, tell me.
 - **Device power budgets** on iPhone and iPad are calibrated and still marked provisional in the code. The messages and the load meter are real; the exact limits may still move.
 - **Recording into a pill** from the iOS app while it is attached to an AUv3, and some attached-editing paths, are still being retested.
@@ -40,7 +39,7 @@ This is the honest list of things I don't want you to treat as surprises or as b
 - **Lock** freezes preset, kit, energy, pill and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
 - **A player preset leaves Energy alone.** It restores sound and mix only.
 - **Ableton Link** shares tempo and phase. Start/stop sync is a separate option.
-- **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns default to outputs 49–56.
+- **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns go to their own separate outputs.
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.
 - **Summed stems need not equal the master mix**, because the master has its own processing. The click is never exported.
 - **Quick Pick's remembered pair** is not the same thing as a Song you saved.

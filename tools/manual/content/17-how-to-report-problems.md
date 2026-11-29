@@ -47,7 +47,7 @@ If the problem is “no sound,” walk through the [“No sound?” checklist](0
 
 ## What is probably not a new bug
 
-Please still write in if you're unsure — I'd rather have a duplicate than a miss — but check [Known Gaps in This Beta](16-known-gaps.md) first. In particular, reloading the iPhone or iPad plug-in after Force Multi-Out, Auto staying stereo in the AUv3, device-power messages, and features listed as not in this build are already known.
+Please still write in if you're unsure — I'd rather have a duplicate than a miss — but check [Known Gaps in This Beta](16-known-gaps.md) first. In particular, Auto staying stereo in the AUv3, device-power messages, and features listed as not in this build are already known.
 
 ## Thank you
 

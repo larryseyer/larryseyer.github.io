@@ -11,7 +11,7 @@ Open the **Mixer** page, or press M. It follows the selected player; tabs at the
 
 The strips are Kick, Snare, Side Stick, Hats, Tom 1–4, Crash 1–2, Ride 1, Bell 1, Ride 2, Bell 2, Splash and China, then the returns, the player bus, and the master.
 
-Each drum or return strip has a fader, Pan, Width, four sends, Mute and Solo, a peak/LUFS meter, and an **output picker**. Solo dims the M of every other strip. The output picker is an assignment: each drum strip defaults to its own pair, and that only matters when you're on a multi-out route. Output names you see in a host are defaults, not fixed destinations. On a multi-out route, the reverb and delay returns now default to their own pairs: Rev 1, Rev 2, Rev 3 and Dly 1 go to outputs 49–50, 51–52, 53–54 and 55–56. Any return you assign yourself is saved with the song. A stereo route still carries the whole mix, returns included.
+Each drum or return strip has a fader, Pan, Width, four sends, Mute and Solo, a peak/LUFS meter, and an **output picker**. Solo dims the M of every other strip. The output picker is an assignment: each drum strip defaults to its own pair, and that only matters when you're on a multi-out route. Output names you see in a host are defaults, not fixed destinations. On a multi-out route, the reverb and delay returns now go to their own separate outputs. Any return you assign yourself is saved with the song. A stereo route still carries the whole mix, returns included.
 
 Channel detail tabs are Pan/Width, Sends, EQ, Compressor and Level. You can drag the split between the strips and the detail panel. The master spectrum can go full screen.
 

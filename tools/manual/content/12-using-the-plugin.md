@@ -72,11 +72,11 @@ Once those pairs are enabled:
 
 ### On iPhone and iPad
 
-On the iPhone and iPad AUv3, the host only learns the output list at load. **Force Multi-Out takes effect the next time the host loads the plug-in.** Reload it. Rescan Outputs does not change the list here.
+On the iPhone and iPad AUv3, **Force Multi-Out** and **Force Stereo** take effect right away too.
 
 Stereo is the default on iPhone and iPad. AUM can route the extra outputs. GarageBand is expected to stay stereo only.
 
-Output names in the host are defaults, not fixed destinations. Drum strips default to their own pair. On a multi-out route, **each player's reverb and delay returns go to their own host outputs**: Rev 1, Rev 2, Rev 3 and Dly 1 default to outputs 49–50, 51–52, 53–54 and 55–56. Returns you assign yourself are saved with the song. Force Stereo still carries the complete mix. All four players' kicks sum on one pair, so per-drum multi-out does not, by itself, give each player its own kick track.
+Output names in the host are defaults, not fixed destinations. Drum strips default to their own pair. On a multi-out route, **each player's reverb and delay returns go to their own separate outputs** in the host. Returns you assign yourself are saved with the song. Force Stereo still carries the complete mix. All four players' kicks sum on one pair, so per-drum multi-out does not, by itself, give each player its own kick track.
 
 On a per-drum route, each strip's own processing is included, and the player volume is applied, but the sound **bypasses the player bus and master processing**.
 
