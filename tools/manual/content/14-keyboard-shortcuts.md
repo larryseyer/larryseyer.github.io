@@ -9,7 +9,7 @@ summary: "The essentials, including an external keyboard on iPhone and iPad."
 
 Open **Keyboard Shortcuts** from the three-dot menu, or press **K**. The window is grouped and searchable. It is its own window, not a page inside App Settings.
 
-You can choose a scheme (the Larry Seyer Drums scheme, or DAW 1 through DAW 6), rebind a key, reset shortcuts, and import or export a shortcut set.
+You can choose a scheme (the Larry Seyer Drums scheme, or DAW 1 through DAW 6), rebind a key, reset shortcuts, and import or export a shortcut set. Every keyboard shortcut can be changed.
 
 The same keys work on a Mac, in a plug-in (once the plug-in window has keyboard focus), and on an iPhone or iPad with a hardware keyboard. Menu rows show their shortcut only while a keyboard is connected.
 

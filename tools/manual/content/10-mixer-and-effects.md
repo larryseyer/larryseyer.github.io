@@ -11,7 +11,7 @@ Open the **Mixer** page, or press M. It follows the selected player; tabs at the
 
 The strips are Kick, Snare, Side Stick, Hats, Tom 1–4, Crash 1–2, Ride 1, Bell 1, Ride 2, Bell 2, Splash and China, then the returns, the player bus, and the master.
 
-Each drum or return strip has a fader, Pan, Width, four sends, Mute and Solo, a peak/LUFS meter, and an **output picker**. Solo dims the M of every other strip. The output picker is an assignment: each drum strip defaults to its own pair, and that only matters when you're on a multi-out route. Output names you see in a host are defaults, not fixed destinations. FX returns default to the main pair, so if you want them on their own tracks you have to assign them.
+Each drum or return strip has a fader, Pan, Width, four sends, Mute and Solo, a peak/LUFS meter, and an **output picker**. Solo dims the M of every other strip. The output picker is an assignment: each drum strip defaults to its own pair, and that only matters when you're on a multi-out route. Output names you see in a host are defaults, not fixed destinations. On a multi-out route, the reverb and delay returns now default to their own pairs: Rev 1, Rev 2, Rev 3 and Dly 1 go to outputs 49–50, 51–52, 53–54 and 55–56. Any return you assign yourself is saved with the song. A stereo route still carries the whole mix, returns included.
 
 Channel detail tabs are Pan/Width, Sends, EQ, Compressor and Level. You can drag the split between the strips and the detail panel. The master spectrum can go full screen.
 
@@ -54,7 +54,7 @@ The master strip has trim, a limiter, and mixer presets for recalling a whole bo
 
 **Outputs** are in App Settings → Outputs. **Routing Mode** is Auto (Recommended), Force Stereo, or Force Multi-Out. **Rescan Outputs** asks the audio device again in the standalone app.
 
-That's enough for a stereo mix in the app. If you're using the plug-in and you want separate outputs, read [Using the Plug-in in a Host](12-using-the-plugin.md) before you change the mode. The steps in a host are a little different, and this beta still has one extra step on a running Mac plug-in.
+That's enough for a stereo mix in the app. If you're using the plug-in and you want separate outputs, read [Using the Plug-in in a Host](12-using-the-plugin.md) before you change the mode. The steps in a host are a little different.
 
 **Audio export** is Export → Audio. You can render the master mix, a player, all players as stems, a player bus, or all buses. Player sources always render as separate stems. Formats include WAV and AIFF at 16, 24 or 32-bit float, FLAC up to 24-bit, and OGG. You can export the whole song or selected pills. “Marked section” is not ready in this build, so you won't find a working marked-region export yet.
 

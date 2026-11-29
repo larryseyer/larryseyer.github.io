@@ -15,6 +15,7 @@ Each card has:
 
 - A **badge** with the player number. It's on or off. Off shows a slash; tap the number to turn the player on.
 - **Player Preset**, **MODE**, **Kit**, **Energy**, and **Pill** (a readout; it says “No pattern yet” until that player has a pill).
+- The **MODE** button shows **DRUMS**. In version 1.0 it is a display only: Drums is the only mode, so tapping it changes nothing. Percussion, shakers and hands are planned for summer 2027.
 - A **volume** knob with a dB readout and a peak/LUFS meter. This is also the level meter you tap to select the player.
 - A **groove row** with beat dots, the time signature and Swing. The iPhone card does not have this row; on iPhone, set Swing in the Energy Profile editor instead.
 - **Mute**, **Solo**, **Fill** and **Lock**.
@@ -35,14 +36,14 @@ On a Mac or iPad you can set a player's colour with C, or assign random colours 
 
 ## Playing the card live
 
-**Fill** plays a fill from the next beat to the bar line. If you press it in the last beat of the bar, you get the whole next bar. The button blinks slowly until the fill starts.
+**Fill:** click or tap it once to bring in a fill. It plays from the next beat to the bar line. If you press it in the last beat of the bar, you get the whole next bar. The button blinks slowly until the fill starts.
 
 - Repeated manual presses chain fills together.
 - A manual press does not replace a Song fill that is already armed or playing.
 - Fills follow the pill's feel and energy.
 - The factory **Asleep** energy level is silent, so it plays no fill. “Asleep” isn't a hard-wired mute: if you edit that level so it makes sound, fills can play, and if you edit any level to full silence, fills are suppressed.
 
-**Drum solo:** double-click Fill, or press and hold it. The button flashes fast. A Song fill that arrives during the solo raises the solo's build. **To end the solo, press Fill again.** That latch is a different thing from Lock.
+**Drum solo:** double-click Fill to lock that player into Drum Solo mode (pressing and holding Fill does the same). The button flashes fast. A Song fill that arrives during the solo raises the solo's build. **To end the solo, press Fill again.** That latch is a different thing from Lock.
 
 **Mute** affects only that player. **Solo** is additive — you can solo more than one player.
 
@@ -62,7 +63,9 @@ A player preset is one tap that brings back a complete player sound and mix. It 
 
 It restores **sound and mix, and leaves Energy alone.** Energy stays with the song.
 
-The picker is grouped as Stick, Mallet, Rod, Combo, Synths and User Player Presets. A green check marks the current preset.
+The picker is grouped as Stick, Mallet, Rod, Combo, Synths and User Player Presets. A green check marks the current preset. The same presets, with search and filters, are on the **Sounds** page; see [Sounds](09-sounds.md#player-presets).
+
+Loading a player preset is one Undo step, and a recalled preset always brings back its own saved mix. If the player's preset has edits you haven't saved, picking another one asks first: **Save Changes to …?**, with **Don't Save**, **Cancel** and **Save**.
 
 There is a tick box, **Also Load Master Fader, Effects and Trim** (“Every Player Hears It”). It's one switch for the whole app. When it's on, loading one player's preset also changes the master that every player goes through, so you'll hear that change on the other players too.
 

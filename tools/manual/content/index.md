@@ -5,7 +5,7 @@ summary: "Temporary quick-start for TestFlight testers until the tutorial videos
 
 > Temporary quick-start for TestFlight testers until the tutorial videos are ready.
 
-**For testers of version 0.97.x.** The last number goes up with each bug-fix build.
+**For testers of version 0.98.x.** The last number goes up with each bug-fix build.
 
 I recorded the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played the drums. Thank you for helping me test the app.
 
@@ -25,7 +25,7 @@ Use the search box and the sidebar, or the Previous / Index / Next links at the 
 6. [Songs: Arranging](06-songs.md) — pills, the pill pool, fills, lifts, banks and playing live
 7. [The Pattern Editor](07-pattern-editor.md) — edit notes, velocity, feel, and record into a pill
 8. [Bringing in Grooves](08-bringing-in-grooves.md) — import a MIDI file and generate a style
-9. [Sounds and a Feature Called Morph](09-sounds.md) — kits, Morph, and building your own kit *(the Sounds page may still change)*
+9. [Sounds and a Feature Called Morph](09-sounds.md) — player presets, the Drumkit and Drum Element editors, and Morph *(the Sounds page is new and may still change)*
 10. [Mixer and Effects](10-mixer-and-effects.md) — the mixer, EQ, compression, reverb, delay, tape and export
 11. [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md) — the clock, Ableton Link, playing and controlling the app from MIDI
 12. [Using the Plug-in in a Host](12-using-the-plugin.md) — the AUv3 plug-in, stereo versus multi-out, and how to work in a host
@@ -39,7 +39,7 @@ The Mac pictures also stand in for iPad, which uses the same layout. Use the **i
 
 ## What's in this TestFlight beta
 
-This TestFlight build is **fully unlocked**. You do not need a trial, a purchase, or a serial number. That's on purpose, so you can test the whole app. All four players and all patterns are available; nothing in those areas is held back for testers.
+This TestFlight build is **fully unlocked**. You do not need a trial, a purchase, or a serial number; a TestFlight copy counts as the full version. That's on purpose, so you can test the whole app. All four players and all patterns are available; nothing in those areas is held back for testers.
 
 This beta covers:
 

@@ -63,7 +63,7 @@ On iPhone you'll need a MIDI keyboard or pads. Recording from the iOS app while 
 
 ## Saving a pattern or a new style
 
-The Done menu offers **Save as New Pattern…** and **Save as New Style…**. You can also use Pattern Presets → New or Save As.
+The Done menu offers **Save as New Pattern…** and **Save as New Style…**. You can also use the three-dot menu's **Pattern** group → New or Save As.
 
 A new style is generated with an Intro, Chorus, Bridge and fills from your Verse. The song has to be stopped for that save. There's more on generation in the next chapter.
 

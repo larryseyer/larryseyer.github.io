@@ -13,7 +13,7 @@ This is the honest list of things I don't want you to treat as surprises or as b
 - **Windows and Linux** come later.
 - There is **no native AAX** build for Pro Tools.
 - **Kit Packs** are planned for summer 2027 and are not available yet.
-- There is **no trial or purchase flow** to test. This TestFlight build is fully unlocked, on purpose.
+- There is **no trial or purchase** to test. The app has those screens, but a TestFlight copy counts as the full version, so the **Full App** button reads **Full version** and nothing asks you to pay. That's on purpose.
 - **Sync Folder** (a shared-folder sync in App Settings → Storage) is hidden in this build.
 - **“Marked section”** in audio export is not ready.
 - **Sharing one song from the bank grid** is planned, not in this build.
@@ -23,9 +23,9 @@ This is the honest list of things I don't want you to treat as surprises or as b
 
 ## In the build, but provisional or unfinished
 
-- **The Sounds page may change.** Kits, Morph and the synth machines work, but the page is not frozen. Synth 3 is being corrected, and the other synth kits are still waiting on my listening pass.
-- **Plugin Auto routing.** In a plug-in, Auto is meant to use extra outputs once the host has enabled them. In this beta it still keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. See [Using the Plug-in in a Host](12-using-the-plugin.md).
-- **Force Multi-Out on a running Mac plug-in** may stay stereo until you press **Rescan Outputs** or reload the plug-in. On iPhone and iPad, reload the plug-in in the host; Rescan Outputs does not apply the change there.
+- **The Sounds page is new and may change.** Player Presets, the Drumkit editor and the Drum Element editor work, but the page is not frozen, and the synth kits are still waiting on my listening pass.
+- **Auto routing in the AUv3.** The AUv3 doesn't learn the host's stereo or multi-output choice, so Auto keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. See [Using the Plug-in in a Host](12-using-the-plugin.md).
+- **Force Multi-Out on iPhone and iPad** takes effect the next time the host loads the plug-in. Reload it in the host; Rescan Outputs does not apply the change there.
 - **Quantize** has new tools I'm still A/B'ing. If it feels wrong, tell me.
 - **Device power budgets** on iPhone and iPad are calibrated and still marked provisional in the code. The messages and the load meter are real; the exact limits may still move.
 - **Recording into a pill** from the iOS app while it is attached to an AUv3, and some attached-editing paths, are still being retested.
@@ -40,10 +40,11 @@ This is the honest list of things I don't want you to treat as surprises or as b
 - **Lock** freezes preset, kit, energy, pill and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
 - **A player preset leaves Energy alone.** It restores sound and mix only.
 - **Ableton Link** shares tempo and phase. Start/stop sync is a separate option.
-- **Output names** in a host are defaults, not fixed destinations. FX returns default to the main pair.
+- **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns default to outputs 49–56.
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.
 - **Summed stems need not equal the master mix**, because the master has its own processing. The click is never exported.
 - **Quick Pick's remembered pair** is not the same thing as a Song you saved.
+- **The player MODE button** shows DRUMS and does nothing when tapped. Drums is the only mode in version 1.0.
 - A feature called **Morph** is controlled in App Settings, not from the MORPH chip. The chip only reports On, Off or Building. The kick does not morph.
 - On the Sounds page, a pad labelled in a way that looks like “Chime” may not be the same thing as the Chime row. If a chime or bell comes out somewhere unexpected, tell me, and mention whether you struck a pad, played a pattern, or used Energy's Bells choice.
 

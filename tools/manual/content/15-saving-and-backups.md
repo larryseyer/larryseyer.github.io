@@ -22,7 +22,7 @@ On iPhone, the song block replaces the stepper in portrait. Hold the song name t
 
 ## Banks and slots
 
-Songs are stored in banks of slots 0–99. Use Save As to write into a slot. Lock a slot if you don't want it overwritten or deleted. The standalone app reopens the last slot at startup.
+Songs are stored in banks of slots 0–99. Use Save As to write into a slot. Lock a slot if you don't want it overwritten or deleted. With **Show Quick Pick at startup** off, the standalone app reopens the last slot at startup; with it on (the default), it opens on Quick Pick.
 
 There's more on stepping, finding, and building a set list in [Songs: Arranging](06-songs.md).
 

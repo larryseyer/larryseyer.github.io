@@ -11,7 +11,7 @@ I'm Larry Seyer. Thank you for trying Larry Seyer Drums while it is still a beta
 
 This guide is a stand-in for the tutorial videos I'm still making. It is meant to get you playing quickly, show you where the main features live, and warn you about a few things that are unfinished in this build. It is not the finished teaching series. When those videos are ready, they will be the standard way people learn the app.
 
-This guide is for version **0.97.x**. The last number goes up with each bug-fix build, so About may show 0.97.0, 0.97.1, and so on.
+This guide is for version **0.98.x**. The last number goes up with each bug-fix build, so About may show 0.98.6, 0.98.11, and so on.
 
 If something in here doesn't match what you see on screen, trust the app in front of you and [tell me](17-how-to-report-problems.md).
 
@@ -38,7 +38,7 @@ The sounds come from the complete Larry Seyer Acoustic Drum Library. Pat Mastelo
 
 ## What's in this beta
 
-This TestFlight build is **fully unlocked**. You will not go through a trial, a purchase or an unlock step. That's deliberate, so you can test the whole app. All four players and all patterns are available -- nothing in the pattern library or on the player cards is locked, limited or held back for testers.
+This TestFlight build is **fully unlocked**. A TestFlight copy counts as the full version, so the **Full App** button reads **Full version** and you won't be asked to start a trial, buy anything or unlock anything. That's deliberate, so you can test the whole app. All four players and all patterns are available -- nothing in the pattern library or on the player cards is locked, limited or held back for testers.
 
 You can use:
 
@@ -54,36 +54,38 @@ Windows and Linux versions come later. They are not part of this beta.
 A short list, so you don't go looking for something that isn't here yet:
 
 - VST3, CLAP and the installer AU plug-in are not in this TestFlight build. This beta is the standalone app plus AUv3.
-- There is no trial or purchase flow to test. This build is already unlocked.
+- There is no trial or purchase to test. The app has those screens, but a TestFlight copy already counts as the full version, so you won't see them.
 - Kit Packs are planned for summer 2027. They are not available yet.
-- The Sounds page may still change. The chapter on kits and Morph is written from the current app, and I've marked it as provisional.
+- The Sounds page is newly rebuilt and may still change. The [Sounds](09-sounds.md) chapter is written from the current app.
 - A few other unfinished items are collected in [Known Gaps in This Beta](16-known-gaps.md).
 
 ## How the app is organized
 
-When you open the standalone app, a short splash is followed by **Quick Pick**. That is the first screen on purpose. You see a list of **Beats**, a list of **Kits** (those are player presets), and a button labelled **Edit in Full App**. The header reads “Quick Pick is free forever” when the window is wide enough, or “Quick Pick” when it isn't. The line at the bottom shows the beat and kit you have selected, joined with a plus sign.
+Larry Seyer Drums has two views: **Quick Pick** and the **full app**.
 
-A fresh installation highlights **Pretty Shuffle** and **Dry**. Beats and Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. Quick Pick remembers the last pair you chose and the tempo you played it at.
+When you open the standalone app, a short splash is followed by **Quick Pick**. That is the first screen on purpose, and it is always free. You see a list of **Beats**, a list of **Kits** (those are player presets), and the header: **Quick Pick**, **FREE TO PLAY** under it, the **Full App** button at the top right and Quick Pick's own three-dot menu. The line at the bottom shows the beat and kit you have selected, joined with a plus sign.
 
-**Edit in Full App** leaves Quick Pick and takes you to the **Players** page, where you can edit whatever you want. You are not limited to the ten Quick Pick beats. On the **Songs** page you can add more phrases, start a new empty song, and drag sections onto the timeline. See [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md).
+A fresh installation highlights **Pretty Shuffle** and **Dry** (the dry player preset). Beats and Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. Quick Pick remembers the last pair you chose and the tempo you played it at.
+
+Quick Pick's beats and kits are fixed choices. **Full App** leaves Quick Pick and takes you to the **Players** page, where you can edit whatever you want. In the full app you assign patterns and player presets yourself, and you build songs by dragging pills onto the timeline. You are not limited to the ten Quick Pick beats. See [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md).
 
 Four main pages sit along the top of the full app: **Players**, **Songs**, **Sounds** and **Mixer**.
 
 - **Players** is the front of the instrument: four cards, energy, and the transport.
 - **Songs** is where you arrange a groove on a timeline by placing pills (phrases) on each player's lane.
-- **Sounds** is where you choose and shape kits.
+- **Sounds** is where you choose player presets, and under them the kits and their sounds.
 - **Mixer** is the console and the effects.
 
 The Pattern Editor opens from a song pill when you want to change the notes themselves.
 
-A plug-in window is different: a Mac or desktop host opens the full app pages, not Quick Pick. The compact AUv3 window on iPhone and iPad is a Quick Pick view, described in [Using the Plug-in in a Host](12-using-the-plugin.md).
+A new plug-in in a host opens on Quick Pick too, as long as **Show Quick Pick at startup** is on, and a saved host project reopens the way it was saved. The compact AUv3 window on iPhone and iPad is a Quick Pick view of its own, described in [Using the Plug-in in a Host](12-using-the-plugin.md).
 
-App Settings, keyboard shortcuts, import and export, and a way back to Quick Pick, all live in the **three-dot menu**.
+App Settings, keyboard shortcuts, import and export, and a way back to Quick Pick, all live in the full app's **three-dot menu**. It sits at the right end of the row of page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs.
 
 ## If you only have a few minutes
 
 1. Open the standalone app. After the splash, Quick Pick appears with **Pretty Shuffle** and **Dry** already highlighted. Listen to that pairing, or tap another beat and kit if you want.
-2. Press **Edit in Full App**. You'll land on the Players page, with that groove as a song you can already edit (named **Pretty Shuffle** if you kept the default).
+2. Press **Full App** at the top right. You'll land on the Players page, with that groove as a song you can already edit (named **Pretty Shuffle** if you chose the default pair).
 3. If you hear nothing, use the [“No sound?” checklist](02-getting-started.md#no-sound-checklist).
 4. When you're ready to build something of your own, go to [Your first groove](03-quick-pick-and-first-groove.md#build-your-own-song) and drag pills onto the timeline. You are not limited to what Quick Pick offers.
 

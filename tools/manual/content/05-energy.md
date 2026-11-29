@@ -7,11 +7,11 @@ summary: "The seven energy levels, and how a pattern changes without changing th
 
 ## The seven energy levels
 
-Energy is how a drummer leans into a part without you rewriting the notes. The row is:
+Energy is the player's feel: how a drummer leans into a part without you rewriting the notes. It decides things like sidestick or full snare, where the stick lands from the center of the snare out to a rimshot, and how busy the pattern gets, from Asleep up to a loud drum solo. Every level can be changed, and the levels are stored with each song. The row is:
 
 **Asleep · Chilled · Relaxed · Normal · Alert · Excited · Energetic**
 
-Try the same eight bars of Pretty Shuffle at Chilled, then Normal, then Energetic. The pattern stays the same. The playing does not.
+Try the same eight bars of Pretty Shuffle at Chilled, then Normal, then Energetic. The pattern stays the same. The playing does not. Chilled keeps the hi-hat and a kick on the bar line, and Alert plays a loud snare even when the kit has no rim sound.
 
 The factory **Asleep** level is silent, but the name isn't a hard-wired mute. If you edit Asleep so it makes sound, it will play. If you edit any level down to full silence, fills are suppressed on that level, just as they are on factory Asleep.
 
