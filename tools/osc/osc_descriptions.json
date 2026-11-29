@@ -5,7 +5,16 @@
   "947ca39bbfcd0ce3": "address contains a trademarked wireless standard name",
   "eda9309a73bbcaad": "address names a third-party plug-in format",
   "3aa0fce9fa2c9701": "address names a third-party plug-in format",
-  "6366c22e2ff32626": "address names a third-party plug-in format"
+  "6366c22e2ff32626": "address names a third-party plug-in format",
+  "1bf42a340f09898d": "developer builds only; not in shipping versions",
+  "92723ac8be6c0c8e": "developer builds only; not in shipping versions",
+  "ce335229048d2913": "developer builds only; not in shipping versions",
+  "80b2c3c6216c4373": "developer builds only; not in shipping versions",
+  "ea8d751bd59b8ed0": "developer builds only; not in shipping versions",
+  "35a8bf8fcbb54034": "developer builds only; not in shipping versions",
+  "69bc2dfe4652deff": "developer builds only; not in shipping versions",
+  "f3584443f7ed2361": "developer builds only; not in shipping versions",
+  "17bff15dbbbcb329": "address names a third-party plug-in format"
  },
  "collapse": [
   [
@@ -52,7 +61,6 @@
     "snaremode": "Snare mode.",
     "pan": "Player pan.",
     "volume": "Player volume (dB).",
-    "outputlevel": "Output level (percent).",
     "outputbus": "Output pair the player is routed to.",
     "midichannel": "MIDI channel (1-16).",
     "midi/live": "Hi-hat position, mod wheel, pitch wheel and sustain (CC 64) last received over MIDI.",
@@ -61,7 +69,6 @@
     "meter/voicecount": "Voices playing.",
     "meter/noteons": "Notes played.",
     "meter/lufs": "Loudness (LUFS).",
-    "meter/gainreduction": "Gain reduction (dB).",
     "fillactive": "1 while a fill is playing.",
     "fillstate": "What the Fill button shows: 0 off, 1 a fill playing, 2 drum solo, 3 armed.",
     "morph/build": "Status of the kit's morph build.",
@@ -95,13 +102,13 @@
     "output/sampler/enabled": "Play this player through the sampler.",
     "output/synth/enabled": "Play this player through the drum synth.",
     "output/midiLevel": "MIDI output level (percent).",
-    "output/samplerLevel": "Sampler output level (percent).",
-    "output/synthLevel": "Synth output level (percent).",
     "fill/force": "Make the player's next fill a named fill; \"none\" cancels.",
     "fill/drawn": "The fill the player drew last.",
     "kit/edited": "The player's edited kit: edited=0, or edited=1 with the number of assigned slots and each sampled slot's file name.",
     "userpattern": "File name of the User Pattern the player is on (empty on a built-in pattern).",
-    "solobuild": "How far the drum solo has built, 0 to 1 (0 with no solo)."
+    "solobuild": "How far the drum solo has built, 0 to 1 (0 with no solo).",
+    "preset/edited": "1 while the player’s preset has unsaved changes.",
+    "notelog": "Diagnostic: the player’s last 64 notes with their sample positions."
    }
   },
   {
@@ -1055,7 +1062,12 @@
     "/drums/quickpick/beat/restore": "Return Quick Pick beat slot 1-10 to its factory beat.",
     "/drums/quickpick/preset/restore": "Return Quick Pick preset slot 1-10 to its factory preset.",
     "/drums/quickpick/slots": "What each Quick Pick slot holds, factory or yours.",
-    "/drums/quickpick/savenames": "The names a beat or preset save would give right now."
+    "/drums/quickpick/savenames": "The names a beat or preset save would give right now.",
+    "/drums/persona": "Which view is open, quickpick or fullapp. Write fullapp to press Full App, or quickpick to go back to Quick Pick.",
+    "/drums/access/state": "Full app access status.",
+    "/drums/access/notice": "The last notice shown when a trial, purchase or restore opened the full app, with a running count.",
+    "/drums/access/handoff": "Status of trial, offer and store requests passed from a plug-in to its app.",
+    "/drums/access/kept": "How many songs, kits, presets and patterns you have made and kept."
    }
   },
   {
@@ -1365,7 +1377,29 @@
     "/drums/ui/quickpick/fullapp": "Press Edit in Full App on the open full Quick Pick screen.",
     "/drums/ui/loadoverlay/frames": "Diagnostic: screen refreshes between the loading screen appearing and the last load starting (-1 before the first load).",
     "/drums/ui/menu/chip/hold": "Hold a menu bar by number; on a song menu bank bar this opens its name for renaming.",
-    "/drums/ui/sync/geom": "Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it."
+    "/drums/ui/sync/geom": "Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it.",
+    "/drums/ui/quickpick/beat/hold": "Press and hold beat slot 1-10 on the full Quick Pick screen to open its save and restore menu.",
+    "/drums/ui/quickpick/preset/hold": "Press and hold player preset slot 1-10 on the full Quick Pick screen to open its save and restore menu.",
+    "/drums/ui/quickpick/menu": "Open (1) or close (0) Quick Pick’s three-dot menu; reads its rows while it is open.",
+    "/drums/ui/preferences/store": "Press a button in App Settings’ Store section (purchase, restore or visit); reads the section’s status.",
+    "/drums/ui/song/step": "Press the top bar’s song arrow: -1 previous, +1 next (in Quick Pick, the previous or next beat).",
+    "/drums/ui/sounds/layer": "Sounds tab view: presets (Player Presets list), kit (Drumkit editor) or element (Drum Element editor).",
+    "/drums/ui/sounds/presets/state": "Player Presets header and tools status.",
+    "/drums/ui/sounds/presets/rows": "Player Presets list rows as drawn.",
+    "/drums/ui/sounds/presets/chip": "Tap a Player Presets filter chip by its label.",
+    "/drums/ui/sounds/presets/search": "Type into the Player Presets search field.",
+    "/drums/ui/sounds/presets/letter": "Tap a letter row in the Player Presets list (section|letter).",
+    "/drums/ui/sounds/presets/tap": "Tap a player preset row by name.",
+    "/drums/ui/sounds/presets/hold": "Press and hold a player preset row by name (Rename and Delete on your own presets).",
+    "/drums/ui/sounds/presets/press": "Press a Player Presets button: new, save, saveas, edit, unsaved, unsavedsaveas or recallsmaster.",
+    "/drums/ui/alert/button": "Press a button on the visible alert by its label; reads the alert status.",
+    "/drums/ui/alert/restore": "Press Restore Purchases on the visible trial or purchase card.",
+    "/drums/ui/sounds/element/save": "Press Save Element in the Drum Element editor.",
+    "/drums/ui/sounds/element/load": "Load a saved Drum Element onto the selected pad by name.",
+    "/drums/ui/sounds/element/state": "Drum Element editor status.",
+    "/drums/ui/sounds/myelements": "Your saved Drum Elements for the selected pad (My Elements).",
+    "/drums/ui/sounds/myelements/tap": "Tap a My Elements row by name to put that element on the pad.",
+    "/drums/ui/sounds/changesample/source": "Press a sound list source button (Synth, Stick, Mallet, Rod, Combo, Sampled or All); reads the lit one."
    }
   },
   {
@@ -1401,7 +1435,9 @@
     "/drums/song/timeline/loadtest": "Load a test timeline.",
     "/drums/song/timeline/loadtestphase": "Load a phase test timeline.",
     "/drums/song/editor/selftest": "Fill the editor with a test velocity range.",
-    "/drums/song/editor/selftestarticulations": "Fill the editor with every articulation."
+    "/drums/song/editor/selftestarticulations": "Fill the editor with every articulation.",
+    "/drums/hoststate/export": "Write the captured host state to a file (path).",
+    "/drums/hoststate/import": "Load a host state file (path) as the captured state."
    }
   }
  ],

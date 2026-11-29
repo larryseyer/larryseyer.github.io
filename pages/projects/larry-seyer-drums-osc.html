@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1676 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1703 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -289,7 +289,6 @@
             <tr><td><code>snaremode</code></td><td>int</td><td>Set / read</td><td>Snare mode.</td></tr>
             <tr><td><code>pan</code></td><td>float</td><td>Set / read</td><td>Player pan.</td></tr>
             <tr><td><code>volume</code></td><td>float</td><td>Set / read</td><td>Player volume (dB).</td></tr>
-            <tr><td><code>outputlevel</code></td><td>float</td><td>Set / read</td><td>Output level (percent).</td></tr>
             <tr><td><code>outputbus</code></td><td>int</td><td>Set / read</td><td>Output pair the player is routed to.</td></tr>
             <tr><td><code>midichannel</code></td><td>int</td><td>Set / read</td><td>MIDI channel (1-16).</td></tr>
             <tr><td><code>midi/live</code></td><td>string</td><td>Read</td><td>Hi-hat position, mod wheel, pitch wheel and sustain (CC 64) last received over MIDI.</td></tr>
@@ -298,7 +297,6 @@
             <tr><td><code>meter/voicecount</code></td><td>int</td><td>Read</td><td>Voices playing.</td></tr>
             <tr><td><code>meter/noteons</code></td><td>int</td><td>Read</td><td>Notes played.</td></tr>
             <tr><td><code>meter/lufs</code></td><td>float</td><td>Read</td><td>Loudness (LUFS).</td></tr>
-            <tr><td><code>meter/gainreduction</code></td><td>float</td><td>Read</td><td>Gain reduction (dB).</td></tr>
             <tr><td><code>fillactive</code></td><td>0/1</td><td>Read</td><td>1 while a fill is playing.</td></tr>
             <tr><td><code>fillstate</code></td><td>int</td><td>Read</td><td>What the Fill button shows: 0 off, 1 a fill playing, 2 drum solo, 3 armed.</td></tr>
             <tr><td><code>morph/build</code></td><td>string</td><td>Read</td><td>Status of the kit&rsquo;s morph build.</td></tr>
@@ -332,13 +330,13 @@
             <tr><td><code>output/sampler/enabled</code></td><td>int 0/1</td><td>Set / read</td><td>Play this player through the sampler.</td></tr>
             <tr><td><code>output/synth/enabled</code></td><td>int 0/1</td><td>Set / read</td><td>Play this player through the drum synth.</td></tr>
             <tr><td><code>output/midiLevel</code></td><td>float</td><td>Set / read</td><td>MIDI output level (percent).</td></tr>
-            <tr><td><code>output/samplerLevel</code></td><td>float</td><td>Set / read</td><td>Sampler output level (percent).</td></tr>
-            <tr><td><code>output/synthLevel</code></td><td>float</td><td>Set / read</td><td>Synth output level (percent).</td></tr>
             <tr><td><code>fill/force</code></td><td>string</td><td>Set / read</td><td>Make the player&rsquo;s next fill a named fill; "none" cancels.</td></tr>
             <tr><td><code>fill/drawn</code></td><td>string</td><td>Read</td><td>The fill the player drew last.</td></tr>
             <tr><td><code>kit/edited</code></td><td>string</td><td>Read</td><td>The player&rsquo;s edited kit: edited=0, or edited=1 with the number of assigned slots and each sampled slot&rsquo;s file name.</td></tr>
             <tr><td><code>userpattern</code></td><td>string</td><td>Read</td><td>File name of the User Pattern the player is on (empty on a built-in pattern).</td></tr>
             <tr><td><code>solobuild</code></td><td>float</td><td>Read</td><td>How far the drum solo has built, 0 to 1 (0 with no solo).</td></tr>
+            <tr><td><code>preset/edited</code></td><td>int</td><td>Read</td><td>1 while the player’s preset has unsaved changes.</td></tr>
+            <tr><td><code>notelog</code></td><td>string</td><td>Read</td><td>Diagnostic: the player’s last 64 notes with their sample positions.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1032,6 +1030,11 @@
             <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick preset slot 1-10 to its factory preset.</td></tr>
             <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each Quick Pick slot holds, factory or yours.</td></tr>
             <tr><td><code>/drums/quickpick/savenames</code></td><td>string</td><td>Read</td><td>The names a beat or preset save would give right now.</td></tr>
+            <tr><td><code>/drums/persona</code></td><td>string</td><td>Set / read</td><td>Which view is open, quickpick or fullapp. Write fullapp to press Full App, or quickpick to go back to Quick Pick.</td></tr>
+            <tr><td><code>/drums/access/state</code></td><td>string</td><td>Read</td><td>Full app access status.</td></tr>
+            <tr><td><code>/drums/access/notice</code></td><td>string</td><td>Read</td><td>The last notice shown when a trial, purchase or restore opened the full app, with a running count.</td></tr>
+            <tr><td><code>/drums/access/handoff</code></td><td>string</td><td>Read</td><td>Status of trial, offer and store requests passed from a plug-in to its app.</td></tr>
+            <tr><td><code>/drums/access/kept</code></td><td>string</td><td>Read</td><td>How many songs, kits, presets and patterns you have made and kept.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1450,6 +1453,28 @@
             <tr><td><code>/drums/ui/loadoverlay/frames</code></td><td>int</td><td>Read</td><td>Diagnostic: screen refreshes between the loading screen appearing and the last load starting (-1 before the first load).</td></tr>
             <tr><td><code>/drums/ui/menu/chip/hold</code></td><td>int</td><td>Send</td><td>Hold a menu bar by number; on a song menu bank bar this opens its name for renaming.</td></tr>
             <tr><td><code>/drums/ui/sync/geom</code></td><td>string</td><td>Read</td><td>Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/beat/hold</code></td><td>int</td><td>Send</td><td>Press and hold beat slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold player preset slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/menu</code></td><td>int</td><td>Set / read</td><td>Open (1) or close (0) Quick Pick’s three-dot menu; reads its rows while it is open.</td></tr>
+            <tr><td><code>/drums/ui/preferences/store</code></td><td>string</td><td>Send</td><td>Press a button in App Settings’ Store section (purchase, restore or visit); reads the section’s status.</td></tr>
+            <tr><td><code>/drums/ui/song/step</code></td><td>int</td><td>Send</td><td>Press the top bar’s song arrow: -1 previous, +1 next (in Quick Pick, the previous or next beat).</td></tr>
+            <tr><td><code>/drums/ui/sounds/layer</code></td><td>string</td><td>Set / read</td><td>Sounds tab view: presets (Player Presets list), kit (Drumkit editor) or element (Drum Element editor).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/state</code></td><td>string</td><td>Read</td><td>Player Presets header and tools status.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/rows</code></td><td>string</td><td>Read</td><td>Player Presets list rows as drawn.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/chip</code></td><td>string</td><td>Send</td><td>Tap a Player Presets filter chip by its label.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/search</code></td><td>string</td><td>Send</td><td>Type into the Player Presets search field.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/letter</code></td><td>string</td><td>Send</td><td>Tap a letter row in the Player Presets list (section|letter).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/tap</code></td><td>string</td><td>Send</td><td>Tap a player preset row by name.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/hold</code></td><td>string</td><td>Send</td><td>Press and hold a player preset row by name (Rename and Delete on your own presets).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/press</code></td><td>string</td><td>Send</td><td>Press a Player Presets button: new, save, saveas, edit, unsaved, unsavedsaveas or recallsmaster.</td></tr>
+            <tr><td><code>/drums/ui/alert/button</code></td><td>string</td><td>Set / read</td><td>Press a button on the visible alert by its label; reads the alert status.</td></tr>
+            <tr><td><code>/drums/ui/alert/restore</code></td><td>int</td><td>Set / read</td><td>Press Restore Purchases on the visible trial or purchase card.</td></tr>
+            <tr><td><code>/drums/ui/sounds/element/save</code></td><td>int</td><td>Send</td><td>Press Save Element in the Drum Element editor.</td></tr>
+            <tr><td><code>/drums/ui/sounds/element/load</code></td><td>string</td><td>Send</td><td>Load a saved Drum Element onto the selected pad by name.</td></tr>
+            <tr><td><code>/drums/ui/sounds/element/state</code></td><td>string</td><td>Read</td><td>Drum Element editor status.</td></tr>
+            <tr><td><code>/drums/ui/sounds/myelements</code></td><td>string</td><td>Read</td><td>Your saved Drum Elements for the selected pad (My Elements).</td></tr>
+            <tr><td><code>/drums/ui/sounds/myelements/tap</code></td><td>string</td><td>Send</td><td>Tap a My Elements row by name to put that element on the pad.</td></tr>
+            <tr><td><code>/drums/ui/sounds/changesample/source</code></td><td>string</td><td>Set / read</td><td>Press a sound list source button (Synth, Stick, Mallet, Rod, Combo, Sampled or All); reads the lit one.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1488,6 +1513,8 @@
             <tr><td><code>/drums/song/timeline/loadtestphase</code></td><td>string</td><td>Set / read</td><td>Load a phase test timeline.</td></tr>
             <tr><td><code>/drums/song/editor/selftest</code></td><td>int 0/1</td><td>Send</td><td>Fill the editor with a test velocity range.</td></tr>
             <tr><td><code>/drums/song/editor/selftestarticulations</code></td><td>int 0/1</td><td>Send</td><td>Fill the editor with every articulation.</td></tr>
+            <tr><td><code>/drums/hoststate/export</code></td><td>string</td><td>Set / read</td><td>Write the captured host state to a file (path).</td></tr>
+            <tr><td><code>/drums/hoststate/import</code></td><td>string</td><td>Set / read</td><td>Load a host state file (path) as the captured state.</td></tr>
           </tbody>
         </table>
         </div>
