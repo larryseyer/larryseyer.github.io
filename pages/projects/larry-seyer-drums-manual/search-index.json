@@ -15,7 +15,7 @@
         {
           "id": "how-to-use-this-guide",
           "title": "How to use this guide",
-          "text": "Read Welcome and Getting Started first, then try Quick Pick and Your First Groove . After that you can jump to any chapter. Each chapter is written so you can try the feature the same day you open it. Use the search box and the sidebar, or the Previous / Index / Next links at the end of each chapter."
+          "text": "Read Welcome and Getting Started first, then try Quick Pick and Your First Groove . After that you can jump to any chapter. Each chapter is written so you can try the feature the same day you open it. Use the search box and the sidebar, or the Previous / Index / Next links at the end of each chapter. The tutorial videos have started. Watch them in Welcome: Tutorial videos ."
         },
         {
           "id": "table-of-contents",
@@ -44,7 +44,12 @@
         {
           "id": "thank-you-for-testing",
           "title": "Thank you for testing",
-          "text": "I’m Larry Seyer. Thank you for trying Larry Seyer Drums while it is still a beta. This guide is a stand-in for the tutorial videos I’m still making. It is meant to get you playing quickly, show you where the main features live, and warn you about a few things that are unfinished in this build. It is not the finished teaching series. When those videos are ready, they will be the standard way people learn the app. This guide is for version 0.97.x . The last number goes up with each bug-fix build, so About may show 0.97.0, 0.97.1, and so on. If something in here doesn’t match what you see on screen, trust the app in front of you and tell me . Please send feedback by Monday, December 7."
+          "text": "I’m Larry Seyer. Thank you for trying Larry Seyer Drums while it is still a beta. This guide is a stand-in while I make the tutorial videos. It is meant to get you playing quickly, show you where the main features live, and warn you about a few things that are unfinished in this build. It is not the finished teaching series. The first tutorial videos are up now, and when the series is finished it will be the standard way people learn the app. This guide is for version 0.97.x . The last number goes up with each bug-fix build, so About may show 0.97.0, 0.97.1, and so on. If something in here doesn’t match what you see on screen, trust the app in front of you and tell me . Please send feedback by Monday, December 7."
+        },
+        {
+          "id": "tutorial-videos",
+          "title": "Tutorial videos",
+          "text": "The tutorial videos have started. There is one series for Mac and iPad, and one for iPhone. The iPhone / Mac & iPad switch picks which one you see here, the same way it picks the pictures. New videos are added to the playlist as I finish them. On Mac and iPad Watch the Mac & iPad tutorial videos on YouTube On iPhone The iPhone tutorial videos are coming soon. Until then, the Mac & iPad tutorial videos are a good place to start."
         },
         {
           "id": "what-larry-seyer-drums-is",

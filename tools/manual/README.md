@@ -135,6 +135,15 @@ to only one of those views. Shared text stays outside the fences.
 Do not put shared instructions inside a device fence. Leave a **Screenshot
 needed** note in place when the picture is still missing.
 
+### Tutorial videos
+
+A line that is only `{{tutorial-videos}}` (used in Welcome) becomes the
+tutorial playlist for the reader's device setting, with a small switch above
+it, like a picture pair. The playlist IDs live in `TUTORIAL_PLAYLISTS` at the
+top of `build_manual.py`. To add the iPhone series, paste its playlist ID (the
+part after `list=`) into the `'iphone'` entry and rebuild. An empty entry shows
+a "coming soon" note that points to the other series.
+
 ### Site wording
 
 The product is Larry Seyer Drums (Seyer Drums or LSD is fine). Never use the
