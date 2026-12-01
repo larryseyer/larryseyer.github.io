@@ -992,16 +992,19 @@ def page_head(title: str, description: str, canonical: str) -> str:
   <link rel="apple-touch-icon" href="{TOUCH}">
   <script>
     (function () {{
-      try {{
-        var key = 'lsd-manual-device';
-        var value = localStorage.getItem(key);
-        if (value !== 'iphone' && value !== 'mac') {{
-          var phone = /iPhone|iPod/i.test(navigator.userAgent || '');
-          var narrow = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
-          value = (phone || narrow) ? 'iphone' : 'mac';
-        }}
-        document.documentElement.setAttribute('data-manual-device', value);
-      }} catch (e) {{}}
+      var value;
+      try {{ value = localStorage.getItem('lsd-manual-device'); }} catch (e) {{}}
+      if (value !== 'iphone' && value !== 'mac') {{
+        value = 'mac';
+        try {{
+          if (/iPhone|iPod/i.test(navigator.userAgent || '')) value = 'iphone';
+          else {{
+            var uad = navigator.userAgentData;
+            if (uad && uad.mobile && String(uad.platform || '') === 'iOS') value = 'iphone';
+          }}
+        }} catch (e) {{}}
+      }}
+      document.documentElement.setAttribute('data-manual-device', value);
     }})();
   </script>
 </head>
