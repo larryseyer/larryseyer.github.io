@@ -17,27 +17,27 @@ This is the honest list of things I don't want you to treat as surprises or as b
 - **Sync Folder** (a shared-folder sync in App Settings → Storage) is hidden in this build.
 - **“Marked section”** in audio export is not ready.
 - **Sharing one song from the bank grid** is planned, not in this build.
-- A full REAPER-style multi-select (Command-click toggling, keyboard cut and copy of pills) is planned, not in this build.
+- A full REAPER-style multi-select (Command-click toggling, keyboard cut and copy of Blocks) is planned, not in this build.
 - **MIDI Learn** is on mixer faders only. There is no global bindings pane, and you can't learn arbitrary controls yet.
 - Some bigger sync ideas (a companion plug-in, bidirectional folder sync) are parked and not in this beta.
 
 ## In the build, but provisional or unfinished
 
-- **The Sounds page is new and may change.** Player Presets, the Drumkit editor and the Drum Element editor work, but the page is not frozen, and the synth kits are still waiting on my listening pass.
+- **The Sounds page is new and may change.** Sound Presets, the Sound Kit page and the Drum Element editor work, but the page is not frozen, and the synth kits are still waiting on my listening pass.
 - **Auto routing in the AUv3.** The AUv3 doesn't learn the host's stereo or multi-output choice, so Auto keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. See [Using the Plug-in in a Host](12-using-the-plugin.md).
 - **Quantize** has new tools I'm still A/B'ing. If it feels wrong, tell me.
 - **Device power budgets** on iPhone and iPad are calibrated and still marked provisional in the code. The messages and the load meter are real; the exact limits may still move.
-- **Recording into a pill** from the iOS app while it is attached to an AUv3, and some attached-editing paths, are still being retested.
-- **Dragging MIDI files** onto a pill row or pool column is still being retested. Use Import → MIDI File if a drag doesn't take.
+- **Recording into a Block** from the iOS app while it is attached to an AUv3, and some attached-editing paths, are still being retested.
+- **Dragging MIDI files** onto a Block row or Pattern Pool column is still being retested. Use Import → MIDI File if a drag doesn't take.
 - Host-specific steps (Logic Pro, REAPER, Ableton Live, Cubase, Studio One, Bitwig, GarageBand, AUM and others) have not all been demonstrated end-to-end for the finished tutorials. If a named host behaves unexpectedly, that report is especially useful — please include the host name, version and plug-in format.
 
 ## Things that can look like bugs, but are how it works
 
 - **Save is what makes an edit permanent.** Done in an editor is not the same as Save.
-- **Gaps on a pill row are legal** and play silence for that player.
+- **Gaps on a Block row are legal** and play silence for that player.
 - **Factory Asleep** is silent, so it plays no fill. The name itself is not a mute; an edited level can change that.
-- **Lock** freezes preset, kit, energy, pill and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
-- **A player preset leaves Energy alone.** It restores sound and mix only.
+- **Lock** freezes Sound Preset, kit, energy, pattern and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
+- **A Sound Preset leaves Energy alone.** It restores sound and mix only.
 - **Ableton Link** shares tempo and phase. Start/stop sync is a separate option.
 - **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns go to their own separate outputs.
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.

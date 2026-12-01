@@ -62,7 +62,7 @@
       <div class="container">
         <h2>What Larry Seyer Drums Is</h2>
         <p>Larry Seyer Drums is a four-player, playback-only rhythm-generation instrument. It plays pre-existing MIDI patterns through kits, where a kit may use sampled voices, procedurally-synthesized voices, or a mix of both. Each of the four players is fully independent &mdash; its own mode, its own kit, its own pattern, its own timeline lane, its own mixer channel &mdash; and live performance is treated as a first-class use case alongside studio work. Larry Seyer Drums is both a standalone product and an embeddable engine: the same compiled code serves both, with the difference expressed only as configuration, never as a separate build.</p>
-        <p>The shortest description is four words: <strong>a live drum arrangement instrument.</strong> <em>Live</em> is why energy and tempo react in real time. <em>Drum</em> is why there is no audio recording or waveform editing and why Version 1.0 is built entirely around drums. <em>Arrangement</em> is why "pills" exist as the playback unit and why each player's lane is independent. <em>Instrument</em> is why Larry Seyer Drums can be played live, driven from a DAW, or programmed.</p>
+        <p>The shortest description is four words: <strong>a live drum arrangement instrument.</strong> <em>Live</em> is why energy and tempo react in real time. <em>Drum</em> is why there is no audio recording or waveform editing and why Version 1.0 is built entirely around drums. <em>Arrangement</em> is why Pattern Blocks exist as the playback unit and why each player's lane is independent. <em>Instrument</em> is why Larry Seyer Drums can be played live, driven from a DAW, or programmed.</p>
       </div>
     </section>
 
@@ -72,7 +72,7 @@
         <h2>The First Principles</h2>
         <ul class="features">
           <li><strong>Playback-only.</strong> Larry Seyer Drums does not record audio or capture MIDI, and it does not generate MIDI at runtime. The real-time audio thread reads pre-resolved configurations and pre-existing MIDI files and emits sound. Everything else is worker- or message-thread work.</li>
-          <li><strong>Patterns are role-bearing playback units.</strong> A "pill" placed on a lane carries a pattern, a phrase role, and an energy level. Pills are the sole playback authority &mdash; no pill covering a lane means designed silence, with no fallback pattern.</li>
+          <li><strong>Patterns are role-bearing playback units.</strong> A Pattern Block placed on a lane carries a pattern, a phrase role, and an energy level. Blocks are the sole playback authority &mdash; no Block covering a lane means designed silence, with no fallback pattern.</li>
           <li><strong>Four independent players.</strong> Each player owns its mode, kit, pattern lane, mixer channel, and timeline. The four lanes are independent arrangements that happen to share a single transport clock.</li>
           <li><strong>Signed, transport-shaped time.</strong> Bar 1 is the first measure; the ruler skips 0 (a tape-machine convention), and negative bars are first-class positions. Pre-roll is simply the cursor sitting at bar -1.</li>
           <li><strong>Pro-audio convention is the silent tiebreaker.</strong> When a consumer shortcut and a pro-audio convention diverge, the convention wins.</li>
@@ -103,7 +103,7 @@
     <section class="section">
       <div class="container">
         <h2>Energy and Feel</h2>
-        <p>Energy levels are a per-pill performance modifier that changes how a pattern is performed without altering the pattern file. Seven named levels &mdash; Asleep, Chilled, Relaxed, Normal, Alert, Excited, Energetic &mdash; each carry per-element velocity scaling, per-element timing offset, articulation choices, and a tempo-offset percentage. Crucially, this is dispatch-time transformation of events that already exist; no new MIDI is invented at play time. The seven slot definitions are remembered per song, so editing what "Excited" means in one song does not change it in another.</p>
+        <p>Energy levels are a per-Block performance modifier that changes how a pattern is performed without altering the pattern file. Seven named levels &mdash; Asleep, Chilled, Relaxed, Normal, Alert, Excited, Energetic &mdash; each carry per-element velocity scaling, per-element timing offset, articulation choices, and a tempo-offset percentage. Crucially, this is dispatch-time transformation of events that already exist; no new MIDI is invented at play time. The seven slot definitions are remembered per song, so editing what "Excited" means in one song does not change it in another.</p>
       </div>
     </section>
 

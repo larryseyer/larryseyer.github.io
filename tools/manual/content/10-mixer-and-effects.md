@@ -56,7 +56,7 @@ The master strip has trim, a limiter, and mixer presets for recalling a whole bo
 
 That's enough for a stereo mix in the app. If you're using the plug-in and you want separate outputs, read [Using the Plug-in in a Host](12-using-the-plugin.md) before you change the mode. The steps in a host are a little different.
 
-**Audio export** is Export → Audio. You can render the master mix, a player, all players as stems, a player bus, or all buses. Player sources always render as separate stems. Formats include WAV and AIFF at 16, 24 or 32-bit float, FLAC up to 24-bit, and OGG. You can export the whole song or selected pills. “Marked section” is not ready in this build, so you won't find a working marked-region export yet.
+**Audio export** is Export → Audio. You can render the master mix, a player, all players as stems, a player bus, or all buses. Player sources always render as separate stems. Formats include WAV and AIFF at 16, 24 or 32-bit float, FLAC up to 24-bit, and OGG. You can export the whole song or selected Blocks. “Marked section” is not ready in this build, so you won't find a working marked-region export yet.
 
 A few honest limits:
 

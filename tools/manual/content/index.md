@@ -24,10 +24,10 @@ The tutorial videos have started. Watch them in [Welcome: Tutorial videos](01-we
 3. [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md) — play in seconds, open the full app, then build your own song
 4. [Players](04-players.md) — the four player cards, presets, Fill, Solo and Lock
 5. [Energy and Feel](05-energy.md) — the seven energy levels, and how a pattern changes without changing the notes
-6. [Songs: Arranging](06-songs.md) — pills, the pill pool, fills, lifts, banks and playing live
-7. [The Pattern Editor](07-pattern-editor.md) — edit notes, velocity, feel, and record into a pill
+6. [Songs: Arranging](06-songs.md) — Pattern Blocks, the Pattern Pool, fills, lifts, banks and playing live
+7. [The Block Editor](07-pattern-editor.md) — edit notes, velocity, feel, and record into a Block
 8. [Bringing in Grooves](08-bringing-in-grooves.md) — import a MIDI file and generate a style
-9. [Sounds and a Feature Called Morph](09-sounds.md) — player presets, the Drumkit and Drum Element editors, and Morph *(the Sounds page is new and may still change)*
+9. [Sounds and a Feature Called Morph](09-sounds.md) — Sound Presets, Sound Kit, the Drum Element editor, and Morph *(the Sounds page is new and may still change)*
 10. [Mixer and Effects](10-mixer-and-effects.md) — the mixer, EQ, compression, reverb, delay, tape and export
 11. [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md) — the clock, Ableton Link, playing and controlling the app from MIDI
 12. [Using the Plug-in in a Host](12-using-the-plugin.md) — the AUv3 plug-in, stereo versus multi-out, and how to work in a host

@@ -39,14 +39,14 @@ You can use as much or as little of the app's own song side as you want.
 
 **1. As a drum sound module.** Your host's MIDI plays Larry Seyer Drums' kits.
 
-- Start a **New Song** with no pills. With no pill, the app plays nothing on its own.
+- Start a **New Song** with no Pattern Blocks. With no Block, the app plays nothing on its own.
 - Set **MIDI Input Layout** to GM (or EX, if that's what you're sending). Check it; older settings may still open on EX.
 - Each player listens on its own channel (Player 1 on 1 through Player 4 on 4 by default), so four tracks can play four kits.
 - The control channel and the Program Change channel (both 16 by default) never play drums.
 
 **2. Using Larry Seyer Drums' own Songs, following the host.**
 
-- Leave Host Sync on. Pills, energy, fills and lifts play in time with the host, from any bar, at the host's tempo.
+- Leave Host Sync on. Blocks, energy, fills and lifts play in time with the host, from any bar, at the host's tempo.
 
 **3. Both.** Larry Seyer Drums writes the part, and the host keeps it — by recording the plug-in's MIDI output, or by exporting or dragging a MIDI file onto a track, then playing that track back as a sound module. Set Input Layout to match the file: EX for EX, GM for GM.
 
@@ -106,7 +106,7 @@ The AUv3 can't present file pickers, so import and export of files happen in the
 
 The AUv3 shares the device with the host and any other plug-ins, and it makes the same power check as the app. Extra SeyerComps may fall back to Simple Comp, and tape and extra reverbs may be held back. Keep effects light on iPhone. The Quick Pick plug-in window has no load meter, so use the host's CPU display if it has one, or open the full app and watch the meter there.
 
-Attached editing and recording on iOS are still being retested. If “Open full Larry Seyer Drums” or recording into a pill while attached misbehaves, that's a high-value report.
+Attached editing and recording on iOS are still being retested. If “Open full Larry Seyer Drums” or recording into a Block while attached misbehaves, that's a high-value report.
 
 ---
 

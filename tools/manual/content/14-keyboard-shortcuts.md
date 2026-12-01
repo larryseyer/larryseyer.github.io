@@ -35,13 +35,13 @@ These are from the default **Larry Seyer Drums** scheme:
 | Option+S | Split (this is S in the DAW 1 scheme) |
 | Command+G | Combine |
 | Command+I | Insert Measures |
-| 1–7 | Set the selected pill's energy |
+| 1–7 | Set the selected Block's energy |
 | L, P, F | Loop, Pre-Fill, Post-Fill |
-| Tab | Show or hide the Pattern Editor |
+| Tab | Show or hide the Block Editor |
 | M | Mixer |
 | Q | Quick Pick |
 | Home / End | Jump in the timeline |
-| Command+P | Pattern Editor |
+| Command+P | Block Editor |
 | Command+F | Find Song (Mac and iPad) |
 
 Command+Shift+S is Save As in the default scheme. If you've switched to DAW 1, that scheme moves Save As to Command+Option+S, because S on its own is Split.
@@ -56,7 +56,7 @@ A few things may not work, and they're worth confirming on the device you're tes
 
 - **Shift+number chords** (for example Command+Option+Shift+1–7, the preset Save As keys) are matched through the **US** number row. On another keyboard layout they may not fire.
 - **Function-key chords** (F3, F9, F10, Shift+F3, Command+F3) need a keyboard that sends function keys. Many iPad and iPhone keyboards have no function row.
-- **Chords iOS keeps for itself** never reach the app. The default scheme avoids them. Two alternate-scheme keys collide: Command+Shift+Tab (DAW 1's second Pattern Editor key, which is the app switcher on iPad) and Command+Option+D (DAW 6 Ripple Delete, which is the iPad Dock).
+- **Chords iOS keeps for itself** never reach the app. The default scheme avoids them. Two alternate-scheme keys collide: Command+Shift+Tab (DAW 1's second Block Editor key, which is the app switcher on iPad) and Command+Option+D (DAW 6 Ripple Delete, which is the iPad Dock).
 - Some keyboards have no **Escape** key. Escape closes what's in front; use the iPadOS substitute on the device if your keyboard doesn't have one.
 
 If you find a shortcut that should work and doesn't, please include the keyboard model and layout, the device, and the scheme you were on.
