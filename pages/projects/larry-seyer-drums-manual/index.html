@@ -39,10 +39,12 @@
       if (value !== 'iphone' && value !== 'mac') {
         value = 'mac';
         try {
-          if (/iPhone|iPod/i.test(navigator.userAgent || '')) value = 'iphone';
+          var ua = navigator.userAgent || '';
+          if (/iPhone|iPod/i.test(ua)) value = 'iphone';
           else {
             var uad = navigator.userAgentData;
-            if (uad && uad.mobile && String(uad.platform || '') === 'iOS') value = 'iphone';
+            if (uad && uad.mobile && /^(iOS|Android)$/.test(String(uad.platform || ''))) value = 'iphone';
+            else if (/Android/i.test(ua) && /Mobile/i.test(ua)) value = 'iphone';
           }
         } catch (e) {}
       }
@@ -132,7 +134,7 @@
 <p>This TestFlight build is <strong>fully unlocked</strong>. You do not need a trial, a purchase, or a serial number; a TestFlight copy counts as the full version. That&rsquo;s on purpose, so you can test the whole app. All four players and all patterns are available; nothing in those areas is held back for testers.</p>
 <p>This beta covers:</p>
 <ul><li>the standalone app on Mac, iPad and iPhone</li><li>the AUv3 plug-in that comes with that app, for use in a host</li></ul>
-<p>VST3, CLAP and the installer version of the AU plug-in are <strong>not</strong> in this TestFlight build.</p>
+<p>VST3 and CLAP versions are <strong>not</strong> in this TestFlight build; they are planned for later. The Mac App Store release is AU.</p>
 </div>
 <ol class="manual-index-list">
 <li><a href="welcome.html"><span class="manual-toc-num">01</span>Welcome</a><p>What Larry Seyer Drums is, and what this beta includes.</p></li>
