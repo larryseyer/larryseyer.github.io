@@ -167,33 +167,44 @@
     var deviceKey = 'lsd-manual-device';
     // Every switch on the page: the one under the chapter title and the small
     // ones above each device-specific picture. They all drive the same setting.
+    // A saved click wins. Otherwise iPhone/iPod (UA or mobile UA-CH on iOS)
+    // default to iPhone; everything else, including iPadOS and Android, to Mac.
+    // Auto-detection is never written to localStorage.
     var deviceSwitches = document.querySelectorAll('.manual-device-switch');
-    function currentDevice() {
-      var value = document.documentElement.getAttribute('data-manual-device');
-      if (value === 'iphone' || value === 'mac') return value;
-      try { value = localStorage.getItem(deviceKey); } catch (e) { value = null; }
-      if (value === 'iphone' || value === 'mac') return value;
-      var phone = /iPhone|iPod/i.test(navigator.userAgent || '');
-      var narrow = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
-      return (phone || narrow) ? 'iphone' : 'mac';
+    function detectDevice() {
+      try {
+        if (/iPhone|iPod/i.test(navigator.userAgent || '')) return 'iphone';
+        var uad = navigator.userAgentData;
+        if (uad && uad.mobile && String(uad.platform || '') === 'iOS') return 'iphone';
+      } catch (e) {}
+      return 'mac';
     }
-    function setDevice(value) {
+    function currentDevice() {
+      try {
+        var value = localStorage.getItem(deviceKey);
+        if (value === 'iphone' || value === 'mac') return value;
+      } catch (e) {}
+      return detectDevice();
+    }
+    function applyDevice(value, save) {
       if (value !== 'iphone' && value !== 'mac') return;
       document.documentElement.setAttribute('data-manual-device', value);
-      try { localStorage.setItem(deviceKey, value); } catch (e) {}
+      if (save) {
+        try { localStorage.setItem(deviceKey, value); } catch (e) {}
+      }
       document.querySelectorAll('.manual-device-switch__btn[data-device]').forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-device') === value));
       });
     }
     if (deviceSwitches.length) {
-      setDevice(currentDevice());
+      applyDevice(currentDevice(), false);
       document.querySelectorAll('.manual-device-switch__btn[data-device]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           // iPhone and Mac pictures differ in height, and every picture above
           // this one swaps too. Keep the tapped switch where it was on screen.
           var anchor = btn.closest('.manual-device-switch') || btn;
           var before = anchor.getBoundingClientRect().top;
-          setDevice(btn.getAttribute('data-device'));
+          applyDevice(btn.getAttribute('data-device'), true);
           var shift = anchor.getBoundingClientRect().top - before;
           if (Math.abs(shift) > 1) {
             // The site uses smooth scrolling; this correction must be instant.
