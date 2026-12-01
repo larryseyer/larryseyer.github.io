@@ -44,6 +44,18 @@
     .video-embed { position: relative; width: 100%; max-width: 900px; margin: 1.5rem auto 0; aspect-ratio: 16 / 9; }
     .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
     .video-caption { font-size: .9rem; opacity: .7; text-align: center; margin-top: .75rem; }
+    /* Same iPhone / Mac & iPad switch as the Beta Tester Guide. Choice is stored as lsd-manual-device. */
+    .manual-device-switch { display: none; width: fit-content; max-width: 100%; margin: 1rem 0 0; padding: .18rem; border: 1px solid var(--color-border, #2c3138); border-radius: var(--radius-lg, 8px); background: var(--color-surface, #1a1d22); gap: .18rem; }
+    html[data-manual-device] .manual-device-switch { display: flex; }
+    .manual-device-switch__btn { appearance: none; margin: 0; padding: .42rem .9rem; border: 0; border-radius: calc(var(--radius-lg, 8px) - 2px); background: transparent; color: var(--color-text-secondary, #a9adb3); font-family: var(--font-mono, ui-monospace, monospace); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .manual-device-switch__btn:hover,
+    .manual-device-switch__btn:focus-visible { color: var(--color-text, #e9e6df); }
+    .manual-device-switch__btn[aria-pressed="true"] { background: var(--color-accent, #f0b44c); color: #16130c; }
+    html[data-manual-device="iphone"] .manual-device-block[data-device="mac"],
+    html[data-manual-device="mac"] .manual-device-block[data-device="iphone"] { display: none; }
+    .video-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1.5rem; background: var(--color-surface, #1a1d22); border: 1px solid var(--color-border, #2c3138); border-top: 3px solid var(--color-accent, #f0b44c); border-radius: 10px; }
+    .video-soon__badge { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent, #f0b44c); }
+    .video-soon__title { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
   </style>
   <script type="application/ld+json">
 {
@@ -146,7 +158,7 @@
       <div class="container">
         <h2>Beta Tester Guide</h2>
         <p>This temporary user manual is for Larry Seyer Drums beta testers while the tutorial videos are in production. <a href="larry-seyer-drums-manual/">Read the Beta Tester Guide &rarr;</a></p>
-        <p><a href="https://www.youtube.com/playlist?list=PLOWvwOadf9-8" target="_blank" rel="noopener noreferrer">Watch the Mac &amp; iPad tutorial videos on YouTube</a> (the iPhone series is coming soon)</p>
+        <p><a href="https://www.youtube.com/playlist?list=PLOWvwOadf9-8" target="_blank" rel="noopener noreferrer">Watch the Mac &amp; iPad tutorial playlist on YouTube</a> (the iPhone playlist is coming soon)</p>
         <p><a href="https://testflight.apple.com/join/Bef5QHtY" target="_blank" rel="noopener noreferrer">Join the beta on TestFlight</a></p>
       </div>
     </section>
@@ -155,11 +167,25 @@
     <section class="section">
       <div class="container">
         <h2>Hear It</h2>
-        <p class="mb-md">Screenshots cannot show you the part that actually matters, which is how it feels to play. The first Mac &amp; iPad walkthrough is up, and more videos are added as they are finished.</p>
-        <div class="video-embed">
-          <iframe src="https://www.youtube.com/embed/S0eXfcenlhU?list=PLOWvwOadf9-8" title="01 Meet Larry Seyer Drums &mdash; Mac &amp; iPad" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <p class="mb-md">Screenshots cannot show you the part that actually matters, which is how it feels to play. The Mac &amp; iPad tutorial playlist is up. The iPhone playlist is coming soon.</p>
+        <div class="manual-device-switch" role="group" aria-label="Show this for">
+          <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
+          <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button>
         </div>
-        <p class="video-caption"><a href="https://www.youtube.com/watch?v=S0eXfcenlhU&amp;list=PLOWvwOadf9-8" target="_blank" rel="noopener noreferrer">Watch the Mac &amp; iPad tutorial videos on YouTube</a></p>
+        <div class="manual-device-block" data-device="mac">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLOWvwOadf9-8" title="Larry Seyer Drums tutorial playlist (Mac &amp; iPad)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="video-caption"><a href="https://www.youtube.com/playlist?list=PLOWvwOadf9-8" target="_blank" rel="noopener noreferrer">Watch the Mac &amp; iPad tutorial playlist on YouTube</a></p>
+        </div>
+        <div class="manual-device-block" data-device="iphone">
+          <div class="video-embed">
+            <div class="video-soon" role="status">
+              <span class="video-soon__badge">Coming soon</span>
+              <p class="video-soon__title">iPhone playlist coming soon</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -392,6 +418,46 @@
   </footer>
 
   <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      var deviceKey = 'lsd-manual-device';
+      var deviceSwitches = document.querySelectorAll('.manual-device-switch');
+      if (!deviceSwitches.length) return;
+      function currentDevice() {
+        var value = document.documentElement.getAttribute('data-manual-device');
+        if (value === 'iphone' || value === 'mac') return value;
+        try { value = localStorage.getItem(deviceKey); } catch (e) { value = null; }
+        if (value === 'iphone' || value === 'mac') return value;
+        var phone = /iPhone|iPod/i.test(navigator.userAgent || '');
+        var narrow = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+        return (phone || narrow) ? 'iphone' : 'mac';
+      }
+      function setDevice(value) {
+        if (value !== 'iphone' && value !== 'mac') return;
+        document.documentElement.setAttribute('data-manual-device', value);
+        try { localStorage.setItem(deviceKey, value); } catch (e) {}
+        document.querySelectorAll('.manual-device-switch__btn[data-device]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-device') === value));
+        });
+      }
+      setDevice(currentDevice());
+      document.querySelectorAll('.manual-device-switch__btn[data-device]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var anchor = btn.closest('.manual-device-switch') || btn;
+          var before = anchor.getBoundingClientRect().top;
+          setDevice(btn.getAttribute('data-device'));
+          var shift = anchor.getBoundingClientRect().top - before;
+          if (Math.abs(shift) > 1) {
+            var rootStyle = document.documentElement.style;
+            var saved = rootStyle.scrollBehavior;
+            rootStyle.scrollBehavior = 'auto';
+            window.scrollTo(window.pageXOffset, window.pageYOffset + shift);
+            rootStyle.scrollBehavior = saved;
+          }
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
