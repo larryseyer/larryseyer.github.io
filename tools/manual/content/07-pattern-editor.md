@@ -1,13 +1,13 @@
 ---
-title: "The Pattern Editor"
-summary: "Edit notes, velocity, feel, and record into a pill."
+title: "The Block Editor"
+summary: "Edit notes, velocity, feel, and record into a Block."
 ---
 
 > Temporary quick-start for TestFlight testers until the tutorial videos are ready.
 
-## Opening a pill and making a change
+## Opening a Block and making a change {#opening-a-pill-and-making-a-change}
 
-Open the Pattern Editor by double-tapping a pill or a phrase tab, or with Command+P.
+Open the Block Editor by double-tapping a Pattern Block or a phrase tab, or with Command+P.
 
 The editor works on a private copy:
 
@@ -26,11 +26,11 @@ You can zoom with pinch, Command+wheel, or the − / + buttons, and fit the patt
 A good first edit: add a few ghost notes to the snare on Pretty Shuffle's Verse.
 
 ::: mac
-![Pattern Editor open on the Pretty Shuffle Verse, with the velocity lane visible and two snare ghost notes selected](images/s14-pattern-editor-verse.png "Pretty Shuffle Verse in the Pattern Editor. The velocity lane is visible, and two snare ghost notes are selected.")
+![Block Editor open on the Pretty Shuffle Verse, with the velocity lane visible and two snare ghost notes selected](images/s14-pattern-editor-verse.png "Pretty Shuffle Verse in the Block Editor. The velocity lane is visible, and two snare ghost notes are selected.")
 :::
 
 ::: iphone
-![Pattern Editor on an iPhone in portrait, open on the Pretty Shuffle Verse with the velocity lane visible](images/s32-iphone-pattern-editor.png "Pretty Shuffle Verse in the Pattern Editor on iPhone: Kick, Snare and Closed Hat rows, with the velocity lane underneath.")
+![Block Editor on an iPhone in portrait, open on the Pretty Shuffle Verse with the velocity lane visible](images/s32-iphone-pattern-editor.png "Pretty Shuffle Verse in the Block Editor on iPhone: Kick, Snare and Closed Hat rows, with the velocity lane underneath.")
 :::
 
 ## Rows, velocity and feel
@@ -41,21 +41,21 @@ Tapping a row name cycles mute and solo. S then M clears them all. Silenced hits
 
 The **velocity lane** can be resized from its grab bar. Press and hold a row name to select a whole drum. Box-select by holding on an empty spot and dragging. You can delete, copy to the next bar, or deselect. Velocity dragging has REL and ABS modes; REL keeps a ceiling so your ghost notes can stay ghost notes while you lift the kicks a little.
 
-Each pill also has a **Feel** row: Energy (with a pencil into the Energy Profile editor), Swing 0–100%, Offset (rush or drag), and Speed from 1/4x to 4x. On a narrow screen these fold into chips.
+Each Block also has a **Feel** row: Energy (with a pencil into the Energy Profile editor), Swing 0–100%, Offset (rush or drag), and Speed from 1/4x to 4x. On a narrow screen these fold into chips.
 
-Snap sets the grid resolution. **Quantize** (Command+Option+Q) can do selected notes or the whole pill, with Grid, Strength, Swing and Catch. It moves timing only, not velocity.
+Snap sets the grid resolution. **Quantize** (Command+Option+Q) can do selected notes or the whole Block, with Grid, Strength, Swing and Catch. It moves timing only, not velocity.
 
 A few of the new quantize tools are still under my A/B listening, so if something about quantize feels off, please tell me.
 
-Time signature is 1–15 over 2, 4, 8 or 16. Changing the numerator re-counts the pill. Length can be 1 to 256 measures. There's also Regrid to Triplet.
+Time signature is 1–15 over 2, 4, 8 or 16. Changing the numerator re-counts the Block. Length can be 1 to 256 measures. There's also Regrid to Triplet.
 
-## Recording into a pill
+## Recording into a Block {#recording-into-a-pill}
 
 You can play a part in from a kit, pads or a keyboard.
 
-Set this up first: MIDI input switched on for the port, the player's channel, and **Input** layout (GM, EX or E-Kit). Then press **Record** (R) to arm the open pill. You'll see a counter, a red outline, and four settings: **Count-in** (0 or 1 bar), **Input** layout, **Record From** (All Channels or 1–16), and **Play Quantized**.
+Set this up first: MIDI input switched on for the port, the player's channel, and **Input** layout (GM, EX or E-Kit). Then press **Record** (R) to arm the open Block. You'll see a counter, a red outline, and four settings: **Count-in** (0 or 1 bar), **Input** layout, **Record From** (All Channels or 1–16), and **Play Quantized**.
 
-Takes add pass after pass while the pill loops. On an overdub, the louder hit is kept. Play Quantized lays the grid over your timing.
+Takes add pass after pass while the Block loops. On an overdub, the louder hit is kept. Play Quantized lays the grid over your timing.
 
 Undo a take is different from Cancel on the editor. Done keeps the take in the Song; Save makes it permanent.
 

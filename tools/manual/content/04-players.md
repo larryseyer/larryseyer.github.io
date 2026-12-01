@@ -14,7 +14,7 @@ The Players page is four cards, one for each drummer. You can show them as a 2×
 Each card has:
 
 - A **badge** with the player number. It's on or off. Off shows a slash; tap the number to turn the player on.
-- **Player Preset**, **MODE**, **Kit**, **Energy**, and **Pill** (a readout; it says “No pattern yet” until that player has a pill).
+- **Sound Preset**, **MODE**, **Kit**, **Energy**, and **Pattern** (a readout; it says “No pattern yet” until that player has a Pattern Block).
 - The **MODE** button shows **DRUMS**. In version 1.0 it is a display only: Drums is the only mode, so tapping it changes nothing. Percussion, shakers and hands are planned for summer 2027.
 - A **volume** knob with a dB readout and a peak/LUFS meter. This is also the level meter you tap to select the player.
 - A **groove row** with beat dots, the time signature and Swing. The iPhone card does not have this row; on iPhone, set Swing in the Energy Profile editor instead.
@@ -26,11 +26,11 @@ The card is a remote control. It shows the same state you'll see on the Songs, S
 On a Mac or iPad you can set a player's colour with C, or assign random colours with Option+C. Those keys are not on iPhone unless an external keyboard is attached.
 
 ::: mac
-![Close-up of the Player 1 card with the level meter along the right edge](images/s07-player-card-level-meter.png "Tap the level meter to select a player. Player 1 is on Dry Cleaner Stick, energy Normal, pill Verse.")
+![Close-up of the Player 1 card with the level meter along the right edge](images/s07-player-card-level-meter.png "Tap the level meter to select a player. Player 1 is on Dry Cleaner Stick, energy Normal, pattern Verse.")
 :::
 
 ::: iphone
-![Player 1 card on an iPhone in portrait, with the level meter along the right edge](images/s28-iphone-player-card.png "Tap the level meter to select a player. Player 1 is on the Dry preset with Dry Cleaner Stick, energy Normal, pill Verse.")
+![Player 1 card on an iPhone in portrait, with the level meter along the right edge](images/s28-iphone-player-card.png "Tap the level meter to select a player. Player 1 is on the Dry preset with Dry Cleaner Stick, energy Normal, pattern Verse.")
 :::
 
 
@@ -40,7 +40,7 @@ On a Mac or iPad you can set a player's colour with C, or assign random colours 
 
 - Repeated manual presses chain fills together.
 - A manual press does not replace a Song fill that is already armed or playing.
-- Fills follow the pill's feel and energy.
+- Fills follow the Block's feel and energy.
 - The factory **Asleep** energy level is silent, so it plays no fill. “Asleep” isn't a hard-wired mute: if you edit that level so it makes sound, fills can play, and if you edit any level to full silence, fills are suppressed.
 
 **Drum solo:** double-click Fill to lock that player into Drum Solo mode (pressing and holding Fill does the same). The button flashes fast. A Song fill that arrives during the solo raises the solo's build. **To end the solo, press Fill again.** That latch is a different thing from Lock.
@@ -51,21 +51,21 @@ On a Mac or iPad keyboard, hold Ctrl+S for Solo In Front: you hear that one play
 
 ## Lock
 
-**Lock** freezes the player's preset, mode, kit, energy, pill and swing. It also disables the card's volume knob and the Fill / solo gestures on the card.
+**Lock** freezes the player's Sound Preset, mode, kit, energy, pattern and swing. It also disables the card's volume knob and the Fill / solo gestures on the card.
 
 **Mute and Solo stay live** after you lock, so you can still bring a player in or out during a performance. A MIDI Fill (control change 21 on that player's channel) still triggers a fill, even when the card's Fill button does not.
 
 If you're setting up for a gig, lock only after you've confirmed Mute, Solo and any MIDI fill control still do what you need.
 
-## Player presets
+## Sound Presets {#player-presets}
 
-A player preset is one tap that brings back a complete player sound and mix. It restores the kit, the channel strips, the sends, EQ, compressor, bus tape, and that player's reverb and delay returns.
+A Sound Preset is one tap that brings back a complete player sound and mix. It restores the kit, the channel strips, the sends, EQ, compressor, bus tape, and that player's reverb and delay returns.
 
 It restores **sound and mix, and leaves Energy alone.** Energy stays with the song.
 
-The picker is grouped as Stick, Mallet, Rod, Combo, Synths and User Player Presets. A green check marks the current preset. The same presets, with search and filters, are on the **Sounds** page; see [Sounds](09-sounds.md#player-presets).
+The picker is grouped as Stick, Mallet, Rod, Combo, Synths and User Sound Presets. A green check marks the current preset. The same presets, with search and filters, are on the **Sounds** page; see [Sounds](09-sounds.md#sound-presets).
 
-Loading a player preset is one Undo step, and a recalled preset always brings back its own saved mix. If the player's preset has edits you haven't saved, picking another one asks first: **Save Changes to …?**, with **Don't Save**, **Cancel** and **Save**.
+Loading a Sound Preset is one Undo step, and a recalled preset always brings back its own saved mix. If the player's Sound Preset has edits you haven't saved, picking another one asks first: **Save Changes to …?**, with **Don't Save**, **Cancel** and **Save**.
 
 There is a tick box, **Also Load Master Fader, Effects and Trim** (“Every Player Hears It”). It's one switch for the whole app. When it's on, loading one player's preset also changes the master that every player goes through, so you'll hear that change on the other players too.
 
@@ -74,16 +74,16 @@ Save versus Save As works the way it does everywhere: Save is for your own items
 You can share a preset as a `.drums-bundle` and open it on another device.
 
 ::: mac
-![Player Preset accordion open on Player 1](images/s08-player-preset-accordion.png "The Player Preset accordion on Player 1, with Also Load Master Fader, Effects and Trim ticked. The card shows the Dry preset.")
+![Sound Preset accordion open on Player 1](images/s08-player-preset-accordion.png "The Sound Preset accordion on Player 1, with Also Load Master Fader, Effects and Trim ticked. The card shows the Dry preset.")
 :::
 
 ::: iphone
-![Player Preset menu open on Player 1 on an iPhone](images/s29-iphone-player-preset-menu.png "The Player Preset menu on iPhone, with Also Load Master Fader, Effects and Trim ticked and the Default, Stick, Mallet, Rod, Combo and Synths groups.")
+![Sound Preset menu open on Player 1 on an iPhone](images/s29-iphone-player-preset-menu.png "The Sound Preset menu on iPhone, with Also Load Master Fader, Effects and Trim ticked and the Default, Stick, Mallet, Rod, Combo and Synths groups.")
 :::
 
 ## Four drummers at once
 
-Turn on Players 2, 3 and 4 from their badges. Each player gets its own column in the pill pool, its own style and its own pill row on the Songs page, plus its own kit, mixer and returns.
+Turn on Players 2, 3 and 4 from their badges. Each player gets its own column in the Pattern Pool, its own style and its own Block row on the Songs page, plus its own kit, mixer and returns.
 
 The four players share **one conductor** — the song's meter and tempo — but each can have its own pattern meter. That's a deeper topic in the Songs chapter; for a first test, keep everyone in 4/4 and give each player a different part.
 

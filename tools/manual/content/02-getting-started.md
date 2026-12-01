@@ -9,7 +9,7 @@ summary: "First launch, the top bar, and a No sound? checklist."
 
 On a fresh launch of the **standalone** app you'll see a short splash, then **Quick Pick**. That's the first screen on purpose: you can be hearing drums in a few seconds, before you learn the rest of the app.
 
-You'll see **Beats** on one side and **Kits** on the other (those are player presets). A fresh installation highlights **Pretty Shuffle** and **Dry**. Tap a beat and a kit to hear that pairing. **Pretty Shuffle** with **Dry** is the example I'll use in later chapters. Quick Pick is always free, and next time it reopens on the beat and kit you last chose.
+You'll see **Beats** on one side and **Kits** on the other (those are sound presets). A fresh installation highlights **Pretty Shuffle** and **Dry**. Tap a beat and a kit to hear that pairing. **Pretty Shuffle** with **Dry** is the example I'll use in later chapters. Quick Pick is always free, and next time it reopens on the beat and kit you last chose.
 
 When you're ready for the full app, press the **Full App** button at the top right of Quick Pick. In this beta it reads **Full version** underneath, because a TestFlight copy counts as the full version. You'll land on the **Players** page, and you can edit whatever you choose from there -- players, the song, kits, the mixer, or a new song of your own. If you chose the default pairing, the song is named **Pretty Shuffle**. You are not limited to the Quick Pick list.
 
@@ -60,7 +60,7 @@ The iPad top bar matches that Mac screenshot.
 
 ## The three-dot menu
 
-The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, Quick Pick, App Settings, Keyboard Shortcuts, Online Manual and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **Quick Pick** bank is last), and the preset groups: Pattern, Player Presets, Sounds Presets, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
+The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, Quick Pick, App Settings, Keyboard Shortcuts, Online Manual and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **Quick Pick** bank is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
 
 Quick Pick has its own shorter three-dot menu, described in [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md#quick-picks-three-dot-menu).
 
@@ -83,10 +83,10 @@ If you're inside a host, the host owns the audio device. There is no audio-devic
 Work down this list, in order. It solves almost every silent first launch.
 
 1. **Is the transport playing?** Press Play. If you're in a host, press Play in the host — the plug-in follows the host by default.
-2. **Is there something to play?** On the Songs page, a player only makes sound from the arrangement when a pill covers the playhead. An empty New Song is silent until you place a pill or send it notes from outside. Quick Pick always has a beat ready.
+2. **Is there something to play?** On the Songs page, a player only makes sound from the arrangement when a Pattern Block covers the playhead. An empty New Song is silent until you place a Block or send it notes from outside. Quick Pick always has a beat ready.
 3. **Is the player switched on?** On the card, tap the player number to turn it on if it's off. A slash on the badge means that player is off.
-4. **Are the MIDI channel and Input Layout right?** If you're sending notes from pads, an e-kit or a host, the player has to be listening on that channel, and **MIDI Input Layout** (in App Settings, and next to Record in the Pattern Editor) has to match what you're sending: GM, EX or E-Kit. A fresh install starts on GM. If nothing is arriving, check the inbound MIDI light in the top bar.
-5. **Is something muted or soloed?** Check Mute and Solo on the player card, mute on a pill, and Mute or Solo on mixer strips. If any strip is soloed, the others are dimmed.
+4. **Are the MIDI channel and Input Layout right?** If you're sending notes from pads, an e-kit or a host, the player has to be listening on that channel, and **MIDI Input Layout** (in App Settings, and next to Record in the Block Editor) has to match what you're sending: GM, EX or E-Kit. A fresh install starts on GM. If nothing is arriving, check the inbound MIDI light in the top bar.
+5. **Is something muted or soloed?** Check Mute and Solo on the player card, mute on a Block, and Mute or Solo on mixer strips. If any strip is soloed, the others are dimmed.
 6. **Where is the output going?** In the standalone app, confirm the audio device. In a host, confirm the track output and, if you turned on multi-out, that those extra outputs are actually enabled in the host and routed to something you can hear. See [Using the Plug-in in a Host](12-using-the-plugin.md).
 
 If it's still silent after that, send me a report with your device, system version, and whether you were in the standalone app or a host. [How to Report Problems](17-how-to-report-problems.md) lists what to include.

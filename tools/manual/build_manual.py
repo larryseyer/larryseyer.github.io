@@ -156,6 +156,31 @@ def unique_id(base: str, used: set) -> str:
     return candidate
 
 
+def split_heading_aliases(raw: str) -> tuple[str, list]:
+    """Pull trailing {#alias} tokens off a heading, left to right."""
+    aliases = []
+    while True:
+        m = re.search(r'\s*\{#([a-z0-9-]+)\}\s*$', raw)
+        if not m:
+            break
+        aliases.insert(0, m.group(1))
+        raw = raw[:m.start()].rstrip()
+    return raw, aliases
+
+
+def _alias_spans(aliases: list, ident: str, used: set, warnings: list, src_name: str) -> str:
+    spans = []
+    for alias in aliases:
+        if alias == ident:
+            continue
+        if alias in used:
+            warnings.append('%s: heading alias {#%s} already used' % (src_name, alias))
+            continue
+        used.add(alias)
+        spans.append('<span id="%s" hidden></span>' % alias)
+    return ''.join(spans)
+
+
 def load_hashes() -> dict:
     if not os.path.isfile(HASHES_PATH):
         return {}
@@ -400,23 +425,23 @@ def convert_blocks(text: str, refs: dict, slugs_by_file: dict, used_ids: set,
         hm = re.match(r'^(#{2,4})\s+(.+?)\s*#*\s*$', stripped)
         if hm:
             level = len(hm.group(1))
-            raw = hm.group(2).strip()
+            raw, aliases = split_heading_aliases(hm.group(2).strip())
             ident = unique_id(raw, used_ids)
             inner = inline(raw, refs, slugs_by_file, used_ids, warnings, src_name)
             plain = re.sub(r'<[^>]+>', '', inner)
             headings.append(Heading(level, inner, ident, html.unescape(plain.replace('&rsquo;', "'"))))
-            out.append(_heading_html(level, ident, inner))
+            out.append(_heading_html(level, ident, inner) + _alias_spans(aliases, ident, used_ids, warnings, src_name))
             i += 1
             continue
 
         # A leftover h1 in the body is rendered as h2 so the page keeps a single h1.
         if re.match(r'^#\s+', stripped):
-            raw = re.sub(r'^#\s+', '', stripped).strip()
+            raw, aliases = split_heading_aliases(re.sub(r'^#\s+', '', stripped).strip())
             ident = unique_id(raw, used_ids)
             inner = inline(raw, refs, slugs_by_file, used_ids, warnings, src_name)
             plain = re.sub(r'<[^>]+>', '', inner)
             headings.append(Heading(2, inner, ident, html.unescape(plain.replace('&rsquo;', "'"))))
-            out.append(_heading_html(2, ident, inner))
+            out.append(_heading_html(2, ident, inner) + _alias_spans(aliases, ident, used_ids, warnings, src_name))
             i += 1
             continue
 
@@ -1245,6 +1270,17 @@ def self_test() -> list:
         errors.append('self-test: search text missed a device variant: ' + texts)
     if device.warnings:
         errors.append('self-test: unexpected device warnings: ' + '; '.join(device.warnings))
+
+    alias_md = '## Block corners {#pill-corners}\n\nBody.\n'
+    alias = convert_markdown(alias_md, {}, 'self-test-alias.md')
+    if 'id="block-corners"' not in alias.html:
+        errors.append('self-test: heading id missing after alias: ' + alias.html[:400])
+    if 'id="pill-corners"' not in alias.html:
+        errors.append('self-test: heading alias id missing: ' + alias.html[:400])
+    if '{#pill-corners}' in alias.html or 'pill-corners}' in re.sub(r'<[^>]+>', '', alias.html):
+        errors.append('self-test: alias token leaked into heading text: ' + alias.html[:400])
+    if alias.warnings:
+        errors.append('self-test: unexpected alias warnings: ' + '; '.join(alias.warnings))
 
     bad = convert_markdown('::: watch\nnope\n:::\n', {}, 'self-test-device.md')
     if not any('unknown device block' in w for w in bad.warnings):

@@ -38,7 +38,7 @@ The sounds come from the complete Larry Seyer Acoustic Drum Library. Pat Mastelo
 :::
 
 ::: iphone
-![Players page in iPhone portrait, with Pretty Shuffle on Player 1](images/s24-iphone-players-portrait.png "iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pill Verse.")
+![Players page in iPhone portrait, with Pretty Shuffle on Player 1](images/s24-iphone-players-portrait.png "iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pattern Verse.")
 :::
 
 
@@ -69,20 +69,20 @@ A short list, so you don't go looking for something that isn't here yet:
 
 Larry Seyer Drums has two views: **Quick Pick** and the **full app**.
 
-When you open the standalone app, a short splash is followed by **Quick Pick**. That is the first screen on purpose, and it is always free. You see a list of **Beats**, a list of **Kits** (those are player presets), and the header: **Quick Pick**, **FREE TO PLAY** under it, the **Full App** button at the top right and Quick Pick's own three-dot menu. The line at the bottom shows the beat and kit you have selected, joined with a plus sign.
+When you open the standalone app, a short splash is followed by **Quick Pick**. That is the first screen on purpose, and it is always free. You see a list of **Beats**, a list of **Kits** (those are sound presets), and the header: **Quick Pick**, **FREE TO PLAY** under it, the **Full App** button at the top right and Quick Pick's own three-dot menu. The line at the bottom shows the beat and kit you have selected, joined with a plus sign.
 
-A fresh installation highlights **Pretty Shuffle** and **Dry** (the dry player preset). Beats and Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. Quick Pick remembers the last pair you chose and the tempo you played it at.
+A fresh installation highlights **Pretty Shuffle** and **Dry** (the dry sound preset). Beats and Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. Quick Pick remembers the last pair you chose and the tempo you played it at.
 
-Quick Pick's beats and kits are fixed choices. **Full App** leaves Quick Pick and takes you to the **Players** page, where you can edit whatever you want. In the full app you assign patterns and player presets yourself, and you build songs by dragging pills onto the timeline. You are not limited to the ten Quick Pick beats. See [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md).
+Quick Pick's beats and kits are fixed choices. **Full App** leaves Quick Pick and takes you to the **Players** page, where you can edit whatever you want. In the full app you assign patterns and sound presets yourself, and you build songs by dragging Pattern Blocks onto the timeline. You are not limited to the ten Quick Pick beats. See [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md).
 
 Four main pages sit along the top of the full app: **Players**, **Songs**, **Sounds** and **Mixer**.
 
 - **Players** is the front of the instrument: four cards, energy, and the transport.
-- **Songs** is where you arrange a groove on a timeline by placing pills (phrases) on each player's lane.
-- **Sounds** is where you choose player presets, and under them the kits and their sounds.
+- **Songs** is where you arrange a groove on a timeline by placing Pattern Blocks (phrases) on each player's lane.
+- **Sounds** is where you choose Sound Presets, and under them the kits and their sounds.
 - **Mixer** is the console and the effects.
 
-The Pattern Editor opens from a song pill when you want to change the notes themselves.
+The Block Editor opens from a song's Pattern Block when you want to change the notes themselves.
 
 A new plug-in in a host opens on Quick Pick too, as long as **Show Quick Pick at startup** is on, and a saved host project reopens the way it was saved. The compact AUv3 window on iPhone and iPad is a Quick Pick view of its own, described in [Using the Plug-in in a Host](12-using-the-plugin.md).
 
@@ -93,7 +93,7 @@ App Settings, keyboard shortcuts, import and export, and a way back to Quick Pic
 1. Open the standalone app. After the splash, Quick Pick appears with **Pretty Shuffle** and **Dry** already highlighted. Listen to that pairing, or tap another beat and kit if you want.
 2. Press **Full App** at the top right. You'll land on the Players page, with that groove as a song you can already edit (named **Pretty Shuffle** if you chose the default pair).
 3. If you hear nothing, use the [“No sound?” checklist](02-getting-started.md#no-sound-checklist).
-4. When you're ready to build something of your own, go to [Your first groove](03-quick-pick-and-first-groove.md#build-your-own-song) and drag pills onto the timeline. You are not limited to what Quick Pick offers.
+4. When you're ready to build something of your own, go to [Your first groove](03-quick-pick-and-first-groove.md#build-your-own-song) and drag Pattern Blocks onto the timeline. You are not limited to what Quick Pick offers.
 
 Then come back and read whatever chapter matches what you want to try next.
 

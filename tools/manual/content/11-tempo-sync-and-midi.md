@@ -15,7 +15,7 @@ The sources you'll see are **INT**, **M-OUT**, **HOST** (plug-in only), **M-IN**
 
 An energy level's tempo offset applies only when the app owns the clock.
 
-The **click** has a button on the Songs ruler, and a full page in App Settings → Click: beat-1 and other-beat sounds, Load Audio File, Level, Output, and Listen to one bar. Count-in for recording is separate from a first-pill Pre-Fill.
+The **click** has a button on the Songs ruler, and a full page in App Settings → Click: beat-1 and other-beat sounds, Load Audio File, Level, Output, and Listen to one bar. Count-in for recording is separate from a Pre-Fill on the first Block.
 
 ## Syncing, including Ableton Link
 

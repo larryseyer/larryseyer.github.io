@@ -7,11 +7,11 @@ summary: "Save versus Save As, banks, import and export."
 
 ## Save is what makes an edit permanent
 
-This is the rule I want every tester to remember. You can do a lot of work in a Song, in the Pattern Editor, or on a kit, and still lose it if you never save.
+This is the rule I want every tester to remember. You can do a lot of work in a Song, in the Block Editor, or on a kit, and still lose it if you never save.
 
 - **Save** writes the current item, and only appears on things you created.
 - **Save As…** makes a new named copy and is how you put a song into a bank slot.
-- **Done** in the Pattern Editor keeps edits in the Song, but the Song still needs Save to make them permanent.
+- **Done** in the Block Editor keeps edits in the Song, but the Song still needs Save to make them permanent.
 - **Cancel** backs out of the editor copy.
 
 Names have to be unique, and the app applies Title Case. File pickers reopen at the folder you last used.
