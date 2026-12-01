@@ -167,15 +167,17 @@
     var deviceKey = 'lsd-manual-device';
     // Every switch on the page: the one under the chapter title and the small
     // ones above each device-specific picture. They all drive the same setting.
-    // A saved click wins. Otherwise iPhone/iPod (UA or mobile UA-CH on iOS)
-    // default to iPhone; everything else, including iPadOS and Android, to Mac.
+    // A saved click wins. Otherwise iPhone/iPod and Android phones default to
+    // iPhone; everything else, including iPadOS and Android tablets, to Mac.
     // Auto-detection is never written to localStorage.
     var deviceSwitches = document.querySelectorAll('.manual-device-switch');
     function detectDevice() {
       try {
-        if (/iPhone|iPod/i.test(navigator.userAgent || '')) return 'iphone';
+        var ua = navigator.userAgent || '';
+        if (/iPhone|iPod/i.test(ua)) return 'iphone';
         var uad = navigator.userAgentData;
-        if (uad && uad.mobile && String(uad.platform || '') === 'iOS') return 'iphone';
+        if (uad && uad.mobile && /^(iOS|Android)$/.test(String(uad.platform || ''))) return 'iphone';
+        if (/Android/i.test(ua) && /Mobile/i.test(ua)) return 'iphone';
       } catch (e) {}
       return 'mac';
     }

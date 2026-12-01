@@ -25,7 +25,7 @@
         {
           "id": "whats-in-this-testflight-beta",
           "title": "What’s in this TestFlight beta",
-          "text": "This TestFlight build is fully unlocked . You do not need a trial, a purchase, or a serial number; a TestFlight copy counts as the full version. That’s on purpose, so you can test the whole app. All four players and all patterns are available; nothing in those areas is held back for testers. This beta covers: the standalone app on Mac, iPad and iPhone the AUv3 plug-in that comes with that app, for use in a host VST3, CLAP and the installer version of the AU plug-in are not in this TestFlight build."
+          "text": "This TestFlight build is fully unlocked . You do not need a trial, a purchase, or a serial number; a TestFlight copy counts as the full version. That’s on purpose, so you can test the whole app. All four players and all patterns are available; nothing in those areas is held back for testers. This beta covers: the standalone app on Mac, iPad and iPhone the AUv3 plug-in that comes with that app, for use in a host VST3 and CLAP versions are not in this TestFlight build; they are planned for later. The Mac App Store release is AU."
         }
       ]
     },
@@ -64,7 +64,7 @@
         {
           "id": "whats-not-in-this-beta",
           "title": "What’s not in this beta",
-          "text": "A short list, so you don’t go looking for something that isn’t here yet: VST3, CLAP and the installer AU plug-in are not in this TestFlight build. This beta is the standalone app plus AUv3. There is no trial or purchase to test. The app has those screens, but a TestFlight copy already counts as the full version, so you won’t see them. Kit Packs are planned for summer 2027. They are not available yet. The Sounds page is newly rebuilt and may still change. The Sounds chapter is written from the current app. A few other unfinished items are collected in Known Gaps in This Beta ."
+          "text": "A short list, so you don’t go looking for something that isn’t here yet: VST3 and CLAP versions are not in this TestFlight build; they are planned for later. The Mac App Store release is AU. This beta is the standalone app plus AUv3. There is no trial or purchase to test. The app has those screens, but a TestFlight copy already counts as the full version, so you won’t see them. Kit Packs are planned for summer 2027. They are not available yet. The Sounds page is newly rebuilt and may still change. The Sounds chapter is written from the current app. A few other unfinished items are collected in Known Gaps in This Beta ."
         },
         {
           "id": "how-the-app-is-organized",
@@ -473,7 +473,7 @@
         {
           "id": "what-this-beta-gives-you",
           "title": "What this beta gives you",
-          "text": "In this TestFlight build, the plug-in is the AUv3 that comes with the app. On Mac, hosts see the AUv3 after you have opened the app once. On iPhone and iPad, the same app is both the standalone instrument and the AUv3. VST3, CLAP and the installer AU plug-in are not in this TestFlight build. If your usual host is expecting one of those formats, use a host that loads AUv3, or use the standalone app. Hosts list the plug-in as an instrument. Logic Pro files Audio Units under the maker name Automagic Art (that’s my company name). Look for Larry Seyer Drums there."
+          "text": "In this TestFlight build, the plug-in is the AUv3 that comes with the app. On Mac, hosts see the AUv3 after you have opened the app once. On iPhone and iPad, the same app is both the standalone instrument and the AUv3. VST3 and CLAP versions are not in this TestFlight build; they are planned for later. The Mac App Store release is AU. If your usual host is expecting VST3 or CLAP, use a host that loads AUv3, or use the standalone app. Hosts list the plug-in as an instrument. Logic Pro files Audio Units under the maker name Automagic Art (that’s my company name). Look for Larry Seyer Drums there."
         },
         {
           "id": "what-changes-inside-a-host",
@@ -614,7 +614,7 @@
         {
           "id": "not-in-this-testflight-build",
           "title": "Not in this TestFlight build",
-          "text": "VST3, CLAP and the installer AU plug-in are not included. This beta is the standalone app on Mac, iPad and iPhone, plus the AUv3 plug-in. Windows and Linux come later. There is no native AAX build for Pro Tools. Kit Packs are planned for summer 2027 and are not available yet. There is no trial or purchase to test. The app has those screens, but a TestFlight copy counts as the full version, so the Full App button reads Full version and nothing asks you to pay. That’s on purpose. Sync Folder (a shared-folder sync in App Settings → Storage) is hidden in this build. “Marked section” in audio export is not ready. Sharing one song from the bank grid is planned, not in this build. A full REAPER-style multi-select (Command-click toggling, keyboard cut and copy of Blocks) is planned, not in this build. MIDI Learn is on mixer faders only. There is no global bindings pane, and you can’t learn arbitrary controls yet. Some bigger sync ideas (a companion plug-in, bidirectional folder sync) are parked and not in this beta."
+          "text": "VST3 and CLAP versions are not included; they are planned for later. The Mac App Store release is AU. This beta is the standalone app on Mac, iPad and iPhone, plus the AUv3 plug-in. Windows and Linux come later. There is no native AAX build for Pro Tools. Kit Packs are planned for summer 2027 and are not available yet. There is no trial or purchase to test. The app has those screens, but a TestFlight copy counts as the full version, so the Full App button reads Full version and nothing asks you to pay. That’s on purpose. Sync Folder (a shared-folder sync in App Settings → Storage) is hidden in this build. “Marked section” in audio export is not ready. Sharing one song from the bank grid is planned, not in this build. A full REAPER-style multi-select (Command-click toggling, keyboard cut and copy of Blocks) is planned, not in this build. MIDI Learn is on mixer faders only. There is no global bindings pane, and you can’t learn arbitrary controls yet. Some bigger sync ideas (a companion plug-in, bidirectional folder sync) are parked and not in this beta."
         },
         {
           "id": "in-the-build-but-provisional-or-unfinished",

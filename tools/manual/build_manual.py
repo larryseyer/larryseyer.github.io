@@ -997,10 +997,12 @@ def page_head(title: str, description: str, canonical: str) -> str:
       if (value !== 'iphone' && value !== 'mac') {{
         value = 'mac';
         try {{
-          if (/iPhone|iPod/i.test(navigator.userAgent || '')) value = 'iphone';
+          var ua = navigator.userAgent || '';
+          if (/iPhone|iPod/i.test(ua)) value = 'iphone';
           else {{
             var uad = navigator.userAgentData;
-            if (uad && uad.mobile && String(uad.platform || '') === 'iOS') value = 'iphone';
+            if (uad && uad.mobile && /^(iOS|Android)$/.test(String(uad.platform || ''))) value = 'iphone';
+            else if (/Android/i.test(ua) && /Mobile/i.test(ua)) value = 'iphone';
           }}
         }} catch (e) {{}}
       }}
