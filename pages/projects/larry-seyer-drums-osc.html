@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1703 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1707 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -87,7 +87,7 @@
           <li><strong>Reading a value</strong>Send an address with no argument and Larry Seyer Drums replies with its current value. Sending a value sets it and the new value comes back as confirmation.</li>
           <li><strong>Live updates</strong>Readable values that change are sent automatically, up to 30 times a second, and a full set of current values is sent when OSC starts.</li>
           <li><strong>Argument types</strong>Arguments are 32-bit integers, 32-bit floats or strings. On/off values are sent and received as the integers 0 and 1. Addresses must match exactly; wildcard patterns are not used.</li>
-          <li><strong>Numbering</strong>Players and song lanes are numbered 1-4 where the address says <code>&lt;1-4&gt;</code>. Everything else (mixer channels, buses, effect returns, slots, pills and energy levels) counts from 0. A range such as <code>&lt;0-95&gt;</code> means one address for each number.</li>
+          <li><strong>Numbering</strong>Players and song lanes are numbered 1-4 where the address says <code>&lt;1-4&gt;</code>. Everything else (mixer channels, buses, effect returns, slots, blocks and energy levels) counts from 0. A range such as <code>&lt;0-95&gt;</code> means one address for each number.</li>
         </ul>
 
         <h2 id="osc-contents">Contents</h2>
@@ -102,7 +102,7 @@
           <li><a href="#osc-synth">Drum synth (per player)</a></li>
           <li><a href="#osc-songs">Songs and banks</a></li>
           <li><a href="#osc-timeline">Song timeline editing</a></li>
-          <li><a href="#osc-pills">Song pills</a></li>
+          <li><a href="#osc-pills">Pattern Blocks</a></li>
           <li><a href="#osc-editor">Pattern editor</a></li>
           <li><a href="#osc-energy">Energy</a></li>
           <li><a href="#osc-sounds">Sounds and kits</a></li>
@@ -205,8 +205,8 @@
             <tr><td><code>/drums/midi/activity</code></td><td>string</td><td>Read</td><td>Counts of incoming program, bank and transport messages.</td></tr>
             <tr><td><code>/drums/midi/notechannelmask</code></td><td>int</td><td>Set / read</td><td>Bit mask of MIDI channels allowed to play drum elements.</td></tr>
             <tr><td><code>/drums/midi/bankselectmode</code></td><td>int</td><td>Set / read</td><td>Bank Select mode: 0 = CC 0 value is the bank, 1 = standard.</td></tr>
-            <tr><td><code>/drums/midi/pilltrigger</code></td><td>int</td><td>Set / read</td><td>Press remote pill-trigger button 0-3, as CC 101-104 would.</td></tr>
-            <tr><td><code>/drums/midi/pillpresses</code></td><td>string</td><td>Read</td><td>Counts of incoming pill-trigger presses.</td></tr>
+            <tr><td><code>/drums/midi/blocktrigger</code></td><td>int</td><td>Set / read</td><td>Press remote block-trigger button 0-3, as CC 101-104 would.</td></tr>
+            <tr><td><code>/drums/midi/blockpresses</code></td><td>string</td><td>Read</td><td>Counts of incoming block-trigger presses.</td></tr>
             <tr><td><code>/drums/midi/fadercc</code></td><td>string</td><td>Set / read</td><td>Assign mixer faders to MIDI CCs on the MIDI control channel.</td></tr>
             <tr><td><code>/drums/midi/controlchannel</code></td><td>int</td><td>Set / read</td><td>MIDI control channel (1-16, default 16) for the all-lanes lift, global CCs and learned mixer faders.</td></tr>
             <tr><td><code>/drums/midi/inputlayout</code></td><td>int</td><td>Set / read</td><td>Drum map incoming notes are read in: 0 = GM, 1 = EX, 2 = E-Kit.</td></tr>
@@ -214,7 +214,7 @@
             <tr><td><code>/drums/midi/controlchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) whose own channel is the control channel, or 0 when it is no player&rsquo;s channel.</td></tr>
             <tr><td><code>/drums/midi/cc&lt;cc&gt;/held</code></td><td>int</td><td>Read</td><td>Which MIDI channels are holding this trigger CC&rsquo;s press latch (one bit per channel).</td></tr>
             <tr><td><code>/drums/midi/triggerlatches/release</code></td><td>&mdash;</td><td>Send</td><td>Release every trigger CC&rsquo;s press latch on every channel.</td></tr>
-            <tr><td><code>/drums/midi/quickpickchannel</code></td><td>int</td><td>Set / read</td><td>Quick Pick channel: 0 = Off (the default) or 1-16. Notes 36-45 on it choose a beat and 46-55 a player preset; they play no drums.</td></tr>
+            <tr><td><code>/drums/midi/quickpickchannel</code></td><td>int</td><td>Set / read</td><td>Quick Pick channel: 0 = Off (the default) or 1-16. Notes 36-45 on it choose a beat and 46-55 a sound preset; they play no drums.</td></tr>
             <tr><td><code>/drums/midi/quickpickchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) set to the Quick Pick channel, which then stops hearing notes from it, or 0 when none is or the channel is Off.</td></tr>
           </tbody>
         </table>
@@ -304,13 +304,13 @@
             <tr><td><code>kit/snapshot</code></td><td>string</td><td>Read</td><td>File path of the kit preset in use.</td></tr>
             <tr><td><code>kit/snapshotid</code></td><td>string</td><td>Read</td><td>ID of the kit preset in use.</td></tr>
             <tr><td><code>kit/index</code></td><td>int</td><td>Read</td><td>Catalog index of the loaded kit.</td></tr>
-            <tr><td><code>preset/id</code></td><td>string</td><td>Read</td><td>ID of the player preset the player shows.</td></tr>
+            <tr><td><code>preset/id</code></td><td>string</td><td>Read</td><td>ID of the sound preset the player shows.</td></tr>
             <tr><td><code>audition</code></td><td>int</td><td>Send</td><td>Play a single drum element (by element number).</td></tr>
             <tr><td><code>pf/markermask</code></td><td>int</td><td>Read</td><td>Diagnostic: bars of the pattern that carry a lift.</td></tr>
             <tr><td><code>pf/snarenote</code></td><td>int</td><td>Read</td><td>Diagnostic: the groove&rsquo;s snare note (-1 when none).</td></tr>
             <tr><td><code>pf/patternbars</code></td><td>int</td><td>Read</td><td>Diagnostic: bars in the current pattern.</td></tr>
-            <tr><td><code>pill/name</code></td><td>string</td><td>Read</td><td>Name of the pill playing on this player&rsquo;s lane.</td></tr>
-            <tr><td><code>pill/pattern</code></td><td>string</td><td>Read</td><td>Content of the pill playing on this player&rsquo;s lane.</td></tr>
+            <tr><td><code>block/name</code></td><td>string</td><td>Read</td><td>Name of the block playing on this player&rsquo;s lane.</td></tr>
+            <tr><td><code>block/pattern</code></td><td>string</td><td>Read</td><td>Content of the block playing on this player&rsquo;s lane.</td></tr>
             <tr><td><code>kit/resident</code></td><td>string</td><td>Read</td><td>Kit file the sampler actually has loaded.</td></tr>
             <tr><td><code>kit/capabilities</code></td><td>string</td><td>Read</td><td>Articulations the loaded kit supports.</td></tr>
             <tr><td><code>pattern/name</code></td><td>string</td><td>Read</td><td>Name of the selected pattern.</td></tr>
@@ -325,7 +325,7 @@
             <tr><td><code>fill/capturedlastdrawn</code></td><td>int</td><td>Read</td><td>Diagnostic: last preloaded fill drawn.</td></tr>
             <tr><td><code>fill/capturedcursor</code></td><td>int</td><td>Read</td><td>Diagnostic: preloaded fill draw position.</td></tr>
             <tr><td><code>fill/subdivision</code></td><td>string</td><td>Read</td><td>Diagnostic: feel (straight or triplet) fills are matched to.</td></tr>
-            <tr><td><code>energy</code></td><td>int</td><td>Set / read</td><td>Energy level 0-6 of the pill playing on this lane.</td></tr>
+            <tr><td><code>energy</code></td><td>int</td><td>Set / read</td><td>Energy level 0-6 of the block playing on this lane.</td></tr>
             <tr><td><code>output/midi/enabled</code></td><td>int 0/1</td><td>Set / read</td><td>Send this player&rsquo;s notes as MIDI.</td></tr>
             <tr><td><code>output/sampler/enabled</code></td><td>int 0/1</td><td>Set / read</td><td>Play this player through the sampler.</td></tr>
             <tr><td><code>output/synth/enabled</code></td><td>int 0/1</td><td>Set / read</td><td>Play this player through the drum synth.</td></tr>
@@ -433,10 +433,10 @@
             <tr><td><code>/drums/song/position/bar</code></td><td>int</td><td>Read</td><td>Current song bar.</td></tr>
             <tr><td><code>/drums/song/position/barsfractional</code></td><td>float</td><td>Read</td><td>Current song position in bars.</td></tr>
             <tr><td><code>/drums/song/position/barlog</code></td><td>string</td><td>Read</td><td>Bars entered since playback started.</td></tr>
-            <tr><td><code>/drums/song/activeplayers</code></td><td>int</td><td>Read</td><td>Bit mask of lanes playing a pill now.</td></tr>
+            <tr><td><code>/drums/song/activeplayers</code></td><td>int</td><td>Read</td><td>Bit mask of lanes playing a block now.</td></tr>
             <tr><td><code>/drums/song/endbehavior</code></td><td>int</td><td>Set / read</td><td>At the end of the song: 0 = loop song, 1 = loop last bars, 2 = stop.</td></tr>
-            <tr><td><code>/drums/song/launchquantize</code></td><td>int</td><td>Set / read</td><td>When a triggered pill starts: 0 = end of pill, 1 = next bar, 2 = two bars, 3 = four bars.</td></tr>
-            <tr><td><code>/drums/song/autofillonpillchange</code></td><td>int</td><td>Set / read</td><td>Play a fill when a remote trigger changes the pill (0/1).</td></tr>
+            <tr><td><code>/drums/song/launchquantize</code></td><td>int</td><td>Set / read</td><td>When a triggered block starts: 0 = end of block, 1 = next bar, 2 = two bars, 3 = four bars.</td></tr>
+            <tr><td><code>/drums/song/autofillonblockchange</code></td><td>int</td><td>Set / read</td><td>Play a fill when a remote trigger changes the block (0/1).</td></tr>
             <tr><td><code>/drums/song/appliedcount</code></td><td>int</td><td>Read</td><td>Songs applied since launch.</td></tr>
             <tr><td><code>/drums/song/grid/open</code></td><td>int</td><td>Set / read</td><td>Song grid: 0 = close, 1 = open to load, 2 = open to save.</td></tr>
             <tr><td><code>/drums/song/grid/tap</code></td><td>int</td><td>Set / read</td><td>Tap a slot in the open song grid.</td></tr>
@@ -449,12 +449,12 @@
             <tr><td><code>/drums/song/grid/done</code></td><td>&mdash;</td><td>Send</td><td>Press Done on the open song grid (cancels a song waiting for its slot).</td></tr>
             <tr><td><code>/drums/song/track/&lt;1-4&gt;/loopanchor</code></td><td>string</td><td>Read</td><td>Where the lane&rsquo;s loop is anchored.</td></tr>
             <tr><td><code>/drums/song/editcursorbar</code></td><td>int</td><td>Set / read</td><td>Edit cursor bar.</td></tr>
-            <tr><td><code>/drums/song/armedpill</code></td><td>string</td><td>Read</td><td>The pill armed to play next, as "lane,pill", or empty when none is armed.</td></tr>
+            <tr><td><code>/drums/song/armedblock</code></td><td>string</td><td>Read</td><td>The block armed to play next, as "lane,block", or empty when none is armed.</td></tr>
           </tbody>
         </table>
         </div>
         <h2 id="osc-timeline">Song timeline editing</h2>
-        <p>Arrange pills, time signature changes and styles on the song timeline.</p>
+        <p>Arrange blocks, time signature changes and styles on the song timeline.</p>
         <div class="osc-table-wrap">
         <table class="osc-table">
           <thead><tr><th>Address</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
@@ -465,27 +465,27 @@
             <tr><td><code>/drums/song/conductor/insert</code></td><td>string</td><td>Set / read</td><td>Insert a meter change: "bar,num,den" or "bar,num,den,tempo".</td></tr>
             <tr><td><code>/drums/song/conductor/count</code></td><td>string</td><td>Set / read</td><td>Set a change&rsquo;s count: "bar,count".</td></tr>
             <tr><td><code>/drums/song/conductor/delete</code></td><td>int</td><td>Set / read</td><td>Delete the change at a bar.</td></tr>
-            <tr><td><code>/drums/song/conductor/droppill</code></td><td>string</td><td>Set / read</td><td>Drop a pill: "lane,bar,num,den".</td></tr>
-            <tr><td><code>/drums/song/conductor/droppillatrelease</code></td><td>string</td><td>Set / read</td><td>Drop a pill where a drag is released: "lane,bar,num,den".</td></tr>
-            <tr><td><code>/drums/song/conductor/clear</code></td><td>int 0/1</td><td>Send</td><td>Clear every pill and meter change.</td></tr>
+            <tr><td><code>/drums/song/conductor/dropblock</code></td><td>string</td><td>Set / read</td><td>Drop a block: "lane,bar,num,den".</td></tr>
+            <tr><td><code>/drums/song/conductor/dropblockatrelease</code></td><td>string</td><td>Set / read</td><td>Drop a block where a drag is released: "lane,bar,num,den".</td></tr>
+            <tr><td><code>/drums/song/conductor/clear</code></td><td>int 0/1</td><td>Send</td><td>Clear every block and meter change.</td></tr>
             <tr><td><code>/drums/song/conductor/pending</code></td><td>string</td><td>Read</td><td>Pending time signature suggestion.</td></tr>
             <tr><td><code>/drums/song/conductor/suggest/accept</code></td><td>int 0/1</td><td>Send</td><td>Accept the suggestion.</td></tr>
             <tr><td><code>/drums/song/conductor/suggest/decline</code></td><td>int 0/1</td><td>Send</td><td>Decline the suggestion.</td></tr>
             <tr><td><code>/drums/song/pool/style</code></td><td>string</td><td>Set / read</td><td>Pick a style for a pool column: "column,style".</td></tr>
-            <tr><td><code>/drums/song/pool/droplibrarypill</code></td><td>string</td><td>Set / read</td><td>Drop a library pill: "lane,bar,section".</td></tr>
+            <tr><td><code>/drums/song/pool/droplibraryblock</code></td><td>string</td><td>Set / read</td><td>Drop a library block: "lane,bar,section".</td></tr>
             <tr><td><code>/drums/song/pool/style/rename</code></td><td>string</td><td>Set / read</td><td>Rename a pool column&rsquo;s style: "column|name".</td></tr>
             <tr><td><code>/drums/song/pool/style/delete</code></td><td>int</td><td>Set / read</td><td>Ask to delete a pool column&rsquo;s style.</td></tr>
             <tr><td><code>/drums/song/pool/styleroots</code></td><td>string</td><td>Read</td><td>Folders styles are read from.</td></tr>
             <tr><td><code>/drums/song/pool/columns</code></td><td>string</td><td>Read</td><td>Pool columns and their styles.</td></tr>
             <tr><td><code>/drums/song/pool/blankverse</code></td><td>int</td><td>Set / read</td><td>Create a blank pattern set for a pool column.</td></tr>
-            <tr><td><code>/drums/song/select/multi</code></td><td>string</td><td>Set / read</td><td>Select several pills.</td></tr>
-            <tr><td><code>/drums/song/select/multi/move</code></td><td>string</td><td>Set / read</td><td>Move the selected pills: "lane:bar".</td></tr>
+            <tr><td><code>/drums/song/select/multi</code></td><td>string</td><td>Set / read</td><td>Select several blocks.</td></tr>
+            <tr><td><code>/drums/song/select/multi/move</code></td><td>string</td><td>Set / read</td><td>Move the selected blocks: "lane:bar".</td></tr>
             <tr><td><code>/drums/song/select/timerange</code></td><td>string</td><td>Read</td><td>Selected time range.</td></tr>
             <tr><td><code>/drums/song/select/blankspan</code></td><td>string</td><td>Read</td><td>Selected blank span.</td></tr>
-            <tr><td><code>/drums/song/selection/combine</code></td><td>string</td><td>Set / read</td><td>Combine the selected pills.</td></tr>
-            <tr><td><code>/drums/song/selection/mute</code></td><td>int 0/1</td><td>Set / read</td><td>Mute (1) or unmute (0) every selected pill as one undo step; reads 1 when every selected pill is muted.</td></tr>
-            <tr><td><code>/drums/song/selection/mute/toggle</code></td><td>&mdash;</td><td>Send</td><td>Mute the selected pills, or unmute them all if every one is already muted.</td></tr>
-            <tr><td><code>/drums/song/selection/mute/state</code></td><td>string</td><td>Read</td><td>Mute status of the selection: how many pills are selected and how many are muted.</td></tr>
+            <tr><td><code>/drums/song/selection/combine</code></td><td>string</td><td>Set / read</td><td>Combine the selected blocks.</td></tr>
+            <tr><td><code>/drums/song/selection/mute</code></td><td>int 0/1</td><td>Set / read</td><td>Mute (1) or unmute (0) every selected block as one undo step; reads 1 when every selected block is muted.</td></tr>
+            <tr><td><code>/drums/song/selection/mute/toggle</code></td><td>&mdash;</td><td>Send</td><td>Mute the selected blocks, or unmute them all if every one is already muted.</td></tr>
+            <tr><td><code>/drums/song/selection/mute/state</code></td><td>string</td><td>Read</td><td>Mute status of the selection: how many blocks are selected and how many are muted.</td></tr>
             <tr><td><code>/drums/song/shake</code></td><td>&mdash;</td><td>Send</td><td>Ask to clear the song (as shaking the device does).</td></tr>
             <tr><td><code>/drums/song/undo</code></td><td>string</td><td>Set / read</td><td>Undo.</td></tr>
             <tr><td><code>/drums/song/redo</code></td><td>string</td><td>Set / read</td><td>Redo.</td></tr>
@@ -496,61 +496,61 @@
           </tbody>
         </table>
         </div>
-        <h2 id="osc-pills">Song pills</h2>
-        <p>Pills are the sections placed on each player&rsquo;s lane of the song timeline. Lanes are 1-4 and pills are numbered from 0 in timeline order.</p>
-        <p>Address prefixes: <code>/drums/song/track/&lt;1-4&gt;/pill/&lt;0-255&gt;/</code>. Add a parameter from the table below to a prefix.</p>
+        <h2 id="osc-pills">Pattern Blocks</h2>
+        <p>Pattern Blocks are the sections placed on each player&rsquo;s lane of the song timeline. Lanes are 1-4 and blocks are numbered from 0 in timeline order.</p>
+        <p>Address prefixes: <code>/drums/song/track/&lt;1-4&gt;/block/&lt;0-255&gt;/</code>. Add a parameter from the table below to a prefix.</p>
         <div class="osc-table-wrap">
         <table class="osc-table">
           <thead><tr><th>Parameter</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
           <tbody>
             <tr><td><code>levelIndex</code></td><td>int</td><td>Set / read</td><td>Energy level 0-6.</td></tr>
             <tr><td><code>accentColorIdx</code></td><td>int</td><td>Set / read</td><td>Accent color index.</td></tr>
-            <tr><td><code>triggerCcNumber</code></td><td>int</td><td>Set / read</td><td>MIDI CC that triggers the pill.</td></tr>
-            <tr><td><code>loop</code></td><td>int 0/1</td><td>Set / read</td><td>Loop the pill.</td></tr>
-            <tr><td><code>preFill</code></td><td>int 0/1</td><td>Set / read</td><td>Play a fill before the pill.</td></tr>
-            <tr><td><code>lastFill</code></td><td>int 0/1</td><td>Set / read</td><td>Play a fill in the pill&rsquo;s last bar.</td></tr>
-            <tr><td><code>mute</code></td><td>int 0/1</td><td>Set / read</td><td>Mute the pill.</td></tr>
-            <tr><td><code>mute/toggle</code></td><td>&mdash;</td><td>Send</td><td>Toggle the pill&rsquo;s mute as one undo step.</td></tr>
-            <tr><td><code>leftEdge</code></td><td>int</td><td>Set / read</td><td>Move the pill&rsquo;s start to a bar, keeping its end where it is; notes stay on the song bars they played on.</td></tr>
-            <tr><td><code>move</code></td><td>int</td><td>Set / read</td><td>Move the pill to a bar.</td></tr>
-            <tr><td><code>pattern</code></td><td>string</td><td>Read</td><td>What the pill contains.</td></tr>
-            <tr><td><code>resize</code></td><td>int</td><td>Set / read</td><td>Set the pill&rsquo;s length in bars.</td></tr>
+            <tr><td><code>triggerCcNumber</code></td><td>int</td><td>Set / read</td><td>MIDI CC that triggers the block.</td></tr>
+            <tr><td><code>loop</code></td><td>int 0/1</td><td>Set / read</td><td>Loop the block.</td></tr>
+            <tr><td><code>preFill</code></td><td>int 0/1</td><td>Set / read</td><td>Play a fill before the block.</td></tr>
+            <tr><td><code>lastFill</code></td><td>int 0/1</td><td>Set / read</td><td>Play a fill in the block&rsquo;s last bar.</td></tr>
+            <tr><td><code>mute</code></td><td>int 0/1</td><td>Set / read</td><td>Mute the block.</td></tr>
+            <tr><td><code>mute/toggle</code></td><td>&mdash;</td><td>Send</td><td>Toggle the block&rsquo;s mute as one undo step.</td></tr>
+            <tr><td><code>leftEdge</code></td><td>int</td><td>Set / read</td><td>Move the block&rsquo;s start to a bar, keeping its end where it is; notes stay on the song bars they played on.</td></tr>
+            <tr><td><code>move</code></td><td>int</td><td>Set / read</td><td>Move the block to a bar.</td></tr>
+            <tr><td><code>pattern</code></td><td>string</td><td>Read</td><td>What the block contains.</td></tr>
+            <tr><td><code>resize</code></td><td>int</td><td>Set / read</td><td>Set the block&rsquo;s length in bars.</td></tr>
             <tr><td><code>speed</code></td><td>string</td><td>Set / read</td><td>Playback speed as a ratio, e.g. 1/2 or 2/1.</td></tr>
-            <tr><td><code>trigger</code></td><td>&mdash;</td><td>Send</td><td>Play this pill next.</td></tr>
-            <tr><td><code>geom</code></td><td>string</td><td>Read</td><td>Automation: the pill&rsquo;s screen position.</td></tr>
-            <tr><td><code>meter</code></td><td>string</td><td>Read</td><td>The pill&rsquo;s time signature.</td></tr>
-            <tr><td><code>remove</code></td><td>&mdash;</td><td>Send</td><td>Delete the pill.</td></tr>
-            <tr><td><code>energy</code></td><td>int</td><td>Set / read</td><td>Energy level the pill is playing.</td></tr>
+            <tr><td><code>trigger</code></td><td>&mdash;</td><td>Send</td><td>Play this block next.</td></tr>
+            <tr><td><code>geom</code></td><td>string</td><td>Read</td><td>Automation: the block&rsquo;s screen position.</td></tr>
+            <tr><td><code>meter</code></td><td>string</td><td>Read</td><td>The block&rsquo;s time signature.</td></tr>
+            <tr><td><code>remove</code></td><td>&mdash;</td><td>Send</td><td>Delete the block.</td></tr>
+            <tr><td><code>energy</code></td><td>int</td><td>Set / read</td><td>Energy level the block is playing.</td></tr>
             <tr><td><code>energy/stored</code></td><td>int</td><td>Read</td><td>Stored energy response for the current global energy.</td></tr>
-            <tr><td><code>regrid</code></td><td>int</td><td>Set / read</td><td>Re-fit the pill to the grid.</td></tr>
-            <tr><td><code>name</code></td><td>string</td><td>Set / read</td><td>The pill&rsquo;s name.</td></tr>
+            <tr><td><code>regrid</code></td><td>int</td><td>Set / read</td><td>Re-fit the block to the grid.</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>Set / read</td><td>The block&rsquo;s name.</td></tr>
             <tr><td><code>beatLength</code></td><td>int</td><td>Set / read</td><td>Length in counted beats.</td></tr>
             <tr><td><code>beats</code></td><td>int</td><td>Read</td><td>Length in counted beats under the meter in force.</td></tr>
             <tr><td><code>storedLevel/&lt;0-6&gt;</code></td><td>int</td><td>Set / read</td><td>Stored response for global energy level 0-6.</td></tr>
-            <tr><td><code>swing</code></td><td>string</td><td>Set / read</td><td>The pill&rsquo;s own swing (percent), or "off" to follow its energy level.</td></tr>
-            <tr><td><code>offset</code></td><td>string</td><td>Set / read</td><td>The pill&rsquo;s own timing offset (beats, positive rushes), or "off" to follow its energy level.</td></tr>
-            <tr><td><code>contentOffset</code></td><td>int</td><td>Read</td><td>How many bars before the pill&rsquo;s start its music begins, after a left-edge trim, Split or remove time (negative after growing it from the left).</td></tr>
+            <tr><td><code>swing</code></td><td>string</td><td>Set / read</td><td>The block&rsquo;s own swing (percent), or "off" to follow its energy level.</td></tr>
+            <tr><td><code>offset</code></td><td>string</td><td>Set / read</td><td>The block&rsquo;s own timing offset (beats, positive rushes), or "off" to follow its energy level.</td></tr>
+            <tr><td><code>contentOffset</code></td><td>int</td><td>Read</td><td>How many bars before the block&rsquo;s start its music begins, after a left-edge trim, Split or remove time (negative after growing it from the left).</td></tr>
           </tbody>
         </table>
         </div>
         <h2 id="osc-editor">Pattern editor</h2>
-        <p>Edit the notes and feel of a pill. Open the editor with lane*1000 + pill.</p>
+        <p>Edit the notes and feel of a block. Open the editor with lane*1000 + block.</p>
         <div class="osc-table-wrap">
         <table class="osc-table">
           <thead><tr><th>Address</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td><code>/drums/song/editor/open</code></td><td>int</td><td>Set / read</td><td>Open the editor on a pill (lane*1000 + pill).</td></tr>
+            <tr><td><code>/drums/song/editor/open</code></td><td>int</td><td>Set / read</td><td>Open the editor on a block (lane*1000 + block).</td></tr>
             <tr><td><code>/drums/song/editor/close</code></td><td>int 0/1</td><td>Set / read</td><td>Close the editor.</td></tr>
             <tr><td><code>/drums/song/editor/done</code></td><td>&mdash;</td><td>Send</td><td>Press Done (commit and close).</td></tr>
             <tr><td><code>/drums/song/editor/state</code></td><td>string</td><td>Read</td><td>Editor status.</td></tr>
-            <tr><td><code>/drums/song/editor/touchareas</code></td><td>string</td><td>Read</td><td>Automation: the pill editor header&rsquo;s controls, each drawn box and its touch area.</td></tr>
+            <tr><td><code>/drums/song/editor/touchareas</code></td><td>string</td><td>Read</td><td>Automation: the Block Editor header&rsquo;s controls, each drawn box and its touch area.</td></tr>
             <tr><td><code>/drums/song/editor/length</code></td><td>int</td><td>Set / read</td><td>Pattern length in bars.</td></tr>
-            <tr><td><code>/drums/song/editor/feel</code></td><td>string</td><td>Read</td><td>The pill&rsquo;s own feel settings.</td></tr>
-            <tr><td><code>/drums/song/editor/feel/energy</code></td><td>int</td><td>Set / read</td><td>The pill&rsquo;s energy level 0-6.</td></tr>
+            <tr><td><code>/drums/song/editor/feel</code></td><td>string</td><td>Read</td><td>The block&rsquo;s own feel settings.</td></tr>
+            <tr><td><code>/drums/song/editor/feel/energy</code></td><td>int</td><td>Set / read</td><td>The block&rsquo;s energy level 0-6.</td></tr>
             <tr><td><code>/drums/song/editor/feel/energy/edit</code></td><td>int</td><td>Send</td><td>Open the energy level editor.</td></tr>
-            <tr><td><code>/drums/song/editor/feel/swing</code></td><td>string</td><td>Set / read</td><td>The pill&rsquo;s swing percent, or none.</td></tr>
-            <tr><td><code>/drums/song/editor/feel/offset</code></td><td>string</td><td>Set / read</td><td>The pill&rsquo;s timing offset in beats, or none.</td></tr>
-            <tr><td><code>/drums/song/editor/feel/speed</code></td><td>string</td><td>Set / read</td><td>The pill&rsquo;s speed: "num/den".</td></tr>
+            <tr><td><code>/drums/song/editor/feel/swing</code></td><td>string</td><td>Set / read</td><td>The block&rsquo;s swing percent, or none.</td></tr>
+            <tr><td><code>/drums/song/editor/feel/offset</code></td><td>string</td><td>Set / read</td><td>The block&rsquo;s timing offset in beats, or none.</td></tr>
+            <tr><td><code>/drums/song/editor/feel/speed</code></td><td>string</td><td>Set / read</td><td>The block&rsquo;s speed: "num/den".</td></tr>
             <tr><td><code>/drums/song/editor/timesig</code></td><td>string</td><td>Set / read</td><td>Time signature: "num,den".</td></tr>
             <tr><td><code>/drums/song/editor/snap</code></td><td>string</td><td>Set / read</td><td>Snap on or off, or a grid value.</td></tr>
             <tr><td><code>/drums/song/editor/zoom</code></td><td>float</td><td>Set / read</td><td>Horizontal zoom factor.</td></tr>
@@ -579,7 +579,7 @@
             <tr><td><code>/drums/song/editor/note/clear</code></td><td>&mdash;</td><td>Send</td><td>Remove every note.</td></tr>
             <tr><td><code>/drums/song/editor/toggleatcursor</code></td><td>&mdash;</td><td>Send</td><td>Add or remove the note at the cursor.</td></tr>
             <tr><td><code>/drums/song/editor/group</code></td><td>int</td><td>Set / read</td><td>Fold or unfold an instrument group (0 kick to 5 other).</td></tr>
-            <tr><td><code>/drums/song/editor/record</code></td><td>int</td><td>Set / read</td><td>The open pill editor&rsquo;s Record button: 1 arms recording on its pill, 0 ends the take and keeps the notes.</td></tr>
+            <tr><td><code>/drums/song/editor/record</code></td><td>int</td><td>Set / read</td><td>The open Block Editor&rsquo;s Record button: 1 arms recording on its block, 0 ends the take and keeps the notes.</td></tr>
             <tr><td><code>/drums/song/editor/record/countin</code></td><td>int</td><td>Set / read</td><td>Bars counted in before a take: 0 or 1.</td></tr>
             <tr><td><code>/drums/song/editor/record/from</code></td><td>int</td><td>Set / read</td><td>MIDI channel a take records from: 0 = all channels, else 1-16.</td></tr>
             <tr><td><code>/drums/song/editor/record/playquantized</code></td><td>int</td><td>Set / read</td><td>Play a take back quantized to the grid (1) or as performed (0).</td></tr>
@@ -590,11 +590,11 @@
             <tr><td><code>/drums/song/editor/donemenu</code></td><td>string</td><td>Read</td><td>The rows of the open editor&rsquo;s Done menu.</td></tr>
             <tr><td><code>/drums/song/editor/saveaspattern</code></td><td>string</td><td>Set / read</td><td>Save the open editor&rsquo;s pattern, as you hear it, as a new saved pattern with this name; the editor stays open.</td></tr>
             <tr><td><code>/drums/song/editor/saveasstyle</code></td><td>string</td><td>Set / read</td><td>Save the open editor&rsquo;s pattern as the Verse of a new style with this name and generate its other sections and fills.</td></tr>
-            <tr><td><code>/drums/song/editor/undo</code></td><td>&mdash;</td><td>Send</td><td>Undo one step in the open pill editor.</td></tr>
-            <tr><td><code>/drums/song/editor/redo</code></td><td>&mdash;</td><td>Send</td><td>Redo one step in the open pill editor.</td></tr>
-            <tr><td><code>/drums/record/arm</code></td><td>string</td><td>Set / read</td><td>Arm MIDI recording on a pill ("lane bar count", 0-based), or "off" to end the take; reads back ok or why it was rejected.</td></tr>
+            <tr><td><code>/drums/song/editor/undo</code></td><td>&mdash;</td><td>Send</td><td>Undo one step in the open Block Editor.</td></tr>
+            <tr><td><code>/drums/song/editor/redo</code></td><td>&mdash;</td><td>Send</td><td>Redo one step in the open Block Editor.</td></tr>
+            <tr><td><code>/drums/record/arm</code></td><td>string</td><td>Set / read</td><td>Arm MIDI recording on a block ("lane bar count", 0-based), or "off" to end the take; reads back ok or why it was rejected.</td></tr>
             <tr><td><code>/drums/record/engine</code></td><td>string</td><td>Read</td><td>The engine&rsquo;s recording state: off, count-in or recording, with its pass, count-in beat and note counts.</td></tr>
-            <tr><td><code>/drums/song/editor/cancel</code></td><td>&mdash;</td><td>Send</td><td>Press Cancel: put the pill back as it was when the editor opened, as one undo step, and close.</td></tr>
+            <tr><td><code>/drums/song/editor/cancel</code></td><td>&mdash;</td><td>Send</td><td>Press Cancel: put the block back as it was when the editor opened, as one undo step, and close.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1000,18 +1000,18 @@
         </table>
         </div>
         <h2 id="osc-presets">Presets, Quick Pick and app setups</h2>
-        <p>Player presets, Quick Pick and saved audio/MIDI setups.</p>
+        <p>Sound presets, Quick Pick and saved audio/MIDI setups.</p>
         <div class="osc-table-wrap">
         <table class="osc-table">
           <thead><tr><th>Address</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td><code>/drums/presets/player/save</code></td><td>string</td><td>Set / read</td><td>Save a player preset.</td></tr>
-            <tr><td><code>/drums/presets/player/load</code></td><td>string</td><td>Set / read</td><td>Load a player preset.</td></tr>
-            <tr><td><code>/drums/presets/player/load/replacemixer</code></td><td>string</td><td>Set / read</td><td>Load a player preset and replace the mixer settings.</td></tr>
-            <tr><td><code>/drums/presets/player/load/keepmixer</code></td><td>string</td><td>Set / read</td><td>Load a player preset and keep the current mixer settings.</td></tr>
-            <tr><td><code>/drums/presets/player/generate</code></td><td>&mdash;</td><td>Send</td><td>Generate player presets in bulk.</td></tr>
+            <tr><td><code>/drums/presets/player/save</code></td><td>string</td><td>Set / read</td><td>Save a sound preset.</td></tr>
+            <tr><td><code>/drums/presets/player/load</code></td><td>string</td><td>Set / read</td><td>Load a sound preset.</td></tr>
+            <tr><td><code>/drums/presets/player/load/replacemixer</code></td><td>string</td><td>Set / read</td><td>Load a sound preset and replace the mixer settings.</td></tr>
+            <tr><td><code>/drums/presets/player/load/keepmixer</code></td><td>string</td><td>Set / read</td><td>Load a sound preset and keep the current mixer settings.</td></tr>
+            <tr><td><code>/drums/presets/player/generate</code></td><td>&mdash;</td><td>Send</td><td>Generate sound presets in bulk.</td></tr>
             <tr><td><code>/drums/presets/player/generate/output</code></td><td>string</td><td>Set / read</td><td>Folder for generated presets.</td></tr>
-            <tr><td><code>/drums/presets/player/generate/source</code></td><td>string</td><td>Set / read</td><td>Player preset whose mixer settings every generated preset takes (empty = the selected player).</td></tr>
+            <tr><td><code>/drums/presets/player/generate/source</code></td><td>string</td><td>Set / read</td><td>Sound preset whose mixer settings every generated preset takes (empty = the selected player).</td></tr>
             <tr><td><code>/drums/presets/player/generate/state</code></td><td>string</td><td>Read</td><td>Result of the last generate run.</td></tr>
             <tr><td><code>/drums/quickpick/beat</code></td><td>int</td><td>Set / read</td><td>Pick Quick Pick beat 1-10.</td></tr>
             <tr><td><code>/drums/quickpick/preset</code></td><td>int</td><td>Set / read</td><td>Pick Quick Pick preset 1-10.</td></tr>
@@ -1025,7 +1025,7 @@
             <tr><td><code>/drums/appsettings/load</code></td><td>string</td><td>Set / read</td><td>Load a saved app setup.</td></tr>
             <tr><td><code>/drums/appsettings/current</code></td><td>string</td><td>Read</td><td>App setup in use, and whether it has changed.</td></tr>
             <tr><td><code>/drums/quickpick/beat/save</code></td><td>int</td><td>Send</td><td>Save the current beat into Quick Pick beat slot 1-10.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/save</code></td><td>int</td><td>Send</td><td>Save the current player preset into Quick Pick preset slot 1-10.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/save</code></td><td>int</td><td>Send</td><td>Save the current sound preset into Quick Pick preset slot 1-10.</td></tr>
             <tr><td><code>/drums/quickpick/beat/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick beat slot 1-10 to its factory beat.</td></tr>
             <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick preset slot 1-10 to its factory preset.</td></tr>
             <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each Quick Pick slot holds, factory or yours.</td></tr>
@@ -1055,14 +1055,14 @@
             <tr><td><code>/drums/settings/strikelean</code></td><td>int</td><td>Set / read</td><td>1 = vary each hit, 0 = exact recordings.</td></tr>
             <tr><td><code>/drums/settings/ignorepcwhileplaying</code></td><td>int 0/1</td><td>Set / read</td><td>Ignore Program Change while playing.</td></tr>
             <tr><td><code>/drums/settings/acceptprogramchanges</code></td><td>int 0/1</td><td>Set / read</td><td>Accept Program Changes on or off.</td></tr>
-            <tr><td><code>/drums/settings/playerpresetoverwrite</code></td><td>int 0/1</td><td>Set / read</td><td>Allow saves to replace an existing player preset.</td></tr>
-            <tr><td><code>/drums/settings/playerpresetrecallsmaster</code></td><td>int 0/1</td><td>Set / read</td><td>Also Load Master Fader, Effects and Trim: 1 = recalling a player preset also brings back the master it saved, 0 = the master stays as it is.</td></tr>
+            <tr><td><code>/drums/settings/playerpresetoverwrite</code></td><td>int 0/1</td><td>Set / read</td><td>Allow saves to replace an existing sound preset.</td></tr>
+            <tr><td><code>/drums/settings/playerpresetrecallsmaster</code></td><td>int 0/1</td><td>Set / read</td><td>Also Load Master Fader, Effects and Trim: 1 = recalling a sound preset also brings back the master it saved, 0 = the master stays as it is.</td></tr>
             <tr><td><code>/drums/partialfills</code></td><td>int</td><td>Set / read</td><td>Automatic lifts on or off.</td></tr>
             <tr><td><code>/drums/partialfills/phrase</code></td><td>int</td><td>Set / read</td><td>Lift phrase length in bars (1-32, default 4).</td></tr>
             <tr><td><code>/drums/partialfills/recipes</code></td><td>string</td><td>Set / read</td><td>Lift recipes: "factory" or a custom list.</td></tr>
             <tr><td><code>/drums/newsong/recall</code></td><td>string</td><td>Set / read</td><td>What a new song recalls for each player: "kit" or "preset".</td></tr>
             <tr><td><code>/drums/newsong/kit</code></td><td>string</td><td>Set / read</td><td>Drum kit a new song starts with, by name.</td></tr>
-            <tr><td><code>/drums/newsong/preset</code></td><td>string</td><td>Set / read</td><td>Player preset a new song starts with, by name.</td></tr>
+            <tr><td><code>/drums/newsong/preset</code></td><td>string</td><td>Set / read</td><td>Sound preset a new song starts with, by name.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1097,10 +1097,10 @@
             <tr><td><code>/drums/import/notemap/layout</code></td><td>string</td><td>Set / read</td><td>Note layout: ex or gm.</td></tr>
             <tr><td><code>/drums/import/notemap/confirm</code></td><td>string</td><td>Set / read</td><td>Next or cancel.</td></tr>
             <tr><td><code>/drums/export/timeline/midi</code></td><td>string</td><td>Set / read</td><td>Export the song as MIDI: "path" or "path|gm".</td></tr>
-            <tr><td><code>/drums/export/pills/midi</code></td><td>string</td><td>Set / read</td><td>Export pills as MIDI: "path|pills".</td></tr>
-            <tr><td><code>/drums/export/pills/dragout</code></td><td>string</td><td>Set / read</td><td>Export pills as a drag-out clip; reads back the file path.</td></tr>
-            <tr><td><code>/drums/song/pillmidi/ex</code></td><td>int</td><td>Set / read</td><td>Pill MIDI note layout: 1 = Larry Seyer Drums note layout, 0 = standard drum note layout.</td></tr>
-            <tr><td><code>/drums/song/pillmidi/ex/clear</code></td><td>int</td><td>Send</td><td>Forget the saved pill MIDI note layout choice so the default applies again.</td></tr>
+            <tr><td><code>/drums/export/blocks/midi</code></td><td>string</td><td>Set / read</td><td>Export blocks as MIDI: "path|blocks".</td></tr>
+            <tr><td><code>/drums/export/blocks/dragout</code></td><td>string</td><td>Set / read</td><td>Export blocks as a drag-out clip; reads back the file path.</td></tr>
+            <tr><td><code>/drums/song/blockmidi/ex</code></td><td>int</td><td>Set / read</td><td>Block MIDI note layout: 1 = Larry Seyer Drums note layout, 0 = standard drum note layout.</td></tr>
+            <tr><td><code>/drums/song/blockmidi/ex/clear</code></td><td>int</td><td>Send</td><td>Forget the saved block MIDI note layout choice so the default applies again.</td></tr>
             <tr><td><code>/drums/export/timeline/audio</code></td><td>string</td><td>Set / read</td><td>Export the song as audio: "path|options".</td></tr>
             <tr><td><code>/drums/export/timeline/audio/measured</code></td><td>string</td><td>Read</td><td>Loudness and peak of the last audio export.</td></tr>
             <tr><td><code>/drums/import/progress</code></td><td>string</td><td>Set / read</td><td>Progress of a running style import or Generate Again; send "cancel" to stop it and leave the style unchanged.</td></tr>
@@ -1146,6 +1146,7 @@
             <tr><td><code>/drums/action/app.keyboard_shortcuts</code></td><td>App</td><td>Keyboard Shortcuts.</td></tr>
             <tr><td><code>/drums/action/app.quick_pick</code></td><td>App</td><td>Quick Pick.</td></tr>
             <tr><td><code>/drums/action/app.settings</code></td><td>App</td><td>App Settings.</td></tr>
+            <tr><td><code>/drums/action/app.toggle_persona</code></td><td>App</td><td>Quick Pick / Full App.</td></tr>
             <tr><td><code>/drums/action/edit.redo</code></td><td>Edit</td><td>Redo.</td></tr>
             <tr><td><code>/drums/action/edit.undo</code></td><td>Edit</td><td>Undo.</td></tr>
             <tr><td><code>/drums/action/midi.all_notes_off</code></td><td>MIDI</td><td>Send All Notes Off.</td></tr>
@@ -1186,18 +1187,18 @@
             <tr><td><code>/drums/action/presets.mixer_save_as</code></td><td>Presets</td><td>Save Mixer Preset As.</td></tr>
             <tr><td><code>/drums/action/presets.pattern_new</code></td><td>Presets</td><td>New Pattern.</td></tr>
             <tr><td><code>/drums/action/presets.pattern_save_as</code></td><td>Presets</td><td>Save Pattern As.</td></tr>
-            <tr><td><code>/drums/action/presets.player_recalls_master</code></td><td>Presets</td><td>Also Load Master With Player Presets.</td></tr>
-            <tr><td><code>/drums/action/presets.player_save</code></td><td>Presets</td><td>Save Player Preset.</td></tr>
-            <tr><td><code>/drums/action/presets.player_save_as</code></td><td>Presets</td><td>Save Player Preset As.</td></tr>
-            <tr><td><code>/drums/action/presets.player_share</code></td><td>Presets</td><td>Share Player Preset.</td></tr>
+            <tr><td><code>/drums/action/presets.player_recalls_master</code></td><td>Presets</td><td>Also Load Master With Sound Presets.</td></tr>
+            <tr><td><code>/drums/action/presets.player_save</code></td><td>Presets</td><td>Save Sound Preset.</td></tr>
+            <tr><td><code>/drums/action/presets.player_save_as</code></td><td>Presets</td><td>Save Sound Preset As.</td></tr>
+            <tr><td><code>/drums/action/presets.player_share</code></td><td>Presets</td><td>Share Sound Preset.</td></tr>
             <tr><td><code>/drums/action/presets.sounds_save</code></td><td>Presets</td><td>Save Sounds Preset.</td></tr>
             <tr><td><code>/drums/action/presets.sounds_save_as</code></td><td>Presets</td><td>Save Sounds Preset As.</td></tr>
-            <tr><td><code>/drums/action/song.combine_pills</code></td><td>Song</td><td>Combine Selected Pills.</td></tr>
-            <tr><td><code>/drums/action/song.copy_pill</code></td><td>Song</td><td>Copy Selected Pill.</td></tr>
+            <tr><td><code>/drums/action/song.combine_pills</code></td><td>Song</td><td>Combine Selected Blocks.</td></tr>
+            <tr><td><code>/drums/action/song.copy_pill</code></td><td>Song</td><td>Copy Selected Block.</td></tr>
             <tr><td><code>/drums/action/song.cursor_nudge_back</code></td><td>Song</td><td>Nudge Cursor Back One Measure.</td></tr>
             <tr><td><code>/drums/action/song.cursor_nudge_forward</code></td><td>Song</td><td>Nudge Cursor Forward One Measure.</td></tr>
             <tr><td><code>/drums/action/song.delete</code></td><td>Song</td><td>Delete Song.</td></tr>
-            <tr><td><code>/drums/action/song.duplicate_pill</code></td><td>Song</td><td>Duplicate Selected Pill.</td></tr>
+            <tr><td><code>/drums/action/song.duplicate_pill</code></td><td>Song</td><td>Duplicate Selected Block.</td></tr>
             <tr><td><code>/drums/action/song.export</code></td><td>Song</td><td>Export Song.</td></tr>
             <tr><td><code>/drums/action/song.export_midi</code></td><td>Song</td><td>Export Song MIDI.</td></tr>
             <tr><td><code>/drums/action/song.export_window</code></td><td>Song</td><td>Export.</td></tr>
@@ -1209,36 +1210,36 @@
             <tr><td><code>/drums/action/song.jump_start</code></td><td>Song</td><td>Jump to Song Start.</td></tr>
             <tr><td><code>/drums/action/song.load</code></td><td>Song</td><td>Load Song.</td></tr>
             <tr><td><code>/drums/action/song.new</code></td><td>Song</td><td>New Song.</td></tr>
-            <tr><td><code>/drums/action/song.open_pill_editor</code></td><td>Song</td><td>Open Selected Pill Editor.</td></tr>
-            <tr><td><code>/drums/action/song.paste_pill</code></td><td>Song</td><td>Paste Pill at Edit Cursor.</td></tr>
+            <tr><td><code>/drums/action/song.open_pill_editor</code></td><td>Song</td><td>Open Selected Block Editor.</td></tr>
+            <tr><td><code>/drums/action/song.paste_pill</code></td><td>Song</td><td>Paste Block at Edit Cursor.</td></tr>
             <tr><td><code>/drums/action/song.pf_marker_next</code></td><td>Song</td><td>Next Lift.</td></tr>
             <tr><td><code>/drums/action/song.pf_marker_prev</code></td><td>Song</td><td>Previous Lift.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_alert</code></td><td>Song</td><td>Pill Energy Alert.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_asleep</code></td><td>Song</td><td>Pill Energy Asleep.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_chilled</code></td><td>Song</td><td>Pill Energy Chilled.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_energetic</code></td><td>Song</td><td>Pill Energy Energetic.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_excited</code></td><td>Song</td><td>Pill Energy Excited.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_normal</code></td><td>Song</td><td>Pill Energy Normal.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_relaxed</code></td><td>Song</td><td>Pill Energy Relaxed.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_alert</code></td><td>Song</td><td>Block Energy Alert.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_asleep</code></td><td>Song</td><td>Block Energy Asleep.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_chilled</code></td><td>Song</td><td>Block Energy Chilled.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_energetic</code></td><td>Song</td><td>Block Energy Energetic.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_excited</code></td><td>Song</td><td>Block Energy Excited.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_normal</code></td><td>Song</td><td>Block Energy Normal.</td></tr>
+            <tr><td><code>/drums/action/song.pill_energy_relaxed</code></td><td>Song</td><td>Block Energy Relaxed.</td></tr>
             <tr><td><code>/drums/action/song.rename</code></td><td>Song</td><td>Rename Song.</td></tr>
-            <tr><td><code>/drums/action/song.rename_pill</code></td><td>Song</td><td>Rename Selected Pill.</td></tr>
+            <tr><td><code>/drums/action/song.rename_pill</code></td><td>Song</td><td>Rename Selected Block.</td></tr>
             <tr><td><code>/drums/action/song.ripple_delete</code></td><td>Song</td><td>Delete and Close the Gap.</td></tr>
             <tr><td><code>/drums/action/song.ripple_insert</code></td><td>Song</td><td>Insert Space and Open the Gap.</td></tr>
             <tr><td><code>/drums/action/song.save</code></td><td>Song</td><td>Save Song.</td></tr>
             <tr><td><code>/drums/action/song.save_as</code></td><td>Song</td><td>Save Song As.</td></tr>
             <tr><td><code>/drums/action/song.scroll_page_down</code></td><td>Song</td><td>Scroll View Down a Page.</td></tr>
-            <tr><td><code>/drums/action/song.select_all_in_view</code></td><td>Song</td><td>Select All Pills.</td></tr>
+            <tr><td><code>/drums/action/song.select_all_in_view</code></td><td>Song</td><td>Select All Blocks.</td></tr>
             <tr><td><code>/drums/action/song.select_blank_span</code></td><td>Song</td><td>Select Blank Span at Cursor.</td></tr>
-            <tr><td><code>/drums/action/song.set_pill_colour</code></td><td>Song</td><td>Set Pill Color.</td></tr>
-            <tr><td><code>/drums/action/song.split_pill</code></td><td>Song</td><td>Split Pill at Edit Cursor.</td></tr>
+            <tr><td><code>/drums/action/song.set_pill_colour</code></td><td>Song</td><td>Set Block Color.</td></tr>
+            <tr><td><code>/drums/action/song.split_pill</code></td><td>Song</td><td>Split Block at Edit Cursor.</td></tr>
             <tr><td><code>/drums/action/song.tempo_meter_focus</code></td><td>Song</td><td>Focus Tempo / Meter.</td></tr>
             <tr><td><code>/drums/action/song.time_sel_end</code></td><td>Song</td><td>Set Time Selection End.</td></tr>
-            <tr><td><code>/drums/action/song.time_sel_fit</code></td><td>Song</td><td>Fit Time Selection To Selected Pills.</td></tr>
+            <tr><td><code>/drums/action/song.time_sel_fit</code></td><td>Song</td><td>Fit Time Selection To Selected Blocks.</td></tr>
             <tr><td><code>/drums/action/song.time_sel_start</code></td><td>Song</td><td>Set Time Selection Start.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_last_fill</code></td><td>Song</td><td>Toggle Selected Pill Post-fill.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_loop</code></td><td>Song</td><td>Toggle Selected Pill Loop.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_mute</code></td><td>Song</td><td>Toggle Selected Pill Mute.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_pre_fill</code></td><td>Song</td><td>Toggle Selected Pill Pre-fill.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_pill_last_fill</code></td><td>Song</td><td>Toggle Selected Block Post-fill.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_pill_loop</code></td><td>Song</td><td>Toggle Selected Block Loop.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_pill_mute</code></td><td>Song</td><td>Toggle Selected Block Mute.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_pill_pre_fill</code></td><td>Song</td><td>Toggle Selected Block Pre-fill.</td></tr>
             <tr><td><code>/drums/action/song.transport_nudge_back</code></td><td>Song</td><td>Rewind a Little Bit.</td></tr>
             <tr><td><code>/drums/action/song.zoom_in</code></td><td>Song</td><td>Zoom In.</td></tr>
             <tr><td><code>/drums/action/song.zoom_out</code></td><td>Song</td><td>Zoom Out.</td></tr>
@@ -1363,12 +1364,12 @@
             <tr><td><code>/drums/ui/song/compact</code></td><td>int</td><td>Set / read</td><td>Compact song launcher.</td></tr>
             <tr><td><code>/drums/ui/song/compact/step</code></td><td>int</td><td>Set / read</td><td>Step through the compact song launcher.</td></tr>
             <tr><td><code>/drums/ui/song/compact/done</code></td><td>&mdash;</td><td>Send</td><td>Close the compact song launcher.</td></tr>
-            <tr><td><code>/drums/ui/song/pill/menu</code></td><td>int</td><td>Send</td><td>Open a pill&rsquo;s menu (lane*1000 + pill).</td></tr>
-            <tr><td><code>/drums/ui/song/pill/menu/state</code></td><td>string</td><td>Read</td><td>Pill menu status.</td></tr>
-            <tr><td><code>/drums/ui/song/pill/popup</code></td><td>int</td><td>Send</td><td>Right-click a pill.</td></tr>
+            <tr><td><code>/drums/ui/song/block/menu</code></td><td>int</td><td>Send</td><td>Open a block&rsquo;s menu (lane*1000 + block).</td></tr>
+            <tr><td><code>/drums/ui/song/block/menu/state</code></td><td>string</td><td>Read</td><td>Block menu status.</td></tr>
+            <tr><td><code>/drums/ui/song/block/popup</code></td><td>int</td><td>Send</td><td>Right-click a block.</td></tr>
             <tr><td><code>/drums/ui/song/pool/popup</code></td><td>int</td><td>Send</td><td>Right-click a pool column&rsquo;s style.</td></tr>
             <tr><td><code>/drums/ui/song/pool/styletap</code></td><td>int</td><td>Send</td><td>Click a pool column&rsquo;s style.</td></tr>
-            <tr><td><code>/drums/ui/song/pill/styletap</code></td><td>int</td><td>Send</td><td>Click a pill&rsquo;s pattern name.</td></tr>
+            <tr><td><code>/drums/ui/song/block/styletap</code></td><td>int</td><td>Send</td><td>Click a block&rsquo;s pattern name.</td></tr>
             <tr><td><code>/drums/ui/song/conductor/popup</code></td><td>int</td><td>Send</td><td>Right-click a time signature change.</td></tr>
             <tr><td><code>/drums/ui/song/lane/popup</code></td><td>int</td><td>Send</td><td>Right-click empty lane space (lane*1000 + bar).</td></tr>
             <tr><td><code>/drums/ui/song/label</code></td><td>string</td><td>Read</td><td>The song name as shown in the top bar.</td></tr>
@@ -1437,7 +1438,7 @@
             <tr><td><code>/drums/ui/alert/text</code></td><td>string</td><td>Read</td><td>Alert text.</td></tr>
             <tr><td><code>/drums/ui/alert/title</code></td><td>string</td><td>Read</td><td>Title of the top alert on screen.</td></tr>
             <tr><td><code>/drums/ui/alert/state</code></td><td>string</td><td>Read</td><td>Alert status.</td></tr>
-            <tr><td><code>/drums/ui/presets/player/share</code></td><td>string</td><td>Set / read</td><td>Drive Share for player presets and the window a shared player preset opens to.</td></tr>
+            <tr><td><code>/drums/ui/presets/player/share</code></td><td>string</td><td>Set / read</td><td>Drive Share for sound presets and the window a shared sound preset opens to.</td></tr>
             <tr><td><code>/drums/ui/settings/newsong/state</code></td><td>string</td><td>Read</td><td>New Song settings as shown.</td></tr>
             <tr><td><code>/drums/ui/settings/newsong/menu</code></td><td>string</td><td>Send</td><td>Open or close a menu in the New Song settings.</td></tr>
             <tr><td><code>/drums/ui/song/conductor/tap</code></td><td>int</td><td>Send</td><td>Tap a time signature change&rsquo;s tag to open its panel (bar number).</td></tr>
@@ -1448,13 +1449,15 @@
             <tr><td><code>/drums/ui/song/rename/cancel</code></td><td>&mdash;</td><td>Send</td><td>Cancel renaming the song (Esc).</td></tr>
             <tr><td><code>/drums/ui/song/readout/hold</code></td><td>&mdash;</td><td>Send</td><td>Hold the tab row&rsquo;s song name to rename it in place.</td></tr>
             <tr><td><code>/drums/ui/quickpick/beat</code></td><td>int</td><td>Send</td><td>Tap beat slot 1-10 on the full Quick Pick screen, as a finger does (only while that screen is open).</td></tr>
-            <tr><td><code>/drums/ui/quickpick/preset</code></td><td>int</td><td>Send</td><td>Tap player preset slot 1-10 on the full Quick Pick screen, as a finger does, so the kit shows it is loading before it loads (only while that screen is open).</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset</code></td><td>int</td><td>Send</td><td>Tap sound preset slot 1-10 on the full Quick Pick screen, as a finger does, so the kit shows it is loading before it loads (only while that screen is open).</td></tr>
             <tr><td><code>/drums/ui/quickpick/fullapp</code></td><td>int</td><td>Send</td><td>Press Edit in Full App on the open full Quick Pick screen.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/fill</code></td><td>int</td><td>Send</td><td>Press the Fill button on the open Quick Pick screen, as a tap does: a fill on every player that plays the beat.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/fill/solo</code></td><td>int</td><td>Send</td><td>Double-tap the Quick Pick Fill button: lock Fill on as a drum solo. A Fill press during the solo ends it.</td></tr>
             <tr><td><code>/drums/ui/loadoverlay/frames</code></td><td>int</td><td>Read</td><td>Diagnostic: screen refreshes between the loading screen appearing and the last load starting (-1 before the first load).</td></tr>
             <tr><td><code>/drums/ui/menu/chip/hold</code></td><td>int</td><td>Send</td><td>Hold a menu bar by number; on a song menu bank bar this opens its name for renaming.</td></tr>
             <tr><td><code>/drums/ui/sync/geom</code></td><td>string</td><td>Read</td><td>Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it.</td></tr>
             <tr><td><code>/drums/ui/quickpick/beat/hold</code></td><td>int</td><td>Send</td><td>Press and hold beat slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold player preset slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold sound preset slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
             <tr><td><code>/drums/ui/quickpick/menu</code></td><td>int</td><td>Set / read</td><td>Open (1) or close (0) Quick Pick’s three-dot menu; reads its rows while it is open.</td></tr>
             <tr><td><code>/drums/ui/preferences/store</code></td><td>string</td><td>Send</td><td>Press a button in App Settings’ Store section (purchase, restore or visit); reads the section’s status.</td></tr>
             <tr><td><code>/drums/ui/song/step</code></td><td>int</td><td>Send</td><td>Press the top bar’s song arrow: -1 previous, +1 next (in Quick Pick, the previous or next beat).</td></tr>
@@ -1464,8 +1467,8 @@
             <tr><td><code>/drums/ui/sounds/presets/chip</code></td><td>string</td><td>Send</td><td>Tap a Player Presets filter chip by its label.</td></tr>
             <tr><td><code>/drums/ui/sounds/presets/search</code></td><td>string</td><td>Send</td><td>Type into the Player Presets search field.</td></tr>
             <tr><td><code>/drums/ui/sounds/presets/letter</code></td><td>string</td><td>Send</td><td>Tap a letter row in the Player Presets list (section|letter).</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/tap</code></td><td>string</td><td>Send</td><td>Tap a player preset row by name.</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/hold</code></td><td>string</td><td>Send</td><td>Press and hold a player preset row by name (Rename and Delete on your own presets).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/tap</code></td><td>string</td><td>Send</td><td>Tap a sound preset row by name.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/hold</code></td><td>string</td><td>Send</td><td>Press and hold a sound preset row by name (Rename and Delete on your own presets).</td></tr>
             <tr><td><code>/drums/ui/sounds/presets/press</code></td><td>string</td><td>Send</td><td>Press a Player Presets button: new, save, saveas, edit, unsaved, unsavedsaveas or recallsmaster.</td></tr>
             <tr><td><code>/drums/ui/alert/button</code></td><td>string</td><td>Set / read</td><td>Press a button on the visible alert by its label; reads the alert status.</td></tr>
             <tr><td><code>/drums/ui/alert/restore</code></td><td>int</td><td>Set / read</td><td>Press Restore Purchases on the visible trial or purchase card.</td></tr>

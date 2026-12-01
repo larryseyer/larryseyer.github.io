@@ -282,7 +282,7 @@ def page(body, toc, count):
           <li><strong>Reading a value</strong>Send an address with no argument and Larry Seyer Drums replies with its current value. Sending a value sets it and the new value comes back as confirmation.</li>
           <li><strong>Live updates</strong>Readable values that change are sent automatically, up to 30 times a second, and a full set of current values is sent when OSC starts.</li>
           <li><strong>Argument types</strong>Arguments are 32-bit integers, 32-bit floats or strings. On/off values are sent and received as the integers 0 and 1. Addresses must match exactly; wildcard patterns are not used.</li>
-          <li><strong>Numbering</strong>Players and song lanes are numbered 1-4 where the address says <code>&lt;1-4&gt;</code>. Everything else (mixer channels, buses, effect returns, slots, pills and energy levels) counts from 0. A range such as <code>&lt;0-95&gt;</code> means one address for each number.</li>
+          <li><strong>Numbering</strong>Players and song lanes are numbered 1-4 where the address says <code>&lt;1-4&gt;</code>. Everything else (mixer channels, buses, effect returns, slots, blocks and energy levels) counts from 0. A range such as <code>&lt;0-95&gt;</code> means one address for each number.</li>
         </ul>
 
         <h2 id="osc-contents">Contents</h2>
