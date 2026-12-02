@@ -31,7 +31,7 @@ The list is grouped Stick, Mallet, Rod, Combo, Synths and Yours, with A to Z let
 
 - **Tap a row** to load that preset onto the selected player. Loading a preset is one Undo step, and it brings back that preset's own saved mix.
 - **If the player's preset has unsaved edits**, a pick that would replace it asks first, with **Save Changes to …?** and the buttons **Don't Save**, **Cancel** and **Save** (or **Save As…** on a factory preset).
-- **Unsaved Edits:** when a song, Program Change, Quick Pick, MIDI or OSC replaces a preset with unsaved changes, those changes are set aside as that player's **Unsaved Edits** row, at the top of **Yours**. Tap it to get the changes back, or use its own **Save As…**.
+- **Unsaved Edits:** when a song, Program Change, Quick Pick, MIDI or OSC replaces a preset with unsaved changes, those changes are set aside as that player's **Unsaved Edits** row, at the top of **Yours**. Tap it to get the changes back, or use its own **Save As…**. Each copy of Larry Seyer Drums keeps its own Unsaved Edits, so two plug-ins in one host never share them. If they can't be written, the save capsule turns red and says *Not saved: the Unsaved Edits could not be written*.
 - **Press and hold** one of your own rows (right-click on a Mac) for **Rename…** and **Delete…**.
 - The strip at the foot holds **Also Load Master Fader, Effects and Trim**, the same switch as in the Player Card's menu.
 
@@ -51,9 +51,9 @@ On an iPhone held sideways, the Sounds tab opens on Sound Presets in its wide fo
 
 Press **Edit** on Sound Presets. On a Mac or iPad the Sound Kit page is one screen: the header reads **Sound Kit**, then the striker tabs, the kit picker, the pads and the controls. On a phone it is two screens: the **pads screen**, and a **controls screen** for the selected pad, which the gear opens. **‹ Kit** returns to the pads, and **‹ Presets** goes back up to Sound Presets.
 
-The header names the kit you are editing (tap it to rename), with **Kit of …** under it naming the preset the kit belongs to. Every change is heard at once and marks the preset **EDITED**.
+The header reads **Sound Kit**, with **Kit of …** under it on one line, naming the preset the kit belongs to; a long name shrinks to fit. The kit's own name is in the kit picker under the striker tabs. The header doesn't rename the kit -- **Save Kit As…** saves it under a new name. Every change is heard at once and marks the preset **EDITED**. On a phone, the pads screen gives the pads as much room as it can.
 
-- The tabs are **Stick**, **Rod**, **Mallet**, **Synths** and **Combo**. “Combo” means a kit that mixes strikers, or mixes sampled and synthesized sounds.
+- The tabs are **Stick**, **Rod**, **Mallet**, **Synths** and **Combo**. “Combo” means a kit that mixes strikers, or mixes sampled and synthesized sounds. Each striker remembers the sampled kit the player last had under it, however the kit got there, so a tap on the striker the player is already on keeps the kit it's playing.
 - The kit picker steps through kits with **‹ ›**, or tap the name for a chooser split into **Factory Kits** and **User Kits**, with A to Z letters.
 - While a kit loads, you'll see “Loading kit…”.
 - The pads are a 6×6 grid. Tap a pad to hear it and select it. The pads light up as the pattern plays.
@@ -86,7 +86,7 @@ A small, useful test: tune the Pretty Shuffle snare down a semitone and shorten 
 
 Every sound in the SOUND list has a **☰** handle. Tap it to open the **Drum Element editor**, the full editor for that one sound. Its header has **‹ Kit**, the pad's name with the sound's name under it, and **Save Element…** and **Load Element…**. **‹ Kit** goes back with your edits intact.
 
-- A **recorded sound** opens the sample editor: a waveform, then Tune, Volume, Pan, Attack, Hold, Decay, Sustain, Release and the **Output Bus**.
+- A **recorded sound** opens the sample editor: a waveform, then Tune, Volume, Pan, Attack, Hold, Decay, Sustain, Release and the **Output Bus**. On an iPhone, when space is tight, the waveform shrinks and the controls page with **◀ / ▶** arrows, keeping the Pitch, Level and Amp Envelope groups together. **Output Bus** stays in its own row below them.
 - A **synthesized sound** opens the voice editor: buttons 1 to 9 pick the synth machine, pictures of the envelope and pitch sweep redraw as you adjust, and the controls are grouped. A voice with many controls spreads them over pages.
 
 A **drum element** is one drum's sound saved on its own, so you can put it on another kit. It holds the sound and every setting in this editor, across that drum's articulations, but never audio and never the output channel. **Save Element…** asks for a name. **Load Element…** lists only the elements saved from that kind of drum, such as **Snare Elements** on a snare. The four toms share one list, and so do the two crashes.

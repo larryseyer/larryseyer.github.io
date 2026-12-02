@@ -55,7 +55,7 @@ Watch the inbound MIDI light in the top bar. If it doesn't flash, the notes aren
 
 ## Controlling the app from MIDI
 
-Program Change recalls song slots 0–99 in the active bank. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter.
+Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a Quick Pick song, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter.
 
 There's a much fuller control table for people who are wiring a show. If you're doing that in this beta and you need the complete map, ask me and I'll get it to you; I don't want to turn this quick-start into a MIDI implementation chart.
 

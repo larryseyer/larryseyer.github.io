@@ -9,13 +9,13 @@ summary: "First launch, the top bar, and a No sound? checklist."
 
 On a fresh launch of the **standalone** app you'll see a short splash, then **Quick Pick**. That's the first screen on purpose: you can be hearing drums in a few seconds, before you learn the rest of the app.
 
-You'll see **Beats** on one side and **Kits** on the other (those are sound presets). A fresh installation highlights **Pretty Shuffle** and **Dry**. Tap a beat and a kit to hear that pairing. **Pretty Shuffle** with **Dry** is the example I'll use in later chapters. Quick Pick is always free, and next time it reopens on the beat and kit you last chose.
+You'll see **Beats** on one side and **Drum Kits** on the other (those are sound presets). A fresh installation highlights **Pretty Shuffle** and **Dry**. Tap a beat and a kit to hear that pairing. **Pretty Shuffle** with **Dry** is the example I'll use in later chapters. Quick Pick is always free, and next time it reopens on the beat and kit you last chose.
 
 When you're ready for the full app, press the **Full App** button at the top right of Quick Pick. In this beta it reads **Full version** underneath, because a TestFlight copy counts as the full version. You'll land on the **Players** page, and you can edit whatever you choose from there -- players, the song, kits, the mixer, or a new song of your own. If you chose the default pairing, the song is named **Pretty Shuffle**. You are not limited to the Quick Pick list.
 
 Next time you open the standalone app, Quick Pick appears again as long as **Show Quick Pick at startup** is on -- that's the default. Testers can turn it off. Open the three-dot menu, choose **App Settings**, and in the **Quick Pick** section switch off **Show Quick Pick at startup**. After that, the app opens on the last song instead of Quick Pick. Quick Pick stays in the three-dot menu, and you can turn the switch back on at any time.
 
-You can also reopen Quick Pick from the three-dot menu, or with the Q key if you have a keyboard and you're using the default Larry Seyer Drums key scheme.
+You can also reopen Quick Pick from the three-dot menu, or with the Q key if you have a keyboard and you're using the default Larry Seyer Drums key scheme. **Tab** switches between Quick Pick and the full app.
 
 A new plug-in in a Mac host opens on Quick Pick too, while **Show Quick Pick at startup** is on, and a saved project reopens in Quick Pick or the full app, the way it was saved. The compact AUv3 window on iPhone and iPad *is* a Quick Pick view, with **Open full Larry Seyer Drums** to attach the app -- that's covered in [Using the Plug-in in a Host](12-using-the-plugin.md).
 
@@ -60,7 +60,7 @@ The iPad top bar matches that Mac screenshot.
 
 ## The three-dot menu
 
-The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, Quick Pick, App Settings, Keyboard Shortcuts, Online Manual and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **Quick Pick** bank is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
+The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, Quick Pick, App Settings, Keyboard Shortcuts, Online Manual, Video Tutorials and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **Quick Pick** bank is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
 
 Quick Pick has its own shorter three-dot menu, described in [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md#quick-picks-three-dot-menu).
 

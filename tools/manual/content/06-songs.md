@@ -7,7 +7,7 @@ summary: "Pattern Blocks, the Pattern Pool, fills, lifts, banks and playing live
 
 ## A tour of the Songs page
 
-The Songs page is the arranger -- this is where you build a song of your own, and where you can go beyond what Quick Pick offers. Four player lanes (P1 through P4) run as timelines of **Pattern Blocks**. Below or beside them is the **Pattern Pool**: one column per player, showing that player's mode and style, and the section Blocks (**Intro**, **Verse**, **Chorus**, **Bridge**) you drag onto a lane. **Blank 120** is a silent style for building from nothing. If the timeline is empty, a faint line across the lanes says **Drag a section from below onto a lane**.
+The Songs page is the arranger -- this is where you build a song of your own, and where you can go beyond what Quick Pick offers. Four player lanes (P1 through P4) run as timelines of **Pattern Blocks**. Below or beside them is the **Pattern Pool**, under its own centred title: one column per player, showing that player's mode and style, and the section Blocks (**Intro**, **Verse**, **Chorus**, **Bridge**) you drag onto a lane. **Blank 120** is a silent style for building from nothing. If the timeline is empty, a faint line across the lanes says **Drag a section from below onto a lane**.
 
 You can arrive here with a Quick Pick song already on Player 1 (one looping Block, the other players empty) and add to it, or start from a blank song: three-dot menu, **Song** group, **New**, then **New** in the **New Song?** dialog.
 
@@ -97,9 +97,11 @@ On iPhone, the phrase tabs are the main live surface.
 
 Songs live in **banks** of slots **0 through 99**. The slot number is also the Program Change number, so a controller can recall a song by that number.
 
+A Program Change sent with a Bank Select goes to that bank. One sent without a Bank Select uses the **MIDI bank**: the bank of the last song you loaded yourself (from the Song menu, the song arrows or Find Song), or the last Bank Select. Opening a Quick Pick song with **Full App**, a **Save As** into another bank and importing a song or a bank don't move it.
+
 From the three-dot menu's **Song** group you can New, Save, Save As, Rename, Load, Export and Delete. The bank grid is one column of a hundred slots; tap to load or save. A per-slot menu includes **Lock** -- a locked slot has a badge and can't be saved over or deleted.
 
-The last bank, number 126, is the **Quick Pick** bank. It holds the songs **Full App** makes from the ten Quick Pick beats, one song per beat (beat 3 is song 3). It works like any other bank, and it sits last in the Song menu, under a line.
+The last bank, number 126, is the **Quick Pick** bank. It holds the songs **Full App** makes from the ten Quick Pick beats, one song per beat (beat 3 is song 3). It works like any other bank, and it sits last in the Song menu, under a line. To recall a Quick Pick song from MIDI, send Bank Select 126 before the Program Change.
 
 You can have up to 127 banks. Use the previous/next arrows, the add-bank button, and the bank menu (jump, add, rename, delete). The song stepper only steps to occupied slots and never wraps across banks. Tap the name for the bank list; hold the name to rename the song in place. In the three-dot menu, hold a bank's bar (or right-click it) to rename the bank in place. **Find Song** (Command+F on Mac and iPad) searches across banks.
 
