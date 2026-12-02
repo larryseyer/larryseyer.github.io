@@ -830,6 +830,7 @@
     "/drums/song/program": "Recall song 0-99 in the current bank (as a Program Change).",
     "/drums/song/program/bank": "Recall a song by \"bank|slot\".",
     "/drums/song/bank": "Current bank.",
+    "/drums/song/midibank": "The bank a Program Change with no Bank Select uses (read only).",
     "/drums/song/bank/add": "Add a bank: \"index|name\".",
     "/drums/song/bank/rename": "Rename a bank: \"index|name\".",
     "/drums/song/bank/delete": "Delete a bank.",

@@ -15,7 +15,8 @@ Each card has:
 
 - A **badge** with the player number. It's on or off. Off shows a slash; tap the number to turn the player on.
 - **Sound Preset**, **MODE**, **Kit**, **Energy**, and **Pattern** (a readout; it says “No pattern yet” until that player has a Pattern Block).
-- The **MODE** button shows **DRUMS**. In version 1.0 it is a display only: Drums is the only mode, so tapping it changes nothing. Percussion, shakers and hands are planned for summer 2027.
+- The **MODE** button shows **DRUMS**. In version 1.0 it is a display only: Drums is the only mode, so tapping it changes nothing.
+- The **Kit** field always names the kit the player is playing now, however it got there: a striker tab, a song, a Sound Preset or Quick Pick.
 - A **volume** knob with a dB readout and a peak/LUFS meter. This is also the level meter you tap to select the player.
 - A **groove row** with beat dots, the time signature and Swing. The iPhone card does not have this row; on iPhone, set Swing in the Energy Profile editor instead.
 - **Mute**, **Solo**, **Fill** and **Lock**.
@@ -41,6 +42,8 @@ On a Mac or iPad you can set a player's colour with C, or assign random colours 
 - Repeated manual presses chain fills together.
 - A manual press does not replace a Song fill that is already armed or playing.
 - Fills follow the Block's feel and energy.
+- Quick Pick has a **Fill** button of its own that presses every player's Fill at once. See [Quick Pick](03-quick-pick-and-first-groove.md#the-fill-button).
+- A screen reader can find the **Fill** button and press it.
 - The factory **Asleep** energy level is silent, so it plays no fill. “Asleep” isn't a hard-wired mute: if you edit that level so it makes sound, fills can play, and if you edit any level to full silence, fills are suppressed.
 
 **Drum solo:** double-click Fill to lock that player into Drum Solo mode (pressing and holding Fill does the same). The button flashes fast. A Song fill that arrives during the solo raises the solo's build. **To end the solo, press Fill again.** That latch is a different thing from Lock.

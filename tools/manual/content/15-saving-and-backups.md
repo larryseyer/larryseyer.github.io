@@ -37,6 +37,8 @@ The three-dot menu's **Import** and **Export** windows are grouped:
 - **Utility** — Energy, App Settings, Keyboard Shortcuts
 - **Audio**
 
+If a **Backup (Everything)** can't be written (the place you chose is read-only or full, or goes away part way), the Export window stays open on the parts list and says **The backup was not saved. Check that the place you chose can be written to and has room, then try again.** A cancelled export isn't a failure.
+
 You can Add To, Merge or **Replace**. **Back up before any Replace, and before Reset to Factory Defaults.** Reset offers Back Up & Reset; use it. Always back up first.
 
 You can open a file straight into Import by double-clicking it on a Mac, or by opening it from the Files app on iPhone or iPad.

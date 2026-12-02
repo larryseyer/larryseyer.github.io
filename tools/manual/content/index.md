@@ -5,7 +5,7 @@ summary: "Temporary quick-start for TestFlight testers until the tutorial videos
 
 > Temporary quick-start for TestFlight testers until the tutorial videos are ready.
 
-**For testers of version 0.98.x.** The last number goes up with each bug-fix build.
+**For testers of version 0.98.25.** The last number goes up with each bug-fix build. See [New in 0.98.25](01-welcome.md#new-in-0-98-25) for what changed.
 
 I recorded the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played the drums. Thank you for helping me test the app.
 

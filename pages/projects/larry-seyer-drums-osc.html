@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1707 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1708 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -421,6 +421,7 @@
             <tr><td><code>/drums/song/program</code></td><td>int</td><td>Set / read</td><td>Recall song 0-99 in the current bank (as a Program Change).</td></tr>
             <tr><td><code>/drums/song/program/bank</code></td><td>string</td><td>Set / read</td><td>Recall a song by "bank|slot".</td></tr>
             <tr><td><code>/drums/song/bank</code></td><td>int</td><td>Set / read</td><td>Current bank.</td></tr>
+            <tr><td><code>/drums/song/midibank</code></td><td>int</td><td>Read</td><td>The bank a Program Change with no Bank Select uses (read only).</td></tr>
             <tr><td><code>/drums/song/bank/add</code></td><td>string</td><td>Set / read</td><td>Add a bank: "index|name".</td></tr>
             <tr><td><code>/drums/song/bank/rename</code></td><td>string</td><td>Set / read</td><td>Rename a bank: "index|name".</td></tr>
             <tr><td><code>/drums/song/bank/delete</code></td><td>int</td><td>Set / read</td><td>Delete a bank.</td></tr>
@@ -1193,12 +1194,19 @@
             <tr><td><code>/drums/action/presets.player_share</code></td><td>Presets</td><td>Share Sound Preset.</td></tr>
             <tr><td><code>/drums/action/presets.sounds_save</code></td><td>Presets</td><td>Save Sounds Preset.</td></tr>
             <tr><td><code>/drums/action/presets.sounds_save_as</code></td><td>Presets</td><td>Save Sounds Preset As.</td></tr>
-            <tr><td><code>/drums/action/song.combine_pills</code></td><td>Song</td><td>Combine Selected Blocks.</td></tr>
-            <tr><td><code>/drums/action/song.copy_pill</code></td><td>Song</td><td>Copy Selected Block.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_alert</code></td><td>Song</td><td>Block Energy Alert.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_asleep</code></td><td>Song</td><td>Block Energy Asleep.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_chilled</code></td><td>Song</td><td>Block Energy Chilled.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_energetic</code></td><td>Song</td><td>Block Energy Energetic.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_excited</code></td><td>Song</td><td>Block Energy Excited.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_normal</code></td><td>Song</td><td>Block Energy Normal.</td></tr>
+            <tr><td><code>/drums/action/song.block_energy_relaxed</code></td><td>Song</td><td>Block Energy Relaxed.</td></tr>
+            <tr><td><code>/drums/action/song.combine_blocks</code></td><td>Song</td><td>Combine Selected Blocks.</td></tr>
+            <tr><td><code>/drums/action/song.copy_block</code></td><td>Song</td><td>Copy Selected Block.</td></tr>
             <tr><td><code>/drums/action/song.cursor_nudge_back</code></td><td>Song</td><td>Nudge Cursor Back One Measure.</td></tr>
             <tr><td><code>/drums/action/song.cursor_nudge_forward</code></td><td>Song</td><td>Nudge Cursor Forward One Measure.</td></tr>
             <tr><td><code>/drums/action/song.delete</code></td><td>Song</td><td>Delete Song.</td></tr>
-            <tr><td><code>/drums/action/song.duplicate_pill</code></td><td>Song</td><td>Duplicate Selected Block.</td></tr>
+            <tr><td><code>/drums/action/song.duplicate_block</code></td><td>Song</td><td>Duplicate Selected Block.</td></tr>
             <tr><td><code>/drums/action/song.export</code></td><td>Song</td><td>Export Song.</td></tr>
             <tr><td><code>/drums/action/song.export_midi</code></td><td>Song</td><td>Export Song MIDI.</td></tr>
             <tr><td><code>/drums/action/song.export_window</code></td><td>Song</td><td>Export.</td></tr>
@@ -1210,19 +1218,12 @@
             <tr><td><code>/drums/action/song.jump_start</code></td><td>Song</td><td>Jump to Song Start.</td></tr>
             <tr><td><code>/drums/action/song.load</code></td><td>Song</td><td>Load Song.</td></tr>
             <tr><td><code>/drums/action/song.new</code></td><td>Song</td><td>New Song.</td></tr>
-            <tr><td><code>/drums/action/song.open_pill_editor</code></td><td>Song</td><td>Open Selected Block Editor.</td></tr>
-            <tr><td><code>/drums/action/song.paste_pill</code></td><td>Song</td><td>Paste Block at Edit Cursor.</td></tr>
+            <tr><td><code>/drums/action/song.open_block_editor</code></td><td>Song</td><td>Open Selected Block Editor.</td></tr>
+            <tr><td><code>/drums/action/song.paste_block</code></td><td>Song</td><td>Paste Block at Edit Cursor.</td></tr>
             <tr><td><code>/drums/action/song.pf_marker_next</code></td><td>Song</td><td>Next Lift.</td></tr>
             <tr><td><code>/drums/action/song.pf_marker_prev</code></td><td>Song</td><td>Previous Lift.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_alert</code></td><td>Song</td><td>Block Energy Alert.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_asleep</code></td><td>Song</td><td>Block Energy Asleep.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_chilled</code></td><td>Song</td><td>Block Energy Chilled.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_energetic</code></td><td>Song</td><td>Block Energy Energetic.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_excited</code></td><td>Song</td><td>Block Energy Excited.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_normal</code></td><td>Song</td><td>Block Energy Normal.</td></tr>
-            <tr><td><code>/drums/action/song.pill_energy_relaxed</code></td><td>Song</td><td>Block Energy Relaxed.</td></tr>
             <tr><td><code>/drums/action/song.rename</code></td><td>Song</td><td>Rename Song.</td></tr>
-            <tr><td><code>/drums/action/song.rename_pill</code></td><td>Song</td><td>Rename Selected Block.</td></tr>
+            <tr><td><code>/drums/action/song.rename_block</code></td><td>Song</td><td>Rename Selected Block.</td></tr>
             <tr><td><code>/drums/action/song.ripple_delete</code></td><td>Song</td><td>Delete and Close the Gap.</td></tr>
             <tr><td><code>/drums/action/song.ripple_insert</code></td><td>Song</td><td>Insert Space and Open the Gap.</td></tr>
             <tr><td><code>/drums/action/song.save</code></td><td>Song</td><td>Save Song.</td></tr>
@@ -1230,16 +1231,16 @@
             <tr><td><code>/drums/action/song.scroll_page_down</code></td><td>Song</td><td>Scroll View Down a Page.</td></tr>
             <tr><td><code>/drums/action/song.select_all_in_view</code></td><td>Song</td><td>Select All Blocks.</td></tr>
             <tr><td><code>/drums/action/song.select_blank_span</code></td><td>Song</td><td>Select Blank Span at Cursor.</td></tr>
-            <tr><td><code>/drums/action/song.set_pill_colour</code></td><td>Song</td><td>Set Block Color.</td></tr>
-            <tr><td><code>/drums/action/song.split_pill</code></td><td>Song</td><td>Split Block at Edit Cursor.</td></tr>
+            <tr><td><code>/drums/action/song.set_block_colour</code></td><td>Song</td><td>Set Block Color.</td></tr>
+            <tr><td><code>/drums/action/song.split_block</code></td><td>Song</td><td>Split Block at Edit Cursor.</td></tr>
             <tr><td><code>/drums/action/song.tempo_meter_focus</code></td><td>Song</td><td>Focus Tempo / Meter.</td></tr>
             <tr><td><code>/drums/action/song.time_sel_end</code></td><td>Song</td><td>Set Time Selection End.</td></tr>
             <tr><td><code>/drums/action/song.time_sel_fit</code></td><td>Song</td><td>Fit Time Selection To Selected Blocks.</td></tr>
             <tr><td><code>/drums/action/song.time_sel_start</code></td><td>Song</td><td>Set Time Selection Start.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_last_fill</code></td><td>Song</td><td>Toggle Selected Block Post-fill.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_loop</code></td><td>Song</td><td>Toggle Selected Block Loop.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_mute</code></td><td>Song</td><td>Toggle Selected Block Mute.</td></tr>
-            <tr><td><code>/drums/action/song.toggle_pill_pre_fill</code></td><td>Song</td><td>Toggle Selected Block Pre-fill.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_block_last_fill</code></td><td>Song</td><td>Toggle Selected Block Post-fill.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_block_loop</code></td><td>Song</td><td>Toggle Selected Block Loop.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_block_mute</code></td><td>Song</td><td>Toggle Selected Block Mute.</td></tr>
+            <tr><td><code>/drums/action/song.toggle_block_pre_fill</code></td><td>Song</td><td>Toggle Selected Block Pre-fill.</td></tr>
             <tr><td><code>/drums/action/song.transport_nudge_back</code></td><td>Song</td><td>Rewind a Little Bit.</td></tr>
             <tr><td><code>/drums/action/song.zoom_in</code></td><td>Song</td><td>Zoom In.</td></tr>
             <tr><td><code>/drums/action/song.zoom_out</code></td><td>Song</td><td>Zoom Out.</td></tr>
@@ -1298,7 +1299,7 @@
             <tr><td><code>/drums/ui/overflowmenu/tap</code></td><td>int</td><td>Set / read</td><td>Tap a main menu row.</td></tr>
             <tr><td><code>/drums/ui/overflowmenu/hold</code></td><td>int</td><td>Set / read</td><td>Press and hold a main menu row.</td></tr>
             <tr><td><code>/drums/ui/beatbar/state</code></td><td>string</td><td>Read</td><td>Beat progress bar.</td></tr>
-            <tr><td><code>/drums/ui/keyboardshortcuts</code></td><td>string</td><td>Read</td><td>Keyboard shortcuts window contents.</td></tr>
+            <tr><td><code>/drums/ui/keyboardshortcuts</code></td><td>string</td><td>Set / read</td><td>Keyboard shortcuts window contents.</td></tr>
             <tr><td><code>/drums/ui/keyboardshortcuts/search</code></td><td>string</td><td>Set / read</td><td>Search the keyboard shortcuts.</td></tr>
             <tr><td><code>/drums/ui/keyboardshortcuts/reveal</code></td><td>string</td><td>Set / read</td><td>Scroll the keyboard shortcuts to an action or group.</td></tr>
             <tr><td><code>/drums/ui/keyboard/simulate</code></td><td>int</td><td>Set / read</td><td>Simulate the on-screen keyboard.</td></tr>

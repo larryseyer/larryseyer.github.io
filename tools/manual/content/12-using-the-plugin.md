@@ -14,7 +14,7 @@ In this TestFlight build, the plug-in is the **AUv3** that comes with the app.
 
 VST3 and CLAP versions are **not** in this TestFlight build; they are planned for later. The Mac App Store release is AU. If your usual host is expecting VST3 or CLAP, use a host that loads AUv3, or use the standalone app.
 
-Hosts list the plug-in as an instrument. Logic Pro files Audio Units under the maker name **Automagic Art** (that's my company name). Look for Larry Seyer Drums there.
+Hosts list the plug-in as an instrument. Some hosts file Audio Units under the maker name **Automagic Art** (that's my company name). Look for Larry Seyer Drums there.
 
 ## What changes inside a host
 
@@ -29,9 +29,9 @@ A few things are different inside a host:
 - Keyboard shortcuts work once you click in the plug-in window. Some hosts need their “send all keys to the plug-in” option turned on.
 - There are no host automation lanes, by design. Control the app from MIDI on a track instead (fills, lifts, mute/solo, Program Change, and MIDI Learn on mixer faders).
 
-**Saving:** Larry Seyer Drums remembers your songs, and your recording program remembers which song. The project stores the song's bank and slot, plus a safety copy. Larry Seyer Drums' own **Save** is still what makes an edit permanent. A new instance starts from the shared working session.
+**Saving:** Larry Seyer Drums remembers your songs, and your recording program remembers which song. The project stores the song's bank and slot, plus a safety copy. Larry Seyer Drums' own **Save** is still what makes an edit permanent. A new instance starts from the shared working session. Each plug-in instance keeps its own Unsaved Edits, and the host project brings them back when it opens.
 
-Logic Pro and GarageBand run plug-ins in a sandbox. In those hosts, Larry Seyer Drums keeps its own working session. Songs, kits and presets are shared as normal.
+Some hosts run plug-ins in a sandbox. In those hosts, Larry Seyer Drums keeps its own working session. Songs, kits and presets are shared as normal.
 
 ## Three ways to work
 
@@ -66,7 +66,9 @@ Once those pairs are enabled:
 
 ### On a Mac plug-in
 
-**Force Multi-Out** and **Force Stereo** now take effect right away in a running plug-in, with no reload and no rescan.
+**Force Multi-Out** and **Force Stereo** take effect right away in a running plug-in, with no reload and no rescan.
+
+**On a Mac, Routing Mode belongs to each plug-in instance** and is saved with the host project. A new instance always starts in **Auto**, so a Force Multi-Out you chose in one project doesn't follow you into the next one. A project saved with an earlier build opens on the mode it used then. When you open App Settings in a plug-in, Routing Mode shows that instance's mode, with a line under it giving the channel count and the routing in use now.
 
 **Rescan Outputs** is a standalone-app button. It asks the audio device again.
 
@@ -74,7 +76,7 @@ Once those pairs are enabled:
 
 On the iPhone and iPad AUv3, **Force Multi-Out** and **Force Stereo** take effect right away too.
 
-Stereo is the default on iPhone and iPad. AUM can route the extra outputs. GarageBand is expected to stay stereo only.
+On iPhone and iPad, Routing Mode is one setting for the device, and stereo is the default. Some hosts can route the extra outputs; others stay stereo only.
 
 Output names in the host are defaults, not fixed destinations. Drum strips default to their own pair. On a multi-out route, **each player's reverb and delay returns go to their own separate outputs** in the host. Returns you assign yourself are saved with the song. Force Stereo still carries the complete mix. All four players' kicks sum on one pair, so per-drum multi-out does not, by itself, give each player its own kick track.
 
@@ -94,11 +96,15 @@ On a per-drum route, each strip's own processing is included, and the player vol
 
 The compact window below is what you get on iPhone and iPad.
 
-Load Larry Seyer Drums as an instrument in a host such as GarageBand or AUM. The README also names Quantiloop Pro and Loopy Pro. After an install, reload the host slot: switch away, let it load, then switch back.
+Load Larry Seyer Drums as an instrument in your host, such as a music-making app, a mixing app or a looper. After an install, reload the host slot: switch away, let it load, then switch back.
 
-The plug-in window itself is **Quick Pick** — the twenty buttons, sized to the host's window, with more of them fitting when the device is held sideways — plus **Open full Larry Seyer Drums** and a status line that says **Playing** or **Editing in Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
+The plug-in window itself is **Quick Pick** — the twenty buttons under the headings **Beats** and **Drum Kits**, sized to the host's window, with more of them fitting when the device is held sideways — plus a **Fill** button and **Open full Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
 
-**Open full Larry Seyer Drums** attaches the app to the playing AUv3, and the app shows “Editing in host” with the bank and slot. If that doesn't appear, there's a “Tap to edit in Larry Seyer Drums” notification, or you can open the app by hand when notifications are off. Show yourself the way back to the host before you're in the middle of a session.
+The **Fill** button works like the one in Quick Pick: tap it for a fill on every player that is on; double-tap it or press and hold it for a drum solo; tap again to end the solo. It stays free.
+
+There are no **Playing** words, because the host runs the transport. **Loading**, **Editing** and any warning show only while they apply, then go away. In a short, wide window the headings, the Fill button and **Open full Larry Seyer Drums** share one header row, with Fill at the right end of the Beats area, clear of the iPhone camera.
+
+**Open full Larry Seyer Drums** attaches the app to the playing AUv3, and the app shows “Editing in host” with the bank and slot. If that doesn't appear, there's a “Tap to edit in Larry Seyer Drums” notification, or you can open the app by hand when notifications are off. Show yourself the way back to the host before you're in the middle of a session. If the plug-in holds only a beat or only a kit choice, the app fills in the other half with its own remembered choice.
 
 Saving: the host's Save also writes the current Song into its bank slot, with three exceptions. After a Quick Pick choice it writes nothing until a slot is loaded or saved again; a **locked** slot is left alone; and a song that never came from a slot (unslotted) writes nothing.
 

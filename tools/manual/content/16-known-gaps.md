@@ -11,25 +11,24 @@ This is the honest list of things I don't want you to treat as surprises or as b
 
 - **VST3 and CLAP** versions are not included; they are planned for later. The Mac App Store release is AU. This beta is the standalone app on Mac, iPad and iPhone, plus the AUv3 plug-in.
 - **Windows and Linux** come later.
-- There is **no native AAX** build for Pro Tools.
 - **Kit Packs** are planned for summer 2027 and are not available yet.
 - There is **no trial or purchase** to test. The app has those screens, but a TestFlight copy counts as the full version, so the **Full App** button reads **Full version** and nothing asks you to pay. That's on purpose.
 - **Sync Folder** (a shared-folder sync in App Settings → Storage) is hidden in this build.
 - **“Marked section”** in audio export is not ready.
 - **Sharing one song from the bank grid** is planned, not in this build.
-- A full REAPER-style multi-select (Command-click toggling, keyboard cut and copy of Blocks) is planned, not in this build.
+- A fuller multi-select (Command-click toggling and keyboard cut of Blocks) is planned, not in this build.
 - **MIDI Learn** is on mixer faders only. There is no global bindings pane, and you can't learn arbitrary controls yet.
 - Some bigger sync ideas (a companion plug-in, bidirectional folder sync) are parked and not in this beta.
 
 ## In the build, but provisional or unfinished
 
 - **The Sounds page is new and may change.** Sound Presets, the Sound Kit page and the Drum Element editor work, but the page is not frozen, and the synth kits are still waiting on my listening pass.
-- **Auto routing in the AUv3.** The AUv3 doesn't learn the host's stereo or multi-output choice, so Auto keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. See [Using the Plug-in in a Host](12-using-the-plugin.md).
+- **Auto routing in the AUv3.** The AUv3 doesn't learn the host's stereo or multi-output choice, so Auto keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. On a Mac, each plug-in instance keeps its own Routing Mode and a new one starts in Auto, so choose Force Multi-Out again in each new instance that needs it. See [Using the Plug-in in a Host](12-using-the-plugin.md#stereo-and-multi-out).
 - **Quantize** has new tools I'm still A/B'ing. If it feels wrong, tell me.
 - **Device power budgets** on iPhone and iPad are calibrated and still marked provisional in the code. The messages and the load meter are real; the exact limits may still move.
 - **Recording into a Block** from the iOS app while it is attached to an AUv3, and some attached-editing paths, are still being retested.
 - **Dragging MIDI files** onto a Block row or Pattern Pool column is still being retested. Use Import → MIDI File if a drag doesn't take.
-- Host-specific steps (Logic Pro, REAPER, Ableton Live, Cubase, Studio One, Bitwig, GarageBand, AUM and others) have not all been demonstrated end-to-end for the finished tutorials. If a named host behaves unexpectedly, that report is especially useful — please include the host name, version and plug-in format.
+- Host-specific steps have not all been demonstrated end-to-end in every host for the finished tutorials. If a host behaves unexpectedly, that report is especially useful — please include the host name, version and plug-in format.
 
 ## Things that can look like bugs, but are how it works
 
@@ -43,6 +42,8 @@ This is the honest list of things I don't want you to treat as surprises or as b
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.
 - **Summed stems need not equal the master mix**, because the master has its own processing. The click is never exported.
 - **Quick Pick's remembered pair** is not the same thing as a Song you saved.
+- **A Program Change after Full App** loads from the bank you were on, not the Quick Pick bank. Send Bank Select 126 first to call up a Quick Pick song.
+- **Go online now and then.** A TestFlight copy keeps the full app working offline for 14 days after the App Store last confirmed it. After that, connect to the internet so it can check again.
 - **The player MODE button** shows DRUMS and does nothing when tapped. Drums is the only mode in version 1.0.
 - A feature called **Morph** is controlled in App Settings, not from the MORPH chip. The chip only reports On, Off or Building. The kick does not morph.
 - On the Sounds page, a pad labelled in a way that looks like “Chime” may not be the same thing as the Chime row. If a chime or bell comes out somewhere unexpected, tell me, and mention whether you struck a pad, played a pattern, or used Energy's Bells choice.

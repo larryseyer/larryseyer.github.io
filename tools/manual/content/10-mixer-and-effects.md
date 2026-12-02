@@ -7,11 +7,13 @@ summary: "The mixer, EQ, compression, reverb, delay, tape and export."
 
 ## The mixer
 
-Open the **Mixer** page, or press M. It follows the selected player; tabs at the top switch players. You're always looking at one player's console at a time.
+Open the **Mixer** page, or press M. It follows the selected player; tabs at the top switch players. You're always looking at one player's console at a time. The player tabs stay in view above the channel editor on every device.
+
+The channel detail has a heading in the player's colour, such as **Player 2 Mixer**, with the channel (**Kick**, **Rev 1** or **Bus**) under it and a large player number. The knob arcs and the active tab follow the same colour. The master reads **Master Mixer**. A linked selection across players reads **Multiple Players Mixer**. On a phone the banner above the mixer is shorter, to leave more room for the strips.
 
 The strips are Kick, Snare, Side Stick, Hats, Tom 1–4, Crash 1–2, Ride 1, Bell 1, Ride 2, Bell 2, Splash and China, then the returns, the player bus, and the master.
 
-Each drum or return strip has a fader, Pan, Width, four sends, Mute and Solo, a peak/LUFS meter, and an **output picker**. Solo dims the M of every other strip. The output picker is an assignment: each drum strip defaults to its own pair, and that only matters when you're on a multi-out route. Output names you see in a host are defaults, not fixed destinations. On a multi-out route, the reverb and delay returns now go to their own separate outputs. Any return you assign yourself is saved with the song. A stereo route still carries the whole mix, returns included.
+Each drum or return strip has a fader, Pan, Width, four sends, Mute and Solo, a peak/LUFS meter, and an **output picker**. Solo dims the M of every other strip. The output picker is an assignment: each drum strip defaults to its own pair, and that only matters when you're on a multi-out route. Output names you see in a host are defaults, not fixed destinations. On a multi-out route, the reverb and delay returns now go to their own separate outputs. Any return you assign yourself is saved with the song, and a return you put on the main pair yourself stays there. A stereo route still carries the whole mix, returns included.
 
 Channel detail tabs are Pan/Width, Sends, EQ, Compressor and Level. You can drag the split between the strips and the detail panel. The master spectrum can go full screen.
 
@@ -40,6 +42,8 @@ Each channel can have **SeyerEQ** — up to 32 bands, with shape, slope, frequen
 
 **SeyerComp** is the compressor. There's also **Simple Comp**. Which one you get depends on what the device can afford; both default to off. If the device has reached its SeyerComp capacity, a compressor you switch on runs as Simple Comp and says so on the panel.
 
+On SeyerComp, moving or typing **Input**, or resetting it to 0, moves **Output** the opposite way by the same number of dB, so the level stays steady. Resetting Output sets it straight to 0, and Makeup is separate.
+
 SeyerComp has a Morph dial across eight voices (Clean, FET, Opto1, Opto2, VarMu1, VarMu2, VarMu3, Combo). That's the compressor's own Morph, not the drum-sample feature called Morph.
 
 **Reverb and delay** live on the returns. They have their own Morph, Time/Tone and Output groups, and you can save a default with the song. Extra reverb returns the device can't afford show **“Not enough power.”** One player's reverbs always run.
@@ -52,7 +56,7 @@ A clean test: Pretty Shuffle with no added reverb, then with a short room, then 
 
 The master strip has trim, a limiter, and mixer presets for recalling a whole board.
 
-**Outputs** are in App Settings → Outputs. **Routing Mode** is Auto (Recommended), Force Stereo, or Force Multi-Out. **Rescan Outputs** asks the audio device again in the standalone app.
+**Outputs** are in App Settings → Outputs. **Routing Mode** is Auto (Recommended), Force Stereo, or Force Multi-Out. When App Settings opens, it shows the mode in use, with a line under it giving the channel count and the routing in use now. **Rescan Outputs** asks the audio device again in the standalone app.
 
 That's enough for a stereo mix in the app. If you're using the plug-in and you want separate outputs, read [Using the Plug-in in a Host](12-using-the-plugin.md) before you change the mode. The steps in a host are a little different.
 
