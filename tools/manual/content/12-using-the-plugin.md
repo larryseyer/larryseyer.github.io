@@ -12,7 +12,7 @@ In this TestFlight build, the plug-in is the **AUv3** that comes with the app.
 - On Mac, hosts see the AUv3 after you have opened the app once.
 - On iPhone and iPad, the same app is both the standalone instrument and the AUv3.
 
-VST3 and CLAP versions are **not** in this TestFlight build; they are planned for later. The Mac App Store release is AU. If your usual host is expecting VST3 or CLAP, use a host that loads AUv3, or use the standalone app.
+VST3 and CLAP versions are **not** in this TestFlight build; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac. If your usual host is expecting VST3 or CLAP, use a host that loads AUv3, or use the standalone app.
 
 Hosts list the plug-in as an instrument. Some hosts file Audio Units under the maker name **Automagic Art** (that's my company name). Look for Larry Seyer Drums there.
 
