@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1708 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1724 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -1031,6 +1031,20 @@
             <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick preset slot 1-10 to its factory preset.</td></tr>
             <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each Quick Pick slot holds, factory or yours.</td></tr>
             <tr><td><code>/drums/quickpick/savenames</code></td><td>string</td><td>Read</td><td>The names a beat or preset save would give right now.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on Quick Pick beat button 1-10; the next note or Control Change heard becomes its control.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on Quick Pick preset button 1-10; the next note or Control Change heard becomes its control.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/reset</code></td><td>int</td><td>Send</td><td>Give Quick Pick beat button 1-10 its factory note back.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/reset</code></td><td>int</td><td>Send</td><td>Give Quick Pick preset button 1-10 its factory note back.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/clear</code></td><td>int</td><td>Send</td><td>Leave Quick Pick beat button 1-10 with no MIDI control.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/clear</code></td><td>int</td><td>Send</td><td>Leave Quick Pick preset button 1-10 with no MIDI control.</td></tr>
+            <tr><td><code>/drums/quickpick/learn/cancel</code></td><td>int</td><td>Send</td><td>Cancel a waiting Quick Pick MIDI Learn; nothing changes.</td></tr>
+            <tr><td><code>/drums/quickpick/learnmode/toggle</code></td><td>int</td><td>Send</td><td>Turn Quick Pick’s MIDI Learn mode on or off, as its key does; turning it on opens Quick Pick.</td></tr>
+            <tr><td><code>/drums/quickpick/learnmode/clear</code></td><td>int</td><td>Send</td><td>In MIDI Learn mode, clear the selected Quick Pick button’s control, as Delete does.</td></tr>
+            <tr><td><code>/drums/quickpick/learnmode</code></td><td>int</td><td>Read</td><td>1 while Quick Pick’s MIDI Learn mode is on, else 0.</td></tr>
+            <tr><td><code>/drums/quickpick/control</code></td><td>string</td><td>Send</td><td>Set one Quick Pick button’s control without MIDI, e.g. "beat 3 note 41", "preset 2 cc 20" or "beat 3 none".</td></tr>
+            <tr><td><code>/drums/quickpick/cc</code></td><td>int</td><td>Set / read</td><td>Send a Control Change number (0-127) to Quick Pick as a controller would, at value 127; it also feeds a waiting MIDI Learn.</td></tr>
+            <tr><td><code>/drums/quickpick/controls</code></td><td>string</td><td>Read</td><td>The note or Control Change each Quick Pick button answers to.</td></tr>
+            <tr><td><code>/drums/quickpick/learn</code></td><td>string</td><td>Read</td><td>Which Quick Pick button MIDI Learn is waiting on, if any.</td></tr>
             <tr><td><code>/drums/persona</code></td><td>string</td><td>Set / read</td><td>Which view is open, quickpick or fullapp. Write fullapp to press Full App, or quickpick to go back to Quick Pick.</td></tr>
             <tr><td><code>/drums/access/state</code></td><td>string</td><td>Read</td><td>Full app access status.</td></tr>
             <tr><td><code>/drums/access/notice</code></td><td>string</td><td>Read</td><td>The last notice shown when a trial, purchase or restore opened the full app, with a running count.</td></tr>
@@ -1146,6 +1160,7 @@
             <tr><td><code>/drums/action/app.audio_devices</code></td><td>App</td><td>Audio Devices.</td></tr>
             <tr><td><code>/drums/action/app.keyboard_shortcuts</code></td><td>App</td><td>Keyboard Shortcuts.</td></tr>
             <tr><td><code>/drums/action/app.quick_pick</code></td><td>App</td><td>Quick Pick.</td></tr>
+            <tr><td><code>/drums/action/app.quick_pick_learn_mode</code></td><td>App</td><td>Quick Pick MIDI Learn Mode.</td></tr>
             <tr><td><code>/drums/action/app.settings</code></td><td>App</td><td>App Settings.</td></tr>
             <tr><td><code>/drums/action/app.toggle_persona</code></td><td>App</td><td>Quick Pick / Full App.</td></tr>
             <tr><td><code>/drums/action/edit.redo</code></td><td>Edit</td><td>Redo.</td></tr>
