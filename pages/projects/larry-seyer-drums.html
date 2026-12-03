@@ -53,6 +53,18 @@
     .manual-device-switch__btn[aria-pressed="true"] { background: var(--color-accent, #f0b44c); color: #16130c; }
     html[data-manual-device="iphone"] .manual-device-block[data-device="mac"],
     html[data-manual-device="mac"] .manual-device-block[data-device="iphone"] { display: none; }
+    /* Quick Pick screenshot viewer: Mac / iPhone (shared with the switch above) plus Portrait / Landscape. */
+    .shot-switch { margin: 1rem 0 1.2rem; }
+    .shot-switch__divider { align-self: stretch; width: 1px; margin: .3rem .25rem; background: var(--color-border, #2c3138); }
+    .shot-viewer { margin: 0 0 var(--space-lg, 2.5rem); }
+    .shot-viewer__img { display: none; width: auto; height: auto; max-width: min(100%, 820px); max-height: 640px; margin: 0 auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: #0d0f12; }
+    html[data-manual-device="mac"] .shot-viewer[data-shot-orient="portrait"] .shot-viewer__img[data-shot="mac-portrait"],
+    html[data-manual-device="mac"] .shot-viewer[data-shot-orient="landscape"] .shot-viewer__img[data-shot="mac-landscape"],
+    html[data-manual-device="iphone"] .shot-viewer[data-shot-orient="portrait"] .shot-viewer__img[data-shot="iphone-portrait"],
+    html[data-manual-device="iphone"] .shot-viewer[data-shot-orient="landscape"] .shot-viewer__img[data-shot="iphone-landscape"] { display: block; }
+    .shot-viewer figcaption { text-align: center; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-secondary); margin-top: 0.7rem; }
+    .shot-viewer[data-shot-orient="portrait"] [data-shot-orient-label="landscape"],
+    .shot-viewer[data-shot-orient="landscape"] [data-shot-orient-label="portrait"] { display: none; }
     .video-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1.5rem; background: var(--color-surface, #1a1d22); border: 1px solid var(--color-border, #2c3138); border-top: 3px solid var(--color-accent, #f0b44c); border-radius: 10px; }
     .video-soon__badge { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent, #f0b44c); }
     .video-soon__title { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
@@ -277,6 +289,25 @@
       <div class="container">
         <h2>Screenshots</h2>
         <p class="mb-md">Captured from a development build with a demo song playing. Version 1.0 is a complete four-player drum instrument with all of the LSAD drums.</p>
+        <h3>Quick Pick</h3>
+        <p class="mb-md">Quick Pick is where you start: choose a beat and a drum kit, then play. The app adapts to the screen it is on, so choose a device and an orientation to see the layout.</p>
+        <div class="manual-device-switch shot-switch" role="group" aria-label="Choose a device and an orientation for the Quick Pick screenshot">
+          <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac</button>
+          <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
+          <span class="shot-switch__divider" aria-hidden="true"></span>
+          <button type="button" class="manual-device-switch__btn" data-orient="portrait" aria-pressed="true">Portrait</button>
+          <button type="button" class="manual-device-switch__btn" data-orient="landscape" aria-pressed="false">Landscape</button>
+        </div>
+        <figure class="shot-viewer" data-shot-orient="portrait">
+          <img class="shot-viewer__img" data-shot="mac-portrait" loading="lazy" width="1000" height="1367" src="../../images/projects/larry-seyer-drums-quick-pick-mac-portrait.webp" alt="Larry Seyer Drums Quick Pick on a Mac or iPad in portrait: a Beats list and a Drum Kits list side by side beneath the transport bar, with Pretty Shuffle and the Dry kit selected">
+          <img class="shot-viewer__img" data-shot="mac-landscape" loading="lazy" width="1400" height="1086" src="../../images/projects/larry-seyer-drums-quick-pick-mac-landscape.webp" alt="Larry Seyer Drums Quick Pick on a Mac or iPad in landscape: Beats and Drum Kits shown as two horizontal rows of pads beneath the transport bar, with Pretty Shuffle and the Dry kit selected">
+          <img class="shot-viewer__img" data-shot="iphone-portrait" loading="lazy" width="786" height="1704" src="../../images/projects/larry-seyer-drums-quick-pick-iphone-portrait.webp" alt="Larry Seyer Drums Quick Pick on an iPhone in portrait: a compact transport bar above two columns, Beats and Drum Kits, with Pretty Shuffle and the Dry kit selected">
+          <img class="shot-viewer__img" data-shot="iphone-landscape" loading="lazy" width="1400" height="646" src="../../images/projects/larry-seyer-drums-quick-pick-iphone-landscape.webp" alt="Larry Seyer Drums Quick Pick on an iPhone in landscape: a compact transport bar above scrolling rows of Beats and Drum Kits pads, with Pretty Shuffle and the Dry kit selected">
+          <figcaption aria-live="polite">Quick Pick &mdash;
+            <span class="manual-device-block" data-device="mac">Mac &amp; iPad layout</span><span class="manual-device-block" data-device="iphone">iPhone layout</span>,
+            <span data-shot-orient-label="portrait">portrait</span><span data-shot-orient-label="landscape">landscape</span></figcaption>
+        </figure>
+        <h3>More views</h3>
         <div class="screenshots">
           <figure>
             <img width="1800" height="1267" src="../../images/projects/larry-seyer-drums-players.jpg" alt="Larry Seyer Drums Players view: four drum player cards, each with its own kit and large gain knob, above an energy row running from Asleep to Energetic with Alert selected">
@@ -512,6 +543,35 @@
             rootStyle.scrollBehavior = saved;
           }
         });
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var viewers = document.querySelectorAll('.shot-viewer');
+      if (!viewers.length) return;
+      var orientKey = 'lsd-screenshot-orientation';
+      function currentOrient() {
+        try {
+          var value = localStorage.getItem(orientKey);
+          if (value === 'portrait' || value === 'landscape') return value;
+        } catch (e) {}
+        return 'portrait';
+      }
+      function applyOrient(value, save) {
+        if (value !== 'portrait' && value !== 'landscape') return;
+        viewers.forEach(function (v) { v.setAttribute('data-shot-orient', value); });
+        if (save) {
+          try { localStorage.setItem(orientKey, value); } catch (e) {}
+        }
+        document.querySelectorAll('.manual-device-switch__btn[data-orient]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-orient') === value));
+        });
+      }
+      applyOrient(currentOrient(), false);
+      document.querySelectorAll('.manual-device-switch__btn[data-orient]').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyOrient(btn.getAttribute('data-orient'), true); });
       });
     })();
   </script>
