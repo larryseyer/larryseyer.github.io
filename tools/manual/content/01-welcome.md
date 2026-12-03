@@ -78,7 +78,7 @@ Windows and Linux versions come later. They are not part of this beta.
 
 A short list, so you don't go looking for something that isn't here yet:
 
-- VST3 and CLAP versions are not in this TestFlight build; they are planned for later. The Mac App Store release is AU. This beta is the standalone app plus AUv3.
+- VST3 and CLAP versions are not in this TestFlight build; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac. This beta is the standalone app plus AUv3.
 - There is no trial or purchase to test. The app has those screens, but a TestFlight copy already counts as the full version, so you won't see them.
 - Kit Packs are planned for summer 2027. They are not available yet.
 - The Sounds page is newly rebuilt and may still change. The [Sounds](09-sounds.md) chapter is written from the current app.

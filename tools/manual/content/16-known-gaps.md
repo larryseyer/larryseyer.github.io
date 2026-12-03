@@ -9,7 +9,7 @@ This is the honest list of things I don't want you to treat as surprises or as b
 
 ## Not in this TestFlight build
 
-- **VST3 and CLAP** versions are not included; they are planned for later. The Mac App Store release is AU. This beta is the standalone app on Mac, iPad and iPhone, plus the AUv3 plug-in.
+- **VST3 and CLAP** versions are not included; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac. This beta is the standalone app on Mac, iPad and iPhone, plus the AUv3 plug-in.
 - **Windows and Linux** come later.
 - **Kit Packs** are planned for summer 2027 and are not available yet.
 - There is **no trial or purchase** to test. The app has those screens, but a TestFlight copy counts as the full version, so the **Full App** button reads **Full version** and nothing asks you to pay. That's on purpose.

@@ -48,5 +48,5 @@ This beta covers:
 - the standalone app on Mac, iPad and iPhone
 - the AUv3 plug-in that comes with that app, for use in a host
 
-VST3 and CLAP versions are **not** in this TestFlight build; they are planned for later. The Mac App Store release is AU.
+VST3 and CLAP versions are **not** in this TestFlight build; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac.
 
