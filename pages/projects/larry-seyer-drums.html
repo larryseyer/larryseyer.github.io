@@ -53,10 +53,16 @@
     .manual-device-switch__btn[aria-pressed="true"] { background: var(--color-accent, #f0b44c); color: #16130c; }
     html[data-manual-device="iphone"] .manual-device-block[data-device="mac"],
     html[data-manual-device="mac"] .manual-device-block[data-device="iphone"] { display: none; }
-    /* Screenshot gallery: Mac / iPhone (shared with the switch above) plus Portrait / Landscape.
+    /* Screenshot gallery: Mac & iPad / iPhone (shared with the switch above) plus Portrait / Landscape.
        Only the chosen layout's images are requested, and each one lazily. */
     .shot-switch { margin: 1rem 0 .6rem; }
     .shot-switch__divider { align-self: stretch; width: 1px; margin: .3rem .25rem; background: var(--color-border, #2c3138); }
+    /* On a narrow phone the four buttons would run past the edge, so they stack as two rows: device, then orientation. */
+    @media (max-width: 480px) {
+      .shot-switch { flex-wrap: wrap; width: 100%; }
+      .shot-switch__divider { flex: 0 0 100%; width: 100%; height: 0; margin: 0; background: none; }
+      .shot-switch .manual-device-switch__btn { flex: 1 1 0; padding: .42rem .5rem; text-align: center; }
+    }
     .shot-gallery__status { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 var(--space-md, 1.5rem); }
     .shot-gallery__status [data-shot-orient-label] { display: none; }
     html[data-shot-orient="portrait"] .shot-gallery__status [data-shot-orient-label="portrait"],
@@ -300,7 +306,7 @@
         <h2>Screenshots</h2>
         <p class="mb-md">Every screen below was captured from the app with a song playing on player 1. Larry Seyer Drums adapts to the screen it is on, so choose a device and an orientation and the whole gallery follows.</p>
         <div class="manual-device-switch shot-switch" role="group" aria-label="Choose a device and an orientation for the screenshots">
-          <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac</button>
+          <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button>
           <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
           <span class="shot-switch__divider" aria-hidden="true"></span>
           <button type="button" class="manual-device-switch__btn" data-orient="portrait" aria-pressed="true">Portrait</button>
