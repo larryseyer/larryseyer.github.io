@@ -859,7 +859,8 @@
     "/drums/song/grid/done": "Press Done on the open song grid (cancels a song waiting for its slot).",
     "/drums/song/track/<1-4>/loopanchor": "Where the lane's loop is anchored.",
     "/drums/song/editcursorbar": "Edit cursor bar.",
-    "/drums/song/armedblock": "The block armed to play next, as \"lane,block\", or empty when none is armed."
+    "/drums/song/armedblock": "The block armed to play next, as \"lane,block\", or empty when none is armed.",
+    "/drums/song/grid/cells": "How the open song grid lays out its tiles: a list, or the Quick Pick grid of kits and beats."
    }
   },
   {
@@ -1063,7 +1064,6 @@
     "/drums/quickpick/beat/restore": "Return Quick Pick beat slot 1-10 to its factory beat.",
     "/drums/quickpick/preset/restore": "Return Quick Pick preset slot 1-10 to its factory preset.",
     "/drums/quickpick/slots": "What each Quick Pick slot holds, factory or yours.",
-    "/drums/quickpick/savenames": "The names a beat or preset save would give right now.",
     "/drums/quickpick/beat/learn": "Start MIDI Learn on Quick Pick beat button 1-10; the next note or Control Change heard becomes its control.",
     "/drums/quickpick/preset/learn": "Start MIDI Learn on Quick Pick preset button 1-10; the next note or Control Change heard becomes its control.",
     "/drums/quickpick/beat/reset": "Give Quick Pick beat button 1-10 its factory note back.",
@@ -1082,7 +1082,12 @@
     "/drums/access/state": "Full app access status.",
     "/drums/access/notice": "The last notice shown when a trial, purchase or restore opened the full app, with a running count.",
     "/drums/access/handoff": "Status of trial, offer and store requests passed from a plug-in to its app.",
-    "/drums/access/kept": "How many songs, kits, presets and patterns you have made and kept."
+    "/drums/access/kept": "How many songs, kits, presets and patterns you have made and kept.",
+    "/drums/quickpick/place/factory": "Write a Quick Pick place (0-99); reads that place’s factory song without loading it.",
+    "/drums/quickpick/place": "Write a Quick Pick place (0-99), or -1 for the one playing; reads its song as stored, and whether live changes have made the playing song differ.",
+    "/drums/quickpick/beat/rename": "Rename Quick Pick beat button 1-10: send \"N name\"; an empty name brings back the factory name.",
+    "/drums/quickpick/preset/rename": "Rename Quick Pick sound preset button 1-10: send \"N name\"; an empty name brings back the factory name.",
+    "/drums/quickpick/notice/undo": "Press Undo on the notice shown after a Quick Pick save."
    }
   },
   {
@@ -1108,7 +1113,10 @@
     "/drums/partialfills/recipes": "Lift recipes: \"factory\" or a custom list.",
     "/drums/newsong/recall": "What a new song recalls for each player: \"kit\" or \"preset\".",
     "/drums/newsong/kit": "Drum kit a new song starts with, by name.",
-    "/drums/newsong/preset": "Sound preset a new song starts with, by name."
+    "/drums/newsong/preset": "Sound preset a new song starts with, by name.",
+    "/drums/settings/haptics": "Haptic feedback: 1 on, 0 off.",
+    "/drums/settings/shakeundoalways": "Shake to undo even during playback: 1 on, 0 off.",
+    "/drums/settings/bpmreadoutlive": "During playback, show the energy-adjusted tempo in the top bar’s BPM readout (1) or the song’s written tempo (0)."
    }
   },
   {
@@ -1416,7 +1424,13 @@
     "/drums/ui/sounds/element/state": "Drum Element editor status.",
     "/drums/ui/sounds/myelements": "Your saved Drum Elements for the selected pad (My Elements).",
     "/drums/ui/sounds/myelements/tap": "Tap a My Elements row by name to put that element on the pad.",
-    "/drums/ui/sounds/changesample/source": "Press a sound list source button (Synth, Stick, Mallet, Rod, Combo, Sampled or All); reads the lit one."
+    "/drums/ui/sounds/changesample/source": "Press a sound list source button (Synth, Stick, Mallet, Rod, Combo, Sampled or All); reads the lit one.",
+    "/drums/ui/preferences/group": "Select an App Settings group by name, as tapping its row does; reads the current group, or closed.",
+    "/drums/ui/preferences/back": "Press Back on the narrow App Settings page to return to the group list.",
+    "/drums/ui/preferences/search": "Type into the App Settings search field (\"\" clears it); reads the search and its results.",
+    "/drums/ui/preferences/search/pick": "Pick an App Settings search result by its place (from 0): the page opens at that setting.",
+    "/drums/ui/preferences/presets": "Open or close the App Settings Presets panel; reads what the panel shows.",
+    "/drums/ui/preferences/layout": "App Settings layout (wide, list or page) and where its controls are."
    }
   },
   {
@@ -1454,7 +1468,9 @@
     "/drums/song/editor/selftest": "Fill the editor with a test velocity range.",
     "/drums/song/editor/selftestarticulations": "Fill the editor with every articulation.",
     "/drums/hoststate/export": "Write the captured host state to a file (path).",
-    "/drums/hoststate/import": "Load a host state file (path) as the captured state."
+    "/drums/hoststate/import": "Load a host state file (path) as the captured state.",
+    "/drums/perf/stack/size/kb": "Audio thread stack size (KB); 0 until measured.",
+    "/drums/perf/stack/entry/kb": "Audio thread stack in use when audio processing starts (KB); 0 until measured."
    }
   }
  ],

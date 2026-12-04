@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1724 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1740 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -451,6 +451,7 @@
             <tr><td><code>/drums/song/track/&lt;1-4&gt;/loopanchor</code></td><td>string</td><td>Read</td><td>Where the lane&rsquo;s loop is anchored.</td></tr>
             <tr><td><code>/drums/song/editcursorbar</code></td><td>int</td><td>Set / read</td><td>Edit cursor bar.</td></tr>
             <tr><td><code>/drums/song/armedblock</code></td><td>string</td><td>Read</td><td>The block armed to play next, as "lane,block", or empty when none is armed.</td></tr>
+            <tr><td><code>/drums/song/grid/cells</code></td><td>string</td><td>Read</td><td>How the open song grid lays out its tiles: a list, or the Quick Pick grid of kits and beats.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1030,7 +1031,6 @@
             <tr><td><code>/drums/quickpick/beat/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick beat slot 1-10 to its factory beat.</td></tr>
             <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick preset slot 1-10 to its factory preset.</td></tr>
             <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each Quick Pick slot holds, factory or yours.</td></tr>
-            <tr><td><code>/drums/quickpick/savenames</code></td><td>string</td><td>Read</td><td>The names a beat or preset save would give right now.</td></tr>
             <tr><td><code>/drums/quickpick/beat/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on Quick Pick beat button 1-10; the next note or Control Change heard becomes its control.</td></tr>
             <tr><td><code>/drums/quickpick/preset/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on Quick Pick preset button 1-10; the next note or Control Change heard becomes its control.</td></tr>
             <tr><td><code>/drums/quickpick/beat/reset</code></td><td>int</td><td>Send</td><td>Give Quick Pick beat button 1-10 its factory note back.</td></tr>
@@ -1050,6 +1050,11 @@
             <tr><td><code>/drums/access/notice</code></td><td>string</td><td>Read</td><td>The last notice shown when a trial, purchase or restore opened the full app, with a running count.</td></tr>
             <tr><td><code>/drums/access/handoff</code></td><td>string</td><td>Read</td><td>Status of trial, offer and store requests passed from a plug-in to its app.</td></tr>
             <tr><td><code>/drums/access/kept</code></td><td>string</td><td>Read</td><td>How many songs, kits, presets and patterns you have made and kept.</td></tr>
+            <tr><td><code>/drums/quickpick/place/factory</code></td><td>int</td><td>Set / read</td><td>Write a Quick Pick place (0-99); reads that place’s factory song without loading it.</td></tr>
+            <tr><td><code>/drums/quickpick/place</code></td><td>int</td><td>Set / read</td><td>Write a Quick Pick place (0-99), or -1 for the one playing; reads its song as stored, and whether live changes have made the playing song differ.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/rename</code></td><td>string</td><td>Send</td><td>Rename Quick Pick beat button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/rename</code></td><td>string</td><td>Send</td><td>Rename Quick Pick sound preset button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
+            <tr><td><code>/drums/quickpick/notice/undo</code></td><td>int</td><td>Send</td><td>Press Undo on the notice shown after a Quick Pick save.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1078,6 +1083,9 @@
             <tr><td><code>/drums/newsong/recall</code></td><td>string</td><td>Set / read</td><td>What a new song recalls for each player: "kit" or "preset".</td></tr>
             <tr><td><code>/drums/newsong/kit</code></td><td>string</td><td>Set / read</td><td>Drum kit a new song starts with, by name.</td></tr>
             <tr><td><code>/drums/newsong/preset</code></td><td>string</td><td>Set / read</td><td>Sound preset a new song starts with, by name.</td></tr>
+            <tr><td><code>/drums/settings/haptics</code></td><td>int</td><td>Set / read</td><td>Haptic feedback: 1 on, 0 off.</td></tr>
+            <tr><td><code>/drums/settings/shakeundoalways</code></td><td>int</td><td>Set / read</td><td>Shake to undo even during playback: 1 on, 0 off.</td></tr>
+            <tr><td><code>/drums/settings/bpmreadoutlive</code></td><td>int</td><td>Set / read</td><td>During playback, show the energy-adjusted tempo in the top bar’s BPM readout (1) or the song’s written tempo (0).</td></tr>
           </tbody>
         </table>
         </div>
@@ -1494,6 +1502,12 @@
             <tr><td><code>/drums/ui/sounds/myelements</code></td><td>string</td><td>Read</td><td>Your saved Drum Elements for the selected pad (My Elements).</td></tr>
             <tr><td><code>/drums/ui/sounds/myelements/tap</code></td><td>string</td><td>Send</td><td>Tap a My Elements row by name to put that element on the pad.</td></tr>
             <tr><td><code>/drums/ui/sounds/changesample/source</code></td><td>string</td><td>Set / read</td><td>Press a sound list source button (Synth, Stick, Mallet, Rod, Combo, Sampled or All); reads the lit one.</td></tr>
+            <tr><td><code>/drums/ui/preferences/group</code></td><td>string</td><td>Set / read</td><td>Select an App Settings group by name, as tapping its row does; reads the current group, or closed.</td></tr>
+            <tr><td><code>/drums/ui/preferences/back</code></td><td>&mdash;</td><td>Send</td><td>Press Back on the narrow App Settings page to return to the group list.</td></tr>
+            <tr><td><code>/drums/ui/preferences/search</code></td><td>string</td><td>Set / read</td><td>Type into the App Settings search field ("" clears it); reads the search and its results.</td></tr>
+            <tr><td><code>/drums/ui/preferences/search/pick</code></td><td>int</td><td>Send</td><td>Pick an App Settings search result by its place (from 0): the page opens at that setting.</td></tr>
+            <tr><td><code>/drums/ui/preferences/presets</code></td><td>string</td><td>Send</td><td>Open or close the App Settings Presets panel; reads what the panel shows.</td></tr>
+            <tr><td><code>/drums/ui/preferences/layout</code></td><td>string</td><td>Read</td><td>App Settings layout (wide, list or page) and where its controls are.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1534,6 +1548,8 @@
             <tr><td><code>/drums/song/editor/selftestarticulations</code></td><td>int 0/1</td><td>Send</td><td>Fill the editor with every articulation.</td></tr>
             <tr><td><code>/drums/hoststate/export</code></td><td>string</td><td>Set / read</td><td>Write the captured host state to a file (path).</td></tr>
             <tr><td><code>/drums/hoststate/import</code></td><td>string</td><td>Set / read</td><td>Load a host state file (path) as the captured state.</td></tr>
+            <tr><td><code>/drums/perf/stack/size/kb</code></td><td>int</td><td>Read</td><td>Audio thread stack size (KB); 0 until measured.</td></tr>
+            <tr><td><code>/drums/perf/stack/entry/kb</code></td><td>int</td><td>Read</td><td>Audio thread stack in use when audio processing starts (KB); 0 until measured.</td></tr>
           </tbody>
         </table>
         </div>
