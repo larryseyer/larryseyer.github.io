@@ -57,7 +57,7 @@ Watch the inbound MIDI light in the top bar. If it doesn't flash, the notes aren
 
 Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a Quick Pick song, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter.
 
-There's a much fuller control table for people who are wiring a show. If you're doing that in this beta and you need the complete map, ask me and I'll get it to you; I don't want to turn this quick-start into a MIDI implementation chart.
+Every channel, note map and control change is in the [MIDI reference](/pages/projects/larry-seyer-drums-midi.html), including the Program Change and Bank Select rules, mixer MIDI Learn, and MIDI Clock with Song Position Pointer. Use it when you are wiring a show.
 
 ## MIDI out, and a word about OSC
 
@@ -65,7 +65,7 @@ The app can send its players' notes out to another instrument, and you can expor
 
 In a host, the host is what routes MIDI out.
 
-**OSC** is also available if you want to control the app from another device or script. Every command in the app can be sent over OSC. It's in App Settings → OSC Control, enabled by default, on port 9100 (replies go to the next port). That's enough to know it exists. If you're testing OSC and you need the command list, ask me for it rather than guessing at addresses.
+**OSC** is also available if you want to control the app from another device or script. Every command in the app can be sent over OSC. It's in App Settings → OSC Control, enabled by default, on port 9100 (replies go to the next port). That's enough to know it exists. Every address is in the [OSC reference](/pages/projects/larry-seyer-drums-osc.html); please use it rather than guessing at addresses.
 
 ---
 
