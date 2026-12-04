@@ -53,6 +53,28 @@
     .manual-device-switch__btn[aria-pressed="true"] { background: var(--color-accent, #f0b44c); color: #16130c; }
     html[data-manual-device="iphone"] .manual-device-block[data-device="mac"],
     html[data-manual-device="mac"] .manual-device-block[data-device="iphone"] { display: none; }
+    /* Screenshot gallery: Mac / iPhone (shared with the switch above) plus Portrait / Landscape.
+       Only the chosen layout's images are requested, and each one lazily. */
+    .shot-switch { margin: 1rem 0 .6rem; }
+    .shot-switch__divider { align-self: stretch; width: 1px; margin: .3rem .25rem; background: var(--color-border, #2c3138); }
+    .shot-gallery__status { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 var(--space-md, 1.5rem); }
+    .shot-gallery__status [data-shot-orient-label] { display: none; }
+    html[data-shot-orient="portrait"] .shot-gallery__status [data-shot-orient-label="portrait"],
+    html[data-shot-orient="landscape"] .shot-gallery__status [data-shot-orient-label="landscape"] { display: inline; }
+    html:not([data-shot-orient]) .shot-gallery__status [data-shot-orient-label="portrait"] { display: inline; }
+    .shot-gallery h3 { margin-top: var(--space-lg, 2.5rem); }
+    .shot-gallery h3:first-child { margin-top: 0; }
+    .shot-gallery__intro { color: var(--color-text-secondary); margin: .3rem 0 1rem; }
+    .shot-grid { display: grid; gap: 1.2rem; align-items: start; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .shot-gallery[data-shot-layout="mac-landscape"] .shot-grid,
+    .shot-gallery[data-shot-layout="iphone-landscape"] .shot-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+    .shot-gallery[data-shot-layout="iphone-portrait"] .shot-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .shot { margin: 0; }
+    .shot[hidden] { display: none; }
+    .shot__link { display: block; }
+    .shot__img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: #0d0f12; transition: border-color var(--transition); }
+    .shot__link:hover .shot__img, .shot__link:focus-visible .shot__img { border-color: var(--color-accent); }
+    .shot figcaption { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-secondary); margin-top: 0.6rem; line-height: 1.5; }
     .video-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1.5rem; background: var(--color-surface, #1a1d22); border: 1px solid var(--color-border, #2c3138); border-top: 3px solid var(--color-accent, #f0b44c); border-radius: 10px; }
     .video-soon__badge { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent, #f0b44c); }
     .video-soon__title { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
@@ -276,41 +298,191 @@
     <section class="section">
       <div class="container">
         <h2>Screenshots</h2>
-        <p class="mb-md">Captured from a development build with a demo song playing. Version 1.0 is a complete four-player drum instrument with all of the LSAD drums.</p>
-        <div class="screenshots">
-          <figure>
-            <img width="1800" height="1267" src="../../images/projects/larry-seyer-drums-players.jpg" alt="Larry Seyer Drums Players view: four drum player cards, each with its own kit and large gain knob, above an energy row running from Asleep to Energetic with Alert selected">
-            <figcaption>Players &mdash; four independent drum players. Version 1.0 includes all LSAD drums</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-songs.jpg" alt="Larry Seyer Drums Songs view: an arrangement timeline with four coloured player lanes carrying Verse blocks, over a pattern grid holding 80s Brit Rock, Funk Off-Beat, Rock Tambourine and Beat 4">
-            <figcaption>Songs &mdash; arrangement timeline</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-pattern-editor.jpg" alt="Larry Seyer Drums pattern editor: a note grid with rows for kick, snare, closed hat and open hat, and a velocity lane of coloured stems beneath it">
-            <figcaption>Pattern editor &mdash; notes and velocity</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-sounds.jpg" alt="Larry Seyer Drums Sounds view: the Dry Clean Stick 3 kit as a grid of labelled pads, from kick and snare through toms, rides, crashes and chokes">
-            <figcaption>Sounds &mdash; the kit</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-mixer.jpg" alt="Larry Seyer Drums Mixer: four send returns across the top over a wide channel strip band with live meters, one channel per drum element">
-            <figcaption>Mixer &mdash; sends and channels</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-eq.jpg" alt="Larry Seyer Drums per-channel EQ: band handles laid over a live spectrum of the channel, with high-pass, low, mid, high and low-pass band selectors and a 6/12/18/24 dB-per-octave slope row beneath">
-            <figcaption>Mixer &mdash; per-channel EQ</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-compressor.jpg" alt="Larry Seyer Drums per-channel compressor: threshold, ratio, attack and release knobs above makeup and mix, with gain reduction metering across the top">
-            <figcaption>Mixer &mdash; per-channel compressor</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="1800" height="1267" src="../../images/projects/larry-seyer-drums-spectrum.jpg" alt="Larry Seyer Drums master output: a full-window spectrum analyser with the master level meter beside it">
-            <figcaption>Master output &mdash; spectrum</figcaption>
-          </figure>
+        <p class="mb-md">Every screen below was captured from the app with a song playing on player 1. Larry Seyer Drums adapts to the screen it is on, so choose a device and an orientation and the whole gallery follows.</p>
+        <div class="manual-device-switch shot-switch" role="group" aria-label="Choose a device and an orientation for the screenshots">
+          <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac</button>
+          <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
+          <span class="shot-switch__divider" aria-hidden="true"></span>
+          <button type="button" class="manual-device-switch__btn" data-orient="portrait" aria-pressed="true">Portrait</button>
+          <button type="button" class="manual-device-switch__btn" data-orient="landscape" aria-pressed="false">Landscape</button>
         </div>
+        <p class="shot-gallery__status" aria-live="polite"><span class="manual-device-block" data-device="mac">Mac &amp; iPad layout</span><span class="manual-device-block" data-device="iphone">iPhone layout</span>, <span data-shot-orient-label="portrait">portrait</span><span data-shot-orient-label="landscape">landscape</span></p>
+        <div class="shot-gallery" data-shot-layout="mac-portrait">
+          <h3>Quick Pick</h3>
+          <p class="shot-gallery__intro">Quick Pick is where you start: choose a beat and a drum kit, then play.</p>
+          <div class="shot-grid">
+            <figure class="shot" data-shot="quickpick">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-quickpick.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-quickpick.webp" alt="Larry Seyer Drums: Quick Pick: a list of beats beside a list of drum kits, with Pretty Shuffle and the Dry kit selected"></a>
+              <figcaption>Quick Pick &mdash; choose a beat and a kit, then play</figcaption>
+            </figure>
+          </div>
+          <h3>Players</h3>
+          <p class="shot-gallery__intro">Four independent drum players, each with its own kit, energy, pattern and level.</p>
+          <div class="shot-grid">
+            <figure class="shot" data-shot="players">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-players.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-players.webp" alt="Larry Seyer Drums: Players page: player cards showing kit, energy and pattern, with section buttons and an energy row from Asleep to Energetic above them; player 1 is playing"></a>
+              <figcaption>Players &mdash; four players, each with its own kit, energy and pattern</figcaption>
+            </figure>
+            <figure class="shot" data-shot="energy">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-energy.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-energy.webp" alt="Larry Seyer Drums: The energy level editor open on Normal, with tempo offset, swing and drum pattern controls"></a>
+              <figcaption>Energy level editor, open on Normal</figcaption>
+            </figure>
+            <figure class="shot" data-shot="preset-menu">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-preset-menu.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-preset-menu.webp" alt="Larry Seyer Drums: The player preset menu open over player 1&rsquo;s card: a search field, Save As, and preset groups for stick, mallet, rod, combo and synth kits"></a>
+              <figcaption>Player preset menu, opened from a player card</figcaption>
+            </figure>
+            <figure class="shot" data-shot="spectrum">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-spectrum.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-spectrum.webp" alt="Larry Seyer Drums: A full-screen spectrum analyser of the master output, with the master level meter and trim beside it"></a>
+              <figcaption>Master spectrum, full screen</figcaption>
+            </figure>
+          </div>
+          <h3>Songs</h3>
+          <p class="shot-gallery__intro">Arrange each player&rsquo;s patterns on a timeline, then fine-tune them in the pattern editor.</p>
+          <div class="shot-grid">
+            <figure class="shot" data-shot="songs">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-songs.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-songs.webp" alt="Larry Seyer Drums: Songs page: player 1&rsquo;s lane holding Intro, Verse, Chorus and Bridge blocks of one pattern style, with the pattern pool beneath"></a>
+              <figcaption>Songs &mdash; the arrangement timeline and pattern pool</figcaption>
+            </figure>
+            <figure class="shot" data-shot="songs-timeline" hidden>
+              <a class="shot__link"><img class="shot__img" loading="lazy" decoding="async" width="1704" height="786" alt="Larry Seyer Drums: Player 1&rsquo;s timeline opened full screen, with Intro, Verse, Chorus and Bridge blocks and the pattern pool beneath"></a>
+              <figcaption>A player&rsquo;s timeline, full screen</figcaption>
+            </figure>
+            <figure class="shot" data-shot="song-menu">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-song-menu.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-song-menu.webp" alt="Larry Seyer Drums: The song menu open from the top bar, listing each song bank and the songs saved in it"></a>
+              <figcaption>Song menu, from the top bar</figcaption>
+            </figure>
+            <figure class="shot" data-shot="style-menu">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-style-menu.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-style-menu.webp" alt="Larry Seyer Drums: A timeline block&rsquo;s pattern style menu open: an alphabetical list of styles with the current style ticked and a search field above"></a>
+              <figcaption>Pattern style menu on a timeline block</figcaption>
+            </figure>
+            <figure class="shot" data-shot="pattern-editor">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-pattern-editor.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-pattern-editor.webp" alt="Larry Seyer Drums: The pattern editor: a note grid for kick, snare and closed hat above a velocity lane of coloured stems, with snap, length and quantize controls"></a>
+              <figcaption>Pattern editor &mdash; notes and velocity</figcaption>
+            </figure>
+            <figure class="shot" data-shot="overflow-songs">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-songs.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-songs.webp" alt="Larry Seyer Drums: The three-dot menu open on the Songs page, with app items, song actions and the song banks expanded"></a>
+              <figcaption>The three-dot menu: songs, presets and help</figcaption>
+            </figure>
+          </div>
+          <h3>Sounds</h3>
+          <p class="shot-gallery__intro">Choose a sound preset for each player, edit its drum kit, then tune any drum on its own.</p>
+          <div class="shot-grid">
+            <figure class="shot" data-shot="sounds">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-sounds.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-sounds.webp" alt="Larry Seyer Drums: Sounds page: player 1&rsquo;s sound presets in a searchable list with filter chips, the current preset ticked"></a>
+              <figcaption>Sounds &mdash; sound presets for each player</figcaption>
+            </figure>
+            <figure class="shot" data-shot="drumkit-editor">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-drumkit-editor.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-drumkit-editor.webp" alt="Larry Seyer Drums: The drumkit editor: every drum in the kit as a pad, with striker tabs and a kit picker above"></a>
+              <figcaption>Drumkit editor</figcaption>
+            </figure>
+            <figure class="shot" data-shot="drumkit-controls" hidden>
+              <a class="shot__link"><img class="shot__img" loading="lazy" decoding="async" width="786" height="1704" alt="Larry Seyer Drums: The drumkit editor&rsquo;s controls for the snare: pitch, volume, attack, decay, sustain and release"></a>
+              <figcaption>Drumkit editor &mdash; a drum&rsquo;s controls</figcaption>
+            </figure>
+            <figure class="shot" data-shot="drum-element">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-drum-element.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-drum-element.webp" alt="Larry Seyer Drums: The drum element editor for the snare: its waveform above tune, volume, pan and envelope controls"></a>
+              <figcaption>Drum element editor &mdash; tuning, level and envelope</figcaption>
+            </figure>
+            <figure class="shot" data-shot="overflow-sounds">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-sounds.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-sounds.webp" alt="Larry Seyer Drums: The three-dot menu open on the Sounds page, with the sound preset actions expanded"></a>
+              <figcaption>The three-dot menu on Sounds</figcaption>
+            </figure>
+          </div>
+          <h3>Mixer</h3>
+          <p class="shot-gallery__intro">Every drum on its own channel, with sends, EQ, compression, reverb and tape.</p>
+          <div class="shot-grid">
+            <figure class="shot" data-shot="mixer">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-mixer.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-mixer.webp" alt="Larry Seyer Drums: The Mixer page for player 1: channel strips with level controls and live meters"></a>
+              <figcaption>Mixer &mdash; every drum on its own channel</figcaption>
+            </figure>
+            <figure class="shot" data-shot="reverb-menu">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-reverb-menu.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-reverb-menu.webp" alt="Larry Seyer Drums: The reverb menu open from a send: reverb families such as plates, halls, rooms and chambers, with the current plate ticked"></a>
+              <figcaption>Choosing a reverb for a send</figcaption>
+            </figure>
+            <figure class="shot" data-shot="eq">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-eq.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-eq.webp" alt="Larry Seyer Drums: The per-channel EQ for the snare: band controls laid over a live spectrum of the channel"></a>
+              <figcaption>Per-channel EQ over a live spectrum</figcaption>
+            </figure>
+            <figure class="shot" data-shot="compressor">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-compressor.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-compressor.webp" alt="Larry Seyer Drums: The per-channel compressor for the snare: input, output and reduction metering, a character dial and threshold, ratio and attack controls"></a>
+              <figcaption>Per-channel compressor</figcaption>
+            </figure>
+            <figure class="shot" data-shot="reverb-editor">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-reverb-editor.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-reverb-editor.webp" alt="Larry Seyer Drums: The reverb editor: a stage view with morph, time and output knobs"></a>
+              <figcaption>Reverb editor</figcaption>
+            </figure>
+            <figure class="shot" data-shot="tape">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-tape.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-tape.webp" alt="Larry Seyer Drums: The tape editor on the master bus: saturation, machine and tape type, with input and output meters"></a>
+              <figcaption>Tape on the master bus</figcaption>
+            </figure>
+            <figure class="shot" data-shot="overflow-mixer">
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-mixer.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-mixer.webp" alt="Larry Seyer Drums: The three-dot menu open on the Mixer page, with the mixer preset actions expanded"></a>
+              <figcaption>The three-dot menu on Mixer</figcaption>
+            </figure>
+          </div>
+        </div>
+        <script>window.LSD_SHOTS = { base: "../../images/projects/larry-seyer-drums-shots/", dims: {"mac-portrait":{"compressor":[1100,1502],"drum-element":[1100,1502],"drumkit-editor":[1100,1502],"energy":[1100,1502],"eq":[1100,1502],"mixer":[1100,1502],"overflow-mixer":[1100,1502],"overflow-songs":[1100,1502],"overflow-sounds":[1100,1502],"pattern-editor":[1100,1502],"players":[1100,1502],"preset-menu":[1100,1502],"quickpick":[1100,1502],"reverb-editor":[1100,1502],"reverb-menu":[1100,1502],"song-menu":[1100,1502],"songs":[1100,1502],"sounds":[1100,1502],"spectrum":[1100,1502],"style-menu":[1100,1502],"tape":[1100,1502]},"mac-landscape":{"compressor":[1400,1086],"drum-element":[1400,1086],"drumkit-editor":[1400,1086],"energy":[1400,1086],"eq":[1400,1086],"mixer":[1400,1086],"overflow-mixer":[1400,1086],"overflow-songs":[1400,1086],"overflow-sounds":[1400,1086],"pattern-editor":[1400,1086],"players":[1400,1086],"preset-menu":[1400,1086],"quickpick":[1400,1086],"reverb-editor":[1400,1086],"reverb-menu":[1400,1086],"song-menu":[1400,1086],"songs":[1400,1086],"sounds":[1400,1086],"spectrum":[1400,1086],"style-menu":[1400,1086],"tape":[1400,1086]},"iphone-portrait":{"compressor":[786,1704],"drum-element":[786,1704],"drumkit-controls":[786,1704],"drumkit-editor":[786,1704],"energy":[786,1704],"eq":[786,1704],"mixer":[786,1704],"overflow-mixer":[786,1704],"overflow-songs":[786,1704],"overflow-sounds":[786,1704],"pattern-editor":[786,1704],"players":[786,1704],"preset-menu":[786,1704],"quickpick":[786,1704],"reverb-editor":[786,1704],"reverb-menu":[786,1704],"song-menu":[786,1704],"songs":[786,1704],"sounds":[786,1704],"spectrum":[786,1704],"style-menu":[786,1704],"tape":[786,1704]},"iphone-landscape":{"compressor":[1704,786],"drum-element":[1704,786],"drumkit-controls":[1704,786],"drumkit-editor":[1704,786],"energy":[1704,786],"eq":[1704,786],"mixer":[1704,786],"overflow-mixer":[1704,786],"overflow-songs":[1704,786],"overflow-sounds":[1704,786],"pattern-editor":[1704,786],"players":[1704,786],"preset-menu":[1704,786],"quickpick":[1704,786],"reverb-editor":[1704,786],"reverb-menu":[1704,786],"song-menu":[1704,786],"songs-timeline":[1704,786],"songs":[1704,786],"sounds":[1704,786],"spectrum":[1704,786],"style-menu":[1704,786],"tape":[1704,786]}} };</script>
+        <script>
+          (function () {
+            var gallery = document.querySelector('.shot-gallery');
+            var data = window.LSD_SHOTS;
+            if (!gallery || !data) return;
+            var orientKey = 'lsd-screenshot-orientation';
+            var root = document.documentElement;
+            function currentOrient() {
+              try {
+                var value = localStorage.getItem(orientKey);
+                if (value === 'portrait' || value === 'landscape') return value;
+              } catch (e) {}
+              return 'portrait';
+            }
+            function render() {
+              var device = root.getAttribute('data-manual-device') === 'iphone' ? 'iphone' : 'mac';
+              var orient = root.getAttribute('data-shot-orient') === 'landscape' ? 'landscape' : 'portrait';
+              var layout = device + '-' + orient;
+              var dims = data.dims[layout] || {};
+              gallery.setAttribute('data-shot-layout', layout);
+              gallery.querySelectorAll('.shot').forEach(function (fig) {
+                var name = fig.getAttribute('data-shot');
+                var size = dims[name];
+                if (!size) { fig.hidden = true; return; }
+                var src = data.base + layout + '-' + name + '.webp';
+                var img = fig.querySelector('img');
+                var link = fig.querySelector('a');
+                if (img.getAttribute('src') !== src) {
+                  img.setAttribute('width', size[0]);
+                  img.setAttribute('height', size[1]);
+                  img.setAttribute('src', src);
+                  if (link) link.setAttribute('href', src);
+                }
+                fig.hidden = false;
+              });
+            }
+            function applyOrient(value, save) {
+              if (value !== 'portrait' && value !== 'landscape') return;
+              root.setAttribute('data-shot-orient', value);
+              if (save) {
+                try { localStorage.setItem(orientKey, value); } catch (e) {}
+              }
+              document.querySelectorAll('.manual-device-switch__btn[data-orient]').forEach(function (btn) {
+                btn.setAttribute('aria-pressed', String(btn.getAttribute('data-orient') === value));
+              });
+              render();
+            }
+            applyOrient(currentOrient(), false);
+            document.querySelectorAll('.manual-device-switch__btn[data-orient]').forEach(function (btn) {
+              btn.addEventListener('click', function () { applyOrient(btn.getAttribute('data-orient'), true); });
+            });
+            // The device buttons (shared with the video switch) set data-manual-device; follow them.
+            if (window.MutationObserver) {
+              new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['data-manual-device'] });
+            } else {
+              document.querySelectorAll('.manual-device-switch__btn[data-device]').forEach(function (btn) {
+                btn.addEventListener('click', render);
+              });
+            }
+          })();
+        </script>
       </div>
     </section>
 
@@ -515,6 +687,7 @@
       });
     })();
   </script>
+
 
 </body>
 </html>
