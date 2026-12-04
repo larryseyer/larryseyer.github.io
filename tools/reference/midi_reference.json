@@ -1,0 +1,267 @@
+{
+  "_about": "Wording and tables for the MIDI reference page. Numbers are read from the app source by build_reference_pages.py; this file only supplies words. A CC constant in the app's MidiCCMap.h that is in neither 'ccs' nor 'withheld' stops the build.",
+  "gm_names": {
+    "35": "Acoustic Bass Drum",
+    "36": "Bass Drum 1",
+    "37": "Side Stick",
+    "38": "Acoustic Snare",
+    "39": "Hand Clap",
+    "40": "Electric Snare",
+    "41": "Low Floor Tom",
+    "42": "Closed Hi-Hat",
+    "43": "High Floor Tom",
+    "44": "Pedal Hi-Hat",
+    "45": "Low Tom",
+    "46": "Open Hi-Hat",
+    "47": "Low-Mid Tom",
+    "48": "High-Mid Tom",
+    "49": "Crash Cymbal 1",
+    "50": "High Tom",
+    "51": "Ride Cymbal 1",
+    "52": "Chinese Cymbal",
+    "53": "Ride Bell",
+    "54": "Tambourine",
+    "55": "Splash Cymbal",
+    "56": "Cowbell",
+    "57": "Crash Cymbal 2",
+    "58": "Vibraslap",
+    "59": "Ride Cymbal 2",
+    "60": "Hi Bongo",
+    "61": "Low Bongo",
+    "62": "Mute Hi Conga",
+    "63": "Open Hi Conga",
+    "64": "Low Conga",
+    "65": "High Timbale",
+    "66": "Low Timbale",
+    "67": "High Agogo",
+    "68": "Low Agogo",
+    "69": "Cabasa",
+    "70": "Maracas",
+    "71": "Short Whistle",
+    "72": "Long Whistle",
+    "73": "Short Guiro",
+    "74": "Long Guiro",
+    "75": "Claves",
+    "76": "Hi Wood Block",
+    "77": "Low Wood Block",
+    "78": "Mute Cuica",
+    "79": "Open Cuica",
+    "80": "Mute Triangle",
+    "81": "Open Triangle"
+  },
+  "ccs": [
+    {
+      "table": "player",
+      "const": "MOD_WHEEL",
+      "name": "Mod wheel",
+      "values": "0-127",
+      "text": "Sets how open that player's hi-hat is. The first time a player hears the mod wheel it takes over that player's hi-hat openness for the rest of the song. While a take is recording, a mod wheel on the recorded channel reaches the player that is armed."
+    },
+    {
+      "table": "player",
+      "const": "VOLUME",
+      "name": "Player fader",
+      "values": "0-127",
+      "text": "Moves that player's fader in the mixer."
+    },
+    {
+      "table": "player",
+      "const": "SAMPLER_ENABLE",
+      "name": "Player sound on/off",
+      "values": "64 and up on, below 64 off",
+      "text": "Switches that player's sampled drum sound on or off."
+    },
+    {
+      "table": "player",
+      "const": "MIDI_OUT_ENABLE",
+      "name": "Player MIDI out on/off",
+      "values": "64 and up on, below 64 off",
+      "text": "Switches that player's MIDI out on or off."
+    },
+    {
+      "table": "player",
+      "const": "global::LIFT_TRIGGER",
+      "name": "Lift",
+      "values": "press",
+      "text": "Places or clears a Lift for that player. Acts on a press (see Trigger CCs below)."
+    },
+    {
+      "table": "player",
+      "const": "global::FILL_TRIGGER",
+      "name": "Fill",
+      "values": "press",
+      "text": "Presses Fill for that player. Acts on a press (see Trigger CCs below)."
+    },
+    {
+      "table": "player",
+      "const": "SUSTAIN",
+      "name": "Hi-hat pedal",
+      "values": "0-127",
+      "text": "The hi-hat pedal position. Send it from a hi-hat pedal or any controller's pedal input."
+    },
+    {
+      "table": "player",
+      "const": "MUTE",
+      "name": "Player mute",
+      "values": "64 and up on, below 64 off",
+      "text": "Mutes (64 and up) or unmutes that player."
+    },
+    {
+      "table": "player",
+      "const": "SOLO",
+      "name": "Player solo",
+      "values": "64 and up on, below 64 off",
+      "text": "Solos (64 and up) or unsolos that player."
+    },
+    {
+      "table": "control",
+      "const": "global::MASTER_VELOCITY_SCALE",
+      "name": "Master velocity",
+      "values": "0-127 sets 0-200%",
+      "text": "Scales the velocity of every player together, from 0% to 200%."
+    },
+    {
+      "table": "control",
+      "const": "global::TEMPO",
+      "name": "Tempo",
+      "values": "0-127 sets 60-180 BPM",
+      "text": "Sets the Global Tempo, from 60 to 180 BPM across the CC's range."
+    },
+    {
+      "table": "control",
+      "const": "global::SWING",
+      "name": "Swing",
+      "values": "0-127 sets 0-100%",
+      "text": "Sets the swing of every player whose swing is not locked, from 0% to 100%."
+    },
+    {
+      "table": "control",
+      "const": "global::LIFT_TRIGGER",
+      "name": "Lift (all players)",
+      "values": "press",
+      "text": "Places or clears a Lift on every player at once. Acts on a press."
+    },
+    {
+      "table": "control",
+      "const": "global::FILL_TRIGGER",
+      "name": "Fill (all players)",
+      "values": "press",
+      "text": "Presses Fill for every player at once. A footswitch on this CC fills the whole band. Acts on a press."
+    },
+    {
+      "table": "control",
+      "const": "global::CRASH_AFTER_FILL",
+      "name": "Crash After Fill",
+      "values": "64 and up on, below 64 off",
+      "text": "Turns Crash After Fill on or off for every player. It is a level, not a press."
+    },
+    {
+      "table": "program",
+      "const": "global::BANK_SELECT_MSB",
+      "name": "Bank Select MSB",
+      "values": "0-127",
+      "text": "Names the bank for the next Program Change. How it is read depends on the Bank Select format."
+    },
+    {
+      "table": "program",
+      "const": "global::BANK_SELECT_LSB",
+      "name": "Bank Select LSB",
+      "values": "0-127",
+      "text": "The low half of the bank for the next Program Change (Standard format), or the bank by itself (Looper format, with no MSB)."
+    }
+  ],
+  "withheld": {
+    "PAN": "Defined in the app's CC list but nothing acts on it.",
+    "EXPRESSION": "Accepted by the player and ignored.",
+    "SYNTH_ENABLE": "Switches a synth output that belongs to a mode outside Version 1.0.",
+    "REVERB_PREDELAY": "Defined in the app's CC list but nothing acts on it.",
+    "REVERB_ENABLE": "Defined in the app's CC list but nothing acts on it.",
+    "DELAY_MIX": "Defined in the app's CC list but nothing acts on it.",
+    "DELAY_TIME": "Defined in the app's CC list but nothing acts on it.",
+    "DELAY_FEEDBACK": "Defined in the app's CC list but nothing acts on it.",
+    "DELAY_ENABLE": "Defined in the app's CC list but nothing acts on it.",
+    "PATTERN_SELECT": "Only stores a pattern index on the player; blocks, not this CC, drive what plays.",
+    "STYLE_SELECT": "Defined in the app's CC list but nothing acts on it.",
+    "global::BLOCK_TRIGGER_BASE": "Documented as its own table (CC 101 to 104).",
+    "global::BLOCK_TRIGGER_COUNT": "Count for the block-jump CCs; documented with them.",
+    "DELAY_HIGHCUT": "Defined in the app's CC list but nothing acts on it.",
+    "DELAY_LOWCUT": "Defined in the app's CC list but nothing acts on it."
+  },
+  "source_checks": [
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "60\\.0 \\+ \\(ccValue \\* 120\\.0 / 127\\.0\\)",
+      "what": "tempo CC maps 0-127 to 60-180 BPM"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "ccValue \\* 200 / 127",
+      "what": "master velocity CC maps 0-127 to 0-200 percent"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "static_cast<float>\\(ccValue\\) \\* 100\\.0f / 127\\.0f",
+      "what": "swing CC maps 0-127 to 0-100 percent"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "noteLiftPress\\(kLiftAllLanes\\)",
+      "what": "control-channel Lift acts on every player"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "pressAllPlayerFills\\(\\)",
+      "what": "control-channel Fill acts on every player"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "getSongPositionPointerMidiBeat\\(\\)\\) / 4\\.0",
+      "what": "Song Position Pointer counts sixteenths"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "ccNumber == mcc::MUTE \\|\\| ccNumber == mcc::SOLO",
+      "what": "player-channel mute and solo"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "midiStart\\(\\)\\s*:\\s*juce::MidiMessage::midiContinue\\(\\)",
+      "what": "clock out sends Start or Continue"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "isSelfEcho\\(",
+      "what": "notes the app sent are dropped if they come back in"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "const bool in\\w+Mode\\s*=\\s*bankSelectMode_",
+      "what": "block-jump CCs need the Looper bank format"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "blockCcChannelAccepted",
+      "what": "block-jump CCs read on the Program Change channel or a player channel"
+    },
+    {
+      "file": "src/seyer-plugin/PluginProcessor.cpp",
+      "re": "matchesProgramChangeChannel\\(channel\\)\\) \\{\\s*midiBankCcCounter_",
+      "what": "Bank Select is read on the Program Change channel"
+    },
+    {
+      "file": "src/seyer-core/include/seyer/player/Player.h",
+      "re": "case SUSTAIN:\\s*cc64Live_",
+      "what": "CC 64 is the hi-hat pedal value"
+    },
+    {
+      "file": "src/seyer-core/include/seyer/midi/MidiCCMap.h",
+      "re": "constexpr bool ccToBool\\(uint8_t value\\)|inline bool ccToBool\\(uint8_t value\\)",
+      "what": "on/off CCs"
+    },
+    {
+      "file": "src/seyer-core/include/seyer/record/LiveNote.h",
+      "re": "case 26: if \\(layout == state::InputLayout::SeyerEx\\)",
+      "what": "hat key switch 26 is EX only"
+    }
+  ]
+}

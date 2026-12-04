@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  GENERATED FILE. Do not edit by hand.
+  This page is generated from the MIDI code of the Larry Seyer Drums app source at app commit f9a58575063a (2026-12-04):
+  midi/MidiCCMap.h, state/SystemSettings.h, record/LiveNote.h, library/GmToEx.h, library/ExToGm.h,
+  library/EXMIDIRowMap.h, quickpick/QuickPickCatalog.h, quickpick/QuickPickPairs.h and PluginProcessor.cpp.
+  Regenerate both reference pages with:
+       python3 tools/reference/build_reference_pages.py
+  Wording lives in tools/reference/key_descriptions.json and tools/reference/midi_reference.json.
+-->
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TS207FNV53"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TS207FNV53');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The complete MIDI implementation of Larry Seyer Drums, The Drum DAW by Larry Seyer: channels, note maps, control changes, Program Change, MIDI Learn, MIDI Clock and export.">
+  <meta property="og:title" content="Larry Seyer Drums MIDI Reference - Larry Seyer">
+  <meta property="og:description" content="Every MIDI channel, note, control change and message Larry Seyer Drums understands, with a short description of each.">
+  <meta property="og:image" content="https://larryseyer.com/images/projects/larry-seyer-drums-logo-black-1200.png?v=20261109">
+  <meta property="og:image:alt" content="Larry Seyer Drums logo">
+  <meta property="og:url" content="https://larryseyer.com/pages/projects/larry-seyer-drums-midi.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://larryseyer.com/images/projects/larry-seyer-drums-logo-black-1200.png?v=20261109">
+  <meta name="twitter:image:alt" content="Larry Seyer Drums logo">
+  <title>Larry Seyer Drums MIDI Reference - Larry Seyer</title>
+  <link rel="canonical" href="https://larryseyer.com/pages/projects/larry-seyer-drums-midi.html">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <link rel="apple-touch-icon" href="../../images/projects/larry-seyer-drums-touch-icon.png?v=20261109">
+  <style>
+    .ref-table-wrap { overflow-x: auto; margin: 1rem 0 2rem; -webkit-overflow-scrolling: touch; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .ref-table th, .ref-table td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid rgba(128,128,128,.3); }
+    .ref-table th { white-space: nowrap; }
+    .ref-table td:first-child code { white-space: nowrap; }
+    .ref-toc { columns: 2 220px; margin: 1rem 0 2rem; }
+    .ref-section-note { color: var(--color-text-secondary); }
+    .kb { font-family: var(--font-body); font-weight: 500; font-size: .95em; white-space: nowrap; padding: .08rem .38rem; border: 1px solid var(--color-border-lit); border-radius: 4px; background: var(--color-surface-2); display: inline-block; margin: .1rem .25rem .1rem 0; }
+    .keys-matrix td:nth-child(2), .keys-matrix th:nth-child(2) { min-width: 15rem; }
+    .keys-matrix td:nth-child(3), .keys-matrix th:nth-child(3) { min-width: 7rem; }
+    .keys-matrix td:nth-child(n+4), .keys-matrix th:nth-child(n+4) { min-width: 8.5rem; }
+    .keys-matrix td:first-child, .keys-matrix th:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); min-width: 11rem; box-shadow: 1px 0 0 var(--color-border); }
+    .ref-na { color: var(--color-text-secondary); }
+    @media (max-width: 640px) { .keys-matrix td:first-child, .keys-matrix th:first-child { min-width: 8.5rem; } .keys-matrix td:nth-child(2), .keys-matrix th:nth-child(2) { min-width: 11rem; } .ref-table { font-size: .85rem; } }
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="../../index.html" class="logo">Larry Seyer</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav">
+        <a href="../work.html">Work</a>
+        <a href="../clients.html">Clients</a>
+        <a href="../work.html#press">Press</a>
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../music.html">Music</a>
+        <a href="../live.html">Live</a>
+        <a href="../kits.html">Drum Kits</a>
+        <a href="../connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="reference">
+      <div class="container">
+        <h1>Larry Seyer Drums MIDI Reference</h1>
+        <p class="mb-md">The complete MIDI implementation of Larry Seyer Drums, The Drum DAW: channels, the control channel, Program Change and Bank Select, Quick Pick notes, the GM, EX and E-Kit note maps, every control change, mixer MIDI Learn, MIDI Clock and Song Position Pointer, MIDI out and MIDI file export. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>, or see the <a href="larry-seyer-drums-keyboard-shortcuts.html">keyboard shortcuts reference</a> and the <a href="larry-seyer-drums-osc.html">OSC reference</a>.</p>
+
+        <h2 id="contents">Contents</h2>
+        <ul class="ref-toc">
+          <li><a href="#basics">Basics</a></li>
+          <li><a href="#channels">Channels</a></li>
+          <li><a href="#notes">Notes: GM, EX and E-Kit</a></li>
+          <li><a href="#quickpick-notes">Quick Pick notes</a></li>
+          <li><a href="#cc">Control changes (CCs)</a></li>
+          <li><a href="#program-change">Program Change and Bank Select</a></li>
+          <li><a href="#learn">MIDI Learn for mixer faders</a></li>
+          <li><a href="#clock">MIDI Clock and Song Position</a></li>
+          <li><a href="#midi-out">MIDI out</a></li>
+          <li><a href="#export">MIDI file export</a></li>
+        </ul>
+
+        <h2 id="basics">Basics</h2>
+        <ul class="features">
+          <li><strong>Standard MIDI</strong>Larry Seyer Drums speaks standard MIDI 1.0: channels 1 to 16, 7-bit control changes, 24 clocks per quarter note. Note names on this page use middle C = C4 = note 60.</li>
+          <li><strong>Where MIDI comes from</strong>Standalone on a Mac, iPad or iPhone it listens to the MIDI inputs you choose in App Settings, and it also publishes two virtual ports of its own, <code>Larry Seyer Drums IN</code> (send to it) and <code>Larry Seyer Drums OUT</code> (listen to it). As a plug-in, the host routes MIDI in and out, and a plug-in publishes no ports.</li>
+          <li><strong>No feedback loops</strong>A note Larry Seyer Drums has just sent is recognized if it arrives back on an input, and dropped, so a patchbay, host or hardware loop cannot run away. The app also keeps its own virtual output out of its list of inputs.</li>
+          <li><strong>Version 1.0</strong>Version 1.0 plays Drums mode, so this page documents Drums. Notes and controls that belong to other player modes are left out or marked.</li>
+        </ul>
+
+        <h2 id="channels">Channels</h2>
+        <p class="ref-section-note">These are the defaults; all of them are settings, and they are machine settings that a song, a recall or a Program Change never changes, so a live rig keeps its routing.</p>
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">Channel</th><th scope="col">Default</th><th scope="col">Range</th><th scope="col">What it carries</th></tr></thead>
+          <tbody>
+            <tr><td>Player channels</td><td>Player 1 on channel 1, Player 2 on channel 2, Player 3 on channel 3, Player 4 on channel 4 (by default)</td><td>1 to 16 each</td><td>Each player listens on its own channel and sends on it. Notes and controls on a player&rsquo;s channel reach that player; two players on one channel both hear it. Set in App Settings, MIDI Output, Player Channels.</td></tr>
+            <tr><td>Control channel</td><td>16</td><td>1 to 16</td><td>The global CCs arrive here: tempo, swing, master velocity, Lift, Fill, Crash After Fill, and any mixer fader you have learned. It is no player&rsquo;s channel and notes on it never play a drum.</td></tr>
+            <tr><td>Program Change channel</td><td>16 (by default)</td><td>1 to 16, or Omni</td><td>Program Change, Bank Select and the block-jump CCs are read here. Omni accepts them on any channel. Notes on this channel never play a drum (unless it is Omni).</td></tr>
+            <tr><td>Quick Pick channel</td><td>9 (by default)</td><td>1 to 16, or Off</td><td>Quick Pick&rsquo;s note triggers are read here only. Notes on this channel never play a drum. Off turns Quick Pick note control off.</td></tr>
+            <tr><td>Record From</td><td>All channels</td><td>All, or 1 to 16</td><td>The channel a recorded take listens to. While a take records a channel, its notes play the armed block through that block&rsquo;s sound.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="notes">Notes: GM, EX and E-Kit</h2>
+        <p>The drum notes that arrive on a player&rsquo;s channel are read in one of three <strong>MIDI Input Layouts</strong>, chosen in App Settings. The default is General MIDI. Every layout ends up at the same place: an EX drum note, which is Larry Seyer Drums&rsquo; own note map. Velocity 0 is a note off and never plays. A note-off never stops a drum that did not start from its note-on.</p>
+        <ul class="features">
+          <li><strong>General MIDI (GM)</strong>The standard drum map, for keyboards, pads and DAW tracks that send GM drums.</li>
+          <li><strong>EX</strong>Larry Seyer Drums&rsquo; own map, with a separate note for each articulation. Choose it when the notes come from a Larry Seyer Drums file or from a controller set up for EX.</li>
+          <li><strong>E-Kit</strong>For electronic kits. It is read like GM, with the differences listed below, and it adds rim notes for the toms.</li>
+        </ul>
+
+        <h3 id="notes-gm">General MIDI layout</h3>
+
+        <p class="ref-section-note">GM notes 35 to 81 are read as listed. Notes 28 to 34, 82 to 97 are passed straight through as the EX note with the same number. Notes 100 to 113, 120 to 121 pass through to EX notes that belong to other player modes, which are not part of Version 1.0. Notes 0 to 27, 58, 60 to 81, 98 to 99, 114 to 119, 122 to 127 are ignored.</p>
+
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">Note</th><th scope="col">Pitch</th><th scope="col">GM name</th><th scope="col">Plays (EX sound)</th><th scope="col">Remark</th></tr></thead>
+          <tbody>
+            <tr><td>35</td><td>B1</td><td>Acoustic Bass Drum</td><td>Kick &mdash; Pedal 2</td><td></td></tr>
+            <tr><td>36</td><td>C2</td><td>Bass Drum 1</td><td>Kick &mdash; Pedal 2</td><td></td></tr>
+            <tr><td>37</td><td>C#2</td><td>Side Stick</td><td>Sidestick</td><td>Plays as a rim click.</td></tr>
+            <tr><td>38</td><td>D2</td><td>Acoustic Snare</td><td>Snare &mdash; Pos 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>39</td><td>D#2</td><td>Hand Clap</td><td><span class="ref-na">Belongs to a mode outside Version 1.0</span></td><td></td></tr>
+            <tr><td>40</td><td>E2</td><td>Electric Snare</td><td>Snare &mdash; Pos 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>41</td><td>F2</td><td>Low Floor Tom</td><td>Tom Low &mdash; 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>42</td><td>F#2</td><td>Closed Hi-Hat</td><td>Hi-Hat &mdash; Closed</td><td></td></tr>
+            <tr><td>43</td><td>G2</td><td>High Floor Tom</td><td>Tom Low &mdash; 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>44</td><td>G#2</td><td>Pedal Hi-Hat</td><td>Hat Pedal &mdash; B</td><td></td></tr>
+            <tr><td>45</td><td>A2</td><td>Low Tom</td><td>Tom Low-Mid &mdash; 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>46</td><td>A#2</td><td>Open Hi-Hat</td><td>Hi-Hat &mdash; Open</td><td></td></tr>
+            <tr><td>47</td><td>B2</td><td>Low-Mid Tom</td><td>Tom Low-Mid &mdash; 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>48</td><td>C3</td><td>High-Mid Tom</td><td>Tom High-Mid &mdash; 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>49</td><td>C#3</td><td>Crash Cymbal 1</td><td>Crash 1 &mdash; A</td><td></td></tr>
+            <tr><td>50</td><td>D3</td><td>High Tom</td><td>Tom High-Mid &mdash; 1</td><td>Velocity also steers the strike position.</td></tr>
+            <tr><td>51</td><td>D#3</td><td>Ride Cymbal 1</td><td>Ride 1 &mdash; Mid</td><td></td></tr>
+            <tr><td>52</td><td>E3</td><td>Chinese Cymbal</td><td>China &mdash; Edge</td><td></td></tr>
+            <tr><td>53</td><td>F3</td><td>Ride Bell</td><td>Ride 1 &mdash; Bell</td><td></td></tr>
+            <tr><td>54</td><td>F#3</td><td>Tambourine</td><td><span class="ref-na">Belongs to a mode outside Version 1.0</span></td><td></td></tr>
+            <tr><td>55</td><td>G3</td><td>Splash Cymbal</td><td>Splash &mdash; A</td><td></td></tr>
+            <tr><td>56</td><td>G#3</td><td>Cowbell</td><td><span class="ref-na">Belongs to a mode outside Version 1.0</span></td><td></td></tr>
+            <tr><td>57</td><td>A3</td><td>Crash Cymbal 2</td><td>Crash 2 &mdash; A</td><td></td></tr>
+            <tr><td>58</td><td>A#3</td><td>Vibraslap</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>59</td><td>B3</td><td>Ride Cymbal 2</td><td>Ride 2 &mdash; Mid</td><td></td></tr>
+            <tr><td>60</td><td>C4</td><td>Hi Bongo</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>61</td><td>C#4</td><td>Low Bongo</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>62</td><td>D4</td><td>Mute Hi Conga</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>63</td><td>D#4</td><td>Open Hi Conga</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>64</td><td>E4</td><td>Low Conga</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>65</td><td>F4</td><td>High Timbale</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>66</td><td>F#4</td><td>Low Timbale</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>67</td><td>G4</td><td>High Agogo</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>68</td><td>G#4</td><td>Low Agogo</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>69</td><td>A4</td><td>Cabasa</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>70</td><td>A#4</td><td>Maracas</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>71</td><td>B4</td><td>Short Whistle</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>72</td><td>C5</td><td>Long Whistle</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>73</td><td>C#5</td><td>Short Guiro</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>74</td><td>D5</td><td>Long Guiro</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>75</td><td>D#5</td><td>Claves</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>76</td><td>E5</td><td>Hi Wood Block</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>77</td><td>F5</td><td>Low Wood Block</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>78</td><td>F#5</td><td>Mute Cuica</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>79</td><td>G5</td><td>Open Cuica</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>80</td><td>G#5</td><td>Mute Triangle</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+            <tr><td>81</td><td>A5</td><td>Open Triangle</td><td><span class="ref-na">Ignored</span></td><td></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="notes-ex">EX layout</h3>
+        <p class="ref-section-note">In the EX layout every note plays the EX sound with its own number. The last column is the GM note a MIDI file export writes for it when you choose GM (see MIDI file export). Notes 100 to 113, 120 to 121 belong to other player modes, are not part of Version 1.0 and are left out.</p>
+
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">Note</th><th scope="col">Pitch</th><th scope="col">EX sound</th><th scope="col">Written as GM on export</th></tr></thead>
+          <tbody>
+            <tr><td>28</td><td>E1</td><td>Kick &mdash; Beater-to-head 1</td><td>36, Bass Drum 1</td></tr>
+            <tr><td>29</td><td>F1</td><td>Kick &mdash; Beater-to-head 2</td><td>36, Bass Drum 1</td></tr>
+            <tr><td>30</td><td>F#1</td><td>Ride 1 &mdash; Bell</td><td>53, Ride Bell</td></tr>
+            <tr><td>31</td><td>G1</td><td>Kick &mdash; Mallet 1</td><td>36, Bass Drum 1</td></tr>
+            <tr><td>32</td><td>G#1</td><td>Ride 1 &mdash; Mid</td><td>51, Ride Cymbal 1</td></tr>
+            <tr><td>33</td><td>A1</td><td>Kick &mdash; Mallet 2</td><td>36, Bass Drum 1</td></tr>
+            <tr><td>34</td><td>A#1</td><td>Ride 1 &mdash; Edge</td><td>51, Ride Cymbal 1</td></tr>
+            <tr><td>35</td><td>B1</td><td>Kick &mdash; Pedal 1</td><td>36, Bass Drum 1</td></tr>
+            <tr><td>36</td><td>C2</td><td>Kick &mdash; Pedal 2</td><td>36, Bass Drum 1</td></tr>
+            <tr><td>37</td><td>C#2</td><td>Crash 1 &mdash; A</td><td>49, Crash Cymbal 1</td></tr>
+            <tr><td>38</td><td>D2</td><td>Sidestick</td><td>37, Side Stick</td></tr>
+            <tr><td>39</td><td>D#2</td><td>Crash 1 &mdash; B</td><td>49, Crash Cymbal 1</td></tr>
+            <tr><td>40</td><td>E2</td><td>Snare &mdash; Pos 1</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>41</td><td>F2</td><td>Snare &mdash; Pos 2</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>42</td><td>F#2</td><td>Hat Pedal &mdash; A</td><td>44, Pedal Hi-Hat</td></tr>
+            <tr><td>43</td><td>G2</td><td>Snare &mdash; Pos 3</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>44</td><td>G#2</td><td>Hat Pedal &mdash; B</td><td>44, Pedal Hi-Hat</td></tr>
+            <tr><td>45</td><td>A2</td><td>Snare &mdash; Pos 4</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>46</td><td>A#2</td><td>Hat Pedal &mdash; C</td><td>44, Pedal Hi-Hat</td></tr>
+            <tr><td>47</td><td>B2</td><td>Snare &mdash; Pos 5</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>48</td><td>C3</td><td>Snare &mdash; Pos 6</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>49</td><td>C#3</td><td>Hi-Hat &mdash; Closed</td><td>42, Closed Hi-Hat</td></tr>
+            <tr><td>50</td><td>D3</td><td>Snare &mdash; Pos 7</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>51</td><td>D#3</td><td>Hi-Hat &mdash; 2</td><td>42, Closed Hi-Hat</td></tr>
+            <tr><td>52</td><td>E3</td><td>Snare &mdash; Pos 8</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>53</td><td>F3</td><td>Snare Rim &mdash; 1</td><td>40, Electric Snare</td></tr>
+            <tr><td>54</td><td>F#3</td><td>Hi-Hat &mdash; 3</td><td>42, Closed Hi-Hat</td></tr>
+            <tr><td>55</td><td>G3</td><td>Snare Rim &mdash; 2</td><td>40, Electric Snare</td></tr>
+            <tr><td>56</td><td>G#3</td><td>Hi-Hat &mdash; 4</td><td>46, Open Hi-Hat</td></tr>
+            <tr><td>57</td><td>A3</td><td>Snare Rim &mdash; 3</td><td>40, Electric Snare</td></tr>
+            <tr><td>58</td><td>A#3</td><td>Hi-Hat &mdash; Open</td><td>46, Open Hi-Hat</td></tr>
+            <tr><td>59</td><td>B3</td><td>Snare Rim &mdash; 4</td><td>40, Electric Snare</td></tr>
+            <tr><td>60</td><td>C4</td><td>Snare Crush &mdash; 1</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>61</td><td>C#4</td><td>Crash 2 &mdash; A</td><td>57, Crash Cymbal 2</td></tr>
+            <tr><td>62</td><td>D4</td><td>Snare Crush &mdash; 2</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>63</td><td>D#4</td><td>Crash 2 &mdash; B</td><td>57, Crash Cymbal 2</td></tr>
+            <tr><td>64</td><td>E4</td><td>Snare Crush &mdash; 3</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>65</td><td>F4</td><td>Snare Crush &mdash; 4</td><td>38, Acoustic Snare</td></tr>
+            <tr><td>66</td><td>F#4</td><td>Ride 2 &mdash; Bell</td><td>53, Ride Bell</td></tr>
+            <tr><td>67</td><td>G4</td><td>Tom Low &mdash; 1</td><td>41, Low Floor Tom</td></tr>
+            <tr><td>68</td><td>G#4</td><td>Ride 2 &mdash; Mid</td><td>59, Ride Cymbal 2</td></tr>
+            <tr><td>69</td><td>A4</td><td>Tom Low &mdash; 2</td><td>41, Low Floor Tom</td></tr>
+            <tr><td>70</td><td>A#4</td><td>Ride 2 &mdash; Edge</td><td>59, Ride Cymbal 2</td></tr>
+            <tr><td>71</td><td>B4</td><td>Tom Low &mdash; 3</td><td>41, Low Floor Tom</td></tr>
+            <tr><td>72</td><td>C5</td><td>Tom Low-Mid &mdash; 1</td><td>45, Low Tom</td></tr>
+            <tr><td>73</td><td>C#5</td><td>Splash &mdash; A</td><td>55, Splash Cymbal</td></tr>
+            <tr><td>74</td><td>D5</td><td>Tom Low-Mid &mdash; 2</td><td>45, Low Tom</td></tr>
+            <tr><td>75</td><td>D#5</td><td>Splash &mdash; B</td><td>55, Splash Cymbal</td></tr>
+            <tr><td>76</td><td>E5</td><td>Tom Low-Mid &mdash; 3</td><td>45, Low Tom</td></tr>
+            <tr><td>77</td><td>F5</td><td>Tom High-Mid &mdash; 1</td><td>48, High-Mid Tom</td></tr>
+            <tr><td>78</td><td>F#5</td><td>China &mdash; Edge</td><td>52, Chinese Cymbal</td></tr>
+            <tr><td>79</td><td>G5</td><td>Tom High-Mid &mdash; 2</td><td>48, High-Mid Tom</td></tr>
+            <tr><td>80</td><td>G#5</td><td>China &mdash; Bell</td><td>53, Ride Bell</td></tr>
+            <tr><td>81</td><td>A5</td><td>Tom High-Mid &mdash; 3</td><td>48, High-Mid Tom</td></tr>
+            <tr><td>82</td><td>A#5</td><td>China Ext &mdash; A</td><td>52, Chinese Cymbal</td></tr>
+            <tr><td>83</td><td>B5</td><td>Tom High &mdash; 1</td><td>50, High Tom</td></tr>
+            <tr><td>84</td><td>C6</td><td>Tom High &mdash; 2</td><td>50, High Tom</td></tr>
+            <tr><td>85</td><td>C#6</td><td>China Ext &mdash; B</td><td>52, Chinese Cymbal</td></tr>
+            <tr><td>86</td><td>D6</td><td>Tom High &mdash; 3</td><td>50, High Tom</td></tr>
+            <tr><td>87</td><td>D#6</td><td>Bell</td><td>53, Ride Bell</td></tr>
+            <tr><td>88</td><td>E6</td><td>Tom Rim Click &mdash; 1</td><td>37, Side Stick</td></tr>
+            <tr><td>89</td><td>F6</td><td>Tom Rim Click &mdash; 2</td><td>37, Side Stick</td></tr>
+            <tr><td>90</td><td>F#6</td><td>Scrape &mdash; Ride 1</td><td>51, Ride Cymbal 1</td></tr>
+            <tr><td>91</td><td>G6</td><td>Tom Rim Click &mdash; 3</td><td>37, Side Stick</td></tr>
+            <tr><td>92</td><td>G#6</td><td>Scrape &mdash; Crash 2</td><td>57, Crash Cymbal 2</td></tr>
+            <tr><td>93</td><td>A6</td><td>Tom Rim Click &mdash; 4</td><td>37, Side Stick</td></tr>
+            <tr><td>94</td><td>A#6</td><td>Scrape &mdash; Ride 2</td><td>59, Ride Cymbal 2</td></tr>
+            <tr><td>95</td><td>B6</td><td>Cup Chime</td><td>53, Ride Bell</td></tr>
+            <tr><td>96</td><td>C7</td><td>Chime</td><td>53, Ride Bell</td></tr>
+            <tr><td>97</td><td>C#7</td><td>Scrape &mdash; Crash 1</td><td>49, Crash Cymbal 1</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="notes-ks">Hi-hat key switches</h3>
+        <p class="ref-section-note">A key switch sounds nothing itself. It sets the hi-hat position for the next hi-hat that player plays, and only on the players set to that channel. The GM layout has no key switches.</p>
+
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">Note</th><th scope="col">Pitch</th><th scope="col">Sets</th><th scope="col">EX layout</th><th scope="col">E-Kit layout</th><th scope="col">GM layout</th></tr></thead>
+          <tbody>
+            <tr><td>21</td><td>A0</td><td>Position 1</td><td>Key switch</td><td>Key switch</td><td><span class="ref-na">Ignored</span></td></tr>
+            <tr><td>23</td><td>B0</td><td>Position 2</td><td>Key switch</td><td>Key switch</td><td><span class="ref-na">Ignored</span></td></tr>
+            <tr><td>24</td><td>C1</td><td>Position 3</td><td>Key switch</td><td>Key switch</td><td><span class="ref-na">Ignored</span></td></tr>
+            <tr><td>26</td><td>D1</td><td>Position 4</td><td>Key switch</td><td><span class="ref-na">Plays a drum</span></td><td><span class="ref-na">Ignored</span></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="notes-ekit">E-Kit layout</h3>
+        <p class="ref-section-note">E-Kit reads every note as GM does, apart from the notes below. 58 notes read exactly as they do in the GM layout. The hi-hat key switches in the table above also apply.</p>
+
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">Note</th><th scope="col">Pitch</th><th scope="col">E-Kit plays</th><th scope="col">GM layout plays</th></tr></thead>
+          <tbody>
+            <tr><td>22</td><td>A#0</td><td>Hi-Hat &mdash; Closed</td><td><span class="ref-na">Ignored</span></td></tr>
+            <tr><td>26</td><td>D1</td><td>Hi-Hat &mdash; Open</td><td><span class="ref-na">Ignored</span></td></tr>
+            <tr><td>47</td><td>B2</td><td>Tom Rim Click &mdash; 2</td><td>Tom Low-Mid &mdash; 1</td></tr>
+            <tr><td>50</td><td>D3</td><td>Tom Rim Click &mdash; 3</td><td>Tom High-Mid &mdash; 1</td></tr>
+            <tr><td>52</td><td>E3</td><td>Crash 2 &mdash; A</td><td>China &mdash; Edge</td></tr>
+            <tr><td>55</td><td>G3</td><td>Crash 1 &mdash; A</td><td>Splash &mdash; A</td></tr>
+            <tr><td>58</td><td>A#3</td><td>Tom Rim Click &mdash; 1</td><td><span class="ref-na">Ignored</span></td></tr>
+            <tr><td>59</td><td>B3</td><td>Ride 1 &mdash; Mid</td><td>Ride 2 &mdash; Mid</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="quickpick-notes">Quick Pick notes</h2>
+        <p>On the Quick Pick channel (channel 9 by default), a note-on can pick a Quick Pick beat or a player preset at any time. These notes never reach the drum engine.</p>
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">Notes</th><th scope="col">Pitches</th><th scope="col">What they do</th></tr></thead>
+          <tbody>
+            <tr><td>36 to 45</td><td>C2 to A2</td><td>Choose Quick Pick beat 1 to 10.</td></tr>
+            <tr><td>46 to 55</td><td>A#2 to G3</td><td>Choose player preset 1 to 10.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="cc">Control changes (CCs)</h2>
+        <p>CC numbers mean different things on different channels, so the same number appears in more than one table. For example CC 16 is a player&rsquo;s MIDI out switch on a player&rsquo;s channel and the tempo on the control channel.</p>
+        <h3 id="cc-player">On a player&rsquo;s own channel</h3>
+        <p class="ref-section-note">These act on that player alone (every player set to that channel).</p>
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">CC</th><th scope="col">Name</th><th scope="col">Values</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>Mod wheel</td><td>0–127</td><td>Sets how open that player&rsquo;s hi-hat is. The first time a player hears the mod wheel it takes over that player&rsquo;s hi-hat openness for the rest of the song. While a take is recording, a mod wheel on the recorded channel reaches the player that is armed.</td></tr>
+            <tr><td><code>7</code></td><td>Player fader</td><td>0–127</td><td>Moves that player&rsquo;s fader in the mixer.</td></tr>
+            <tr><td><code>14</code></td><td>Player sound on/off</td><td>64 and up on, below 64 off</td><td>Switches that player&rsquo;s sampled drum sound on or off.</td></tr>
+            <tr><td><code>16</code></td><td>Player MIDI out on/off</td><td>64 and up on, below 64 off</td><td>Switches that player&rsquo;s MIDI out on or off.</td></tr>
+            <tr><td><code>18</code></td><td>Lift</td><td>press</td><td>Places or clears a Lift for that player. Acts on a press (see Trigger CCs below).</td></tr>
+            <tr><td><code>21</code></td><td>Fill</td><td>press</td><td>Presses Fill for that player. Acts on a press (see Trigger CCs below).</td></tr>
+            <tr><td><code>64</code></td><td>Hi-hat pedal</td><td>0–127</td><td>The hi-hat pedal position. Send it from a hi-hat pedal or any controller&rsquo;s pedal input.</td></tr>
+            <tr><td><code>70</code></td><td>Player mute</td><td>64 and up on, below 64 off</td><td>Mutes (64 and up) or unmutes that player.</td></tr>
+            <tr><td><code>71</code></td><td>Player solo</td><td>64 and up on, below 64 off</td><td>Solos (64 and up) or unsolos that player.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="cc-control">On the control channel (channel 16 by default)</h3>
+        <p class="ref-section-note">These act on the whole app. Any mixer fader you have learned arrives here too.</p>
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">CC</th><th scope="col">Name</th><th scope="col">Values</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>7</code></td><td>Master velocity</td><td>0–127 sets 0–200%</td><td>Scales the velocity of every player together, from 0% to 200%.</td></tr>
+            <tr><td><code>14</code></td><td>Tempo</td><td>0–127 sets 60–180 BPM</td><td>Sets the Global Tempo, from 60 to 180 BPM across the CC&rsquo;s range.</td></tr>
+            <tr><td><code>20</code></td><td>Swing</td><td>0–127 sets 0–100%</td><td>Sets the swing of every player whose swing is not locked, from 0% to 100%.</td></tr>
+            <tr><td><code>18</code></td><td>Lift (all players)</td><td>press</td><td>Places or clears a Lift on every player at once. Acts on a press.</td></tr>
+            <tr><td><code>21</code></td><td>Fill (all players)</td><td>press</td><td>Presses Fill for every player at once. A footswitch on this CC fills the whole band. Acts on a press.</td></tr>
+            <tr><td><code>23</code></td><td>Crash After Fill</td><td>64 and up on, below 64 off</td><td>Turns Crash After Fill on or off for every player. It is a level, not a press.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="cc-program">On the Program Change channel (channel 16 by default)</h3>
+        <div class="ref-table-wrap"><table class="ref-table">
+          <thead><tr><th scope="col">CC</th><th scope="col">Name</th><th scope="col">Values</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>0</code></td><td>Bank Select MSB</td><td>0–127</td><td>Names the bank for the next Program Change. How it is read depends on the Bank Select format.</td></tr>
+            <tr><td><code>32</code></td><td>Bank Select LSB</td><td>0–127</td><td>The low half of the bank for the next Program Change (Standard format), or the bank by itself (Looper format, with no MSB).</td></tr>
+            <tr><td><code>101</code> to <code>104</code></td><td>Block jump</td><td>press</td><td>Jumps the whole song to block 1 to 4. The jump is queued to the end of the block that is playing, or happens at once from a stop. Read on the Program Change channel or on any player&rsquo;s channel, and only in the Looper Bank Select format (below). A press that arrives on any other channel is ignored.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="cc-trigger">Trigger CCs: Fill, Lift and block jumps</h3>
+        <p>These act on a <strong>press</strong>, once per physical press: a value of 64 or more after a value below 32 on that channel, or the same value again after a 150 ms quiet gap from a source that has never sent below 64. A footswitch that sends 127 then 0, or that resends 127 while held, acts once.</p>
+
+        <p class="ref-section-note">CC numbers not listed above do nothing to the drums, though you can learn them to a mixer fader. The numbers the mixer&rsquo;s MIDI Learn refuses, because the control channel already uses them, are 0, 7, 14, 18, 20 to 21, 23, 32, 101 to 104.</p>
+
+        <h2 id="program-change">Program Change and Bank Select</h2>
+        <ul class="features">
+          <li><strong>Which channel</strong>Program Change and Bank Select are read on the Program Change channel (channel 16 by default, or Omni for any channel). A Program Change on any other channel is ignored.</li>
+          <li><strong>What it does</strong>A Program Change recalls the song in that slot, 0 to 99, in the current bank. The song is loaded in the background and applied at the next bar line (the default recall mode).</li>
+          <li><strong>Bank Select</strong>Send Bank Select before the Program Change to name a bank (0 to 126). A Bank Select is used by the next Program Change and then forgotten. A bank number out of range is ignored rather than clamped, so the app stays where it is.</li>
+          <li><strong>Without a Bank Select</strong>A Program Change with no Bank Select uses the <em>MIDI bank</em>: the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with Full App does not move the MIDI bank.</li>
+          <li><strong>Bank Select format</strong>Two formats, set in App Settings. <strong>Looper</strong> (the default) matches looper pedals: CC 0 carries the bank number, or CC 0 = 127 with the bank in CC 32, or CC 32 alone. <strong>Standard</strong> reads the MIDI standard&rsquo;s 14-bit bank: CC 0 as the high 7 bits and CC 32 as the low 7 bits. Block-jump CCs 101 to 104 work only in the Looper format, because the MIDI standard keeps CC 101 for RPN.</li>
+          <li><strong>Quick Pick songs</strong>Bank Select 126 is Quick Pick&rsquo;s own bank. Send it before a Program Change to call up a Quick Pick song; the program number is (beat &minus; 1) &times; 10 + (sound &minus; 1), counting beat and sound from 1.</li>
+          <li><strong>Settings</strong>Accepting Program Changes is on by default. &ldquo;Ignore Program Changes while playing&rdquo; is on by default, which drops every Program Change (and the OSC song-change addresses) while the transport plays, so a stray message cannot swap the song mid-set. The recall mode defaults to the next bar line.</li>
+          <li><strong>What the app shows</strong>App Settings shows the last Program Change the app heard, with its channel, program and bank, and whether it was used.</li>
+        </ul>
+
+        <h2 id="learn">MIDI Learn for mixer faders</h2>
+        <ul class="features">
+          <li><strong>What can be learned</strong>Every fader in the mixer can be given a CC: each instrument strip, each effect return, each player&rsquo;s bus, the master fader and the master trim knob. Strips can also be learned in groups, such as all toms.</li>
+          <li><strong>How</strong>Use the mixer&rsquo;s MIDI Learn to choose a fader, then move a control on your controller. The fader follows that CC from then on. A fader has at most one CC, and several faders may share one.</li>
+          <li><strong>Which channel</strong>Learned faders listen on the control channel (channel 16 by default).</li>
+          <li><strong>Numbers Learn refuses</strong>The control channel already uses 0, 7, 14, 18, 20 to 21, 23, 32, 101 to 104, so Learn will not assign them. Every other number is free.</li>
+          <li><strong>Player faders</strong>You do not need Learn for a player&rsquo;s own fader: CC 7 on a player&rsquo;s channel moves it.</li>
+          <li><strong>Quick Pick</strong>Quick Pick has its own MIDI Learn mode for its buttons (press <kbd class="kb">&#8984;</kbd><kbd class="kb">&#8679;</kbd><kbd class="kb">M</kbd> in Song view). Delete clears the selected button&rsquo;s control and Esc ends Learn.</li>
+        </ul>
+
+        <h2 id="clock">MIDI Clock and Song Position</h2>
+        <h3 id="clock-in">MIDI Clock In</h3>
+        <ul class="features">
+          <li><strong>Choosing it</strong>Choose MIDI Clock In as the sync source (the Clock Source choice). Transport messages are acted on only in this mode.</li>
+          <li><strong>Tempo</strong>The tempo follows the incoming clock, 24 clocks per quarter note.</li>
+          <li><strong>Start, Continue, Stop</strong>Start starts the song from a stop. Continue resumes from the current position. Stop stops.</li>
+          <li><strong>Song Position Pointer</strong>Song Position Pointer moves the playhead to the master&rsquo;s position. It counts sixteenth notes, so four SPP counts are one quarter note. A master that counts bars past the end of the song wraps around into the song&rsquo;s length, keeping the position inside the bar.</li>
+        </ul>
+        <h3 id="clock-out">MIDI Clock Out</h3>
+        <ul class="features">
+          <li><strong>Choosing it</strong>Choose MIDI Clock Out as the sync source and Larry Seyer Drums drives the clock, so a drum machine, sequencer or looper downstream can follow it.</li>
+          <li><strong>Ticks</strong>24 clocks per quarter note while the song plays.</li>
+          <li><strong>Start or Continue</strong>Playing from the top of the song sends Start. Playing from anywhere else sends Song Position Pointer first, naming the sixteenth note the follower should join on (6 clocks each, up to 16383 sixteenths), and then Continue, so a follower does not jump back to its own top. Stopping sends Stop.</li>
+          <li><strong>Out trim</strong>A sync offset in milliseconds delays or advances the clock, so the other device can be lined up by ear. Playing sounds at once; only the clock byte timing moves.</li>
+        </ul>
+
+        <h2 id="midi-out">MIDI out</h2>
+        <ul class="features">
+          <li><strong>What is sent</strong>Larry Seyer Drums can send its players&rsquo; notes to another instrument or app. Each player sends on its own channel, using the EX note numbers in the table above, and the player&rsquo;s MIDI out switch (CC 16 on its channel) turns it on or off. MIDI Clock Out sends clock, Start, Continue, Stop and Song Position Pointer as above.</li>
+          <li><strong>Note lengths</strong>Every note-on gets exactly one note-off, a sixteenth note later at the current tempo. A key struck again while it is still held first ends the held note, and two strikes of one drum less than 10 ms apart count as one note.</li>
+          <li><strong>Where it goes</strong>Standalone on a Mac, iPad or iPhone, the output goes to the MIDI output you choose in the app&rsquo;s audio and MIDI settings, and to the <code>Larry Seyer Drums OUT</code> virtual port. In a host, the host routes it.</li>
+        </ul>
+
+        <h2 id="export">MIDI file export</h2>
+        <ul class="features">
+          <li><strong>What it writes</strong>Export Song MIDI writes the song as a Format 1 Standard MIDI File: one track for each player, named Player 1 and so on, on that player&rsquo;s channel, with the song&rsquo;s tempo and meter.</li>
+          <li><strong>EX or GM</strong>Choose how notes are written. <strong>EX</strong> writes Larry Seyer Drums&rsquo; own note numbers, so the notes come back as the same drums when read in the EX layout. <strong>GM</strong> is a translation: each EX sound becomes the closest General MIDI drum note (the last column of the EX table above). Several EX sounds can share one GM note, so a GM file cannot return every articulation, and some toms land on the closest GM tom.</li>
+        </ul>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
+      <div class="social-links">
+        <a href="/pages/press.html">Press kit</a>
+        <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.facebook.com/LarrySeyerOfficialPage" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://rumble.com/c/larryseyer" target="_blank" rel="noopener noreferrer">Rumble</a>
+        <a href="https://open.spotify.com/artist/43rLqZlw7co7eyccfN9zRj" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://music.apple.com/us/artist/larry-seyer/20363332" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        <a href="https://music.amazon.com/artists/B00137FA36/larry-seyer" target="_blank" rel="noopener noreferrer">Amazon Music</a>
+        <a href="https://music.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube Music</a>
+        <a href="https://suno.com/@larryseyer?page=songs" target="_blank" rel="noopener noreferrer">Suno</a>
+        <a href="https://www.linkedin.com/in/larryseyer" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+
+</body>
+</html>

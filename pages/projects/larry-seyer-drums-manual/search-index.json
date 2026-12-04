@@ -459,12 +459,12 @@
         {
           "id": "controlling-the-app-from-midi",
           "title": "Controlling the app from MIDI",
-          "text": "Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the MIDI bank : the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with Full App doesn’t move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a Quick Pick song, send Bank Select 126 first. On a player’s own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter. There’s a much fuller control table for people who are wiring a show. If you’re doing that in this beta and you need the complete map, ask me and I’ll get it to you; I don’t want to turn this quick-start into a MIDI implementation chart."
+          "text": "Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the MIDI bank : the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with Full App doesn’t move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a Quick Pick song, send Bank Select 126 first. On a player’s own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter. Every channel, note map and control change is in the MIDI reference , including the Program Change and Bank Select rules, mixer MIDI Learn, and MIDI Clock with Song Position Pointer. Use it when you are wiring a show."
         },
         {
           "id": "midi-out-and-a-word-about-osc",
           "title": "MIDI out, and a word about OSC",
-          "text": "The app can send its players’ notes out to another instrument, and you can export a MIDI file as EX (Larry Seyer Drums’ own map) or GM (the closest General MIDI drum sounds). Use EX when you want the notes to come back as the same drums. A GM file is a translation; for example, some toms land on the closest GM tom, not always the same identity. In a host, the host is what routes MIDI out. OSC is also available if you want to control the app from another device or script. Every command in the app can be sent over OSC. It’s in App Settings → OSC Control, enabled by default, on port 9100 (replies go to the next port). That’s enough to know it exists. If you’re testing OSC and you need the command list, ask me for it rather than guessing at addresses. Previous: Mixer and Effects · Index · Next: Using the Plug-in in a Host"
+          "text": "The app can send its players’ notes out to another instrument, and you can export a MIDI file as EX (Larry Seyer Drums’ own map) or GM (the closest General MIDI drum sounds). Use EX when you want the notes to come back as the same drums. A GM file is a translation; for example, some toms land on the closest GM tom, not always the same identity. In a host, the host is what routes MIDI out. OSC is also available if you want to control the app from another device or script. Every command in the app can be sent over OSC. It’s in App Settings → OSC Control, enabled by default, on port 9100 (replies go to the next port). That’s enough to know it exists. Every address is in the OSC reference ; please use it rather than guessing at addresses. Previous: Mixer and Effects · Index · Next: Using the Plug-in in a Host"
         }
       ]
     },
@@ -567,6 +567,11 @@
           "id": "the-essentials",
           "title": "The essentials",
           "text": "These are from the default Larry Seyer Drums scheme: Key What it does Space Play / Stop Command+S Save Command+Shift+S Save As (this is Command+Option+S in the DAW 1 scheme) Option+S Split (this is S in the DAW 1 scheme) Command+G Combine Command+I Insert Measures 1–7 Set the selected Block’s energy L, P, F Loop, Pre-Fill, Post-Fill Tab Switch between Quick Pick and the full app (while the Block Editor is closed) Tab Hide or show the Block Editor (while it is open) M Mixer Q Quick Pick Home / End Jump in the timeline Command+P Block Editor Command+F Find Song (Mac and iPad) Tab in a name or search box does what that field does. The DAW schemes move the Quick Pick / Full App key off bare Tab. Command+Shift+S is Save As in the default scheme. If you’ve switched to DAW 1, that scheme moves Save As to Command+Option+S, because S on its own is Split. Click in a plug-in window before you type, and check whether the host has a “send all keys to the plug-in” option."
+        },
+        {
+          "id": "every-shortcut-in-every-scheme",
+          "title": "Every shortcut in every scheme",
+          "text": "The table above is only the essentials. The Keyboard Shortcuts reference lists every action with its key in the Larry Seyer Drums scheme and in DAW 1 through DAW 6, side by side. Every one of them can be rebound."
         },
         {
           "id": "iphone-and-ipad-with-an-external-keyboard",

@@ -51,6 +51,10 @@ Command+Shift+S is Save As in the default scheme. If you've switched to DAW 1, t
 
 Click in a plug-in window before you type, and check whether the host has a “send all keys to the plug-in” option.
 
+## Every shortcut in every scheme
+
+The table above is only the essentials. The [Keyboard Shortcuts reference](/pages/projects/larry-seyer-drums-keyboard-shortcuts.html) lists every action with its key in the Larry Seyer Drums scheme and in DAW 1 through DAW 6, side by side. Every one of them can be rebound.
+
 ## iPhone and iPad with an external keyboard
 
 A USB or Bluetooth keyboard on iPhone or iPad uses the same catalog and the same handlers as the Mac. Held keys (for example Solo In Front) work. Function keys F1–F12 are accepted when the keyboard actually sends them.
