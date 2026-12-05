@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1740 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1752 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -452,6 +452,13 @@
             <tr><td><code>/drums/song/editcursorbar</code></td><td>int</td><td>Set / read</td><td>Edit cursor bar.</td></tr>
             <tr><td><code>/drums/song/armedblock</code></td><td>string</td><td>Read</td><td>The block armed to play next, as "lane,block", or empty when none is armed.</td></tr>
             <tr><td><code>/drums/song/grid/cells</code></td><td>string</td><td>Read</td><td>How the open song grid lays out its tiles: a list, or the Quick Pick grid of kits and beats.</td></tr>
+            <tr><td><code>/drums/song/audition</code></td><td>string</td><td>Read</td><td>Section audition status: state, lane, section, style and bar.</td></tr>
+            <tr><td><code>/drums/song/audition/tap</code></td><td>string</td><td>Set / read</td><td>Tap a Pattern Pool section block to play or stop it: "column,section".</td></tr>
+            <tr><td><code>/drums/song/audition/stop</code></td><td>&mdash;</td><td>Send</td><td>Stop the section that is playing on its own.</td></tr>
+            <tr><td><code>/drums/song/kept/list</code></td><td>string</td><td>Read</td><td>Kept Song Saves: song saves that did not finish, and why each was kept.</td></tr>
+            <tr><td><code>/drums/song/kept/open</code></td><td>int</td><td>Set / read</td><td>Open a kept song save by its number; reads back the result.</td></tr>
+            <tr><td><code>/drums/song/kept/savetoslot</code></td><td>int</td><td>Set / read</td><td>Save a kept song save to its slot by its number; reads back the result.</td></tr>
+            <tr><td><code>/drums/song/kept/delete</code></td><td>int</td><td>Set / read</td><td>Delete a kept song save by its number (asks first); reads back the result.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1508,6 +1515,9 @@
             <tr><td><code>/drums/ui/preferences/search/pick</code></td><td>int</td><td>Send</td><td>Pick an App Settings search result by its place (from 0): the page opens at that setting.</td></tr>
             <tr><td><code>/drums/ui/preferences/presets</code></td><td>string</td><td>Send</td><td>Open or close the App Settings Presets panel; reads what the panel shows.</td></tr>
             <tr><td><code>/drums/ui/preferences/layout</code></td><td>string</td><td>Read</td><td>App Settings layout (wide, list or page) and where its controls are.</td></tr>
+            <tr><td><code>/drums/ui/song/kept</code></td><td>string</td><td>Set / read</td><td>Press show, notnow, open or done on the Kept Song Saves notice and card; reads what they show.</td></tr>
+            <tr><td><code>/drums/ui/alert/refusedplugin</code></td><td>string</td><td>Read</td><td>The refused plug-in banner: older, newer or none, and whether it shows.</td></tr>
+            <tr><td><code>/drums/ui/alert/refusedplugin/ok</code></td><td>&mdash;</td><td>Send</td><td>Press OK on the refused plug-in banner.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1550,6 +1560,8 @@
             <tr><td><code>/drums/hoststate/import</code></td><td>string</td><td>Set / read</td><td>Load a host state file (path) as the captured state.</td></tr>
             <tr><td><code>/drums/perf/stack/size/kb</code></td><td>int</td><td>Read</td><td>Audio thread stack size (KB); 0 until measured.</td></tr>
             <tr><td><code>/drums/perf/stack/entry/kb</code></td><td>int</td><td>Read</td><td>Audio thread stack in use when audio processing starts (KB); 0 until measured.</td></tr>
+            <tr><td><code>/drums/song/timeline/hash</code></td><td>string</td><td>Read</td><td>A fingerprint of the song timeline, to confirm an audition changed nothing.</td></tr>
+            <tr><td><code>/drums/ui/alert/refusedplugin/selftest</code></td><td>int</td><td>Set / read</td><td>Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none.</td></tr>
           </tbody>
         </table>
         </div>

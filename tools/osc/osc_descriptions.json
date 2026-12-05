@@ -860,7 +860,14 @@
     "/drums/song/track/<1-4>/loopanchor": "Where the lane's loop is anchored.",
     "/drums/song/editcursorbar": "Edit cursor bar.",
     "/drums/song/armedblock": "The block armed to play next, as \"lane,block\", or empty when none is armed.",
-    "/drums/song/grid/cells": "How the open song grid lays out its tiles: a list, or the Quick Pick grid of kits and beats."
+    "/drums/song/grid/cells": "How the open song grid lays out its tiles: a list, or the Quick Pick grid of kits and beats.",
+    "/drums/song/audition": "Section audition status: state, lane, section, style and bar.",
+    "/drums/song/audition/tap": "Tap a Pattern Pool section block to play or stop it: \"column,section\".",
+    "/drums/song/audition/stop": "Stop the section that is playing on its own.",
+    "/drums/song/kept/list": "Kept Song Saves: song saves that did not finish, and why each was kept.",
+    "/drums/song/kept/open": "Open a kept song save by its number; reads back the result.",
+    "/drums/song/kept/savetoslot": "Save a kept song save to its slot by its number; reads back the result.",
+    "/drums/song/kept/delete": "Delete a kept song save by its number (asks first); reads back the result."
    }
   },
   {
@@ -1430,7 +1437,10 @@
     "/drums/ui/preferences/search": "Type into the App Settings search field (\"\" clears it); reads the search and its results.",
     "/drums/ui/preferences/search/pick": "Pick an App Settings search result by its place (from 0): the page opens at that setting.",
     "/drums/ui/preferences/presets": "Open or close the App Settings Presets panel; reads what the panel shows.",
-    "/drums/ui/preferences/layout": "App Settings layout (wide, list or page) and where its controls are."
+    "/drums/ui/preferences/layout": "App Settings layout (wide, list or page) and where its controls are.",
+    "/drums/ui/song/kept": "Press show, notnow, open or done on the Kept Song Saves notice and card; reads what they show.",
+    "/drums/ui/alert/refusedplugin": "The refused plug-in banner: older, newer or none, and whether it shows.",
+    "/drums/ui/alert/refusedplugin/ok": "Press OK on the refused plug-in banner."
    }
   },
   {
@@ -1470,7 +1480,9 @@
     "/drums/hoststate/export": "Write the captured host state to a file (path).",
     "/drums/hoststate/import": "Load a host state file (path) as the captured state.",
     "/drums/perf/stack/size/kb": "Audio thread stack size (KB); 0 until measured.",
-    "/drums/perf/stack/entry/kb": "Audio thread stack in use when audio processing starts (KB); 0 until measured."
+    "/drums/perf/stack/entry/kb": "Audio thread stack in use when audio processing starts (KB); 0 until measured.",
+    "/drums/song/timeline/hash": "A fingerprint of the song timeline, to confirm an audition changed nothing.",
+    "/drums/ui/alert/refusedplugin/selftest": "Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none."
    }
   }
  ],
