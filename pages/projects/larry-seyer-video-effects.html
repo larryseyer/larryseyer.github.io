@@ -84,47 +84,436 @@
     </section>
 
     <!-- Screenshots Section -->
-    <section class="section">
-      <div class="container">
+    <section class="section" id="screenshots">
+      <div class="container vfx-gallery">
+        <style>
+      /* Video Effects screenshot gallery. Grid, caption and heading styles follow the Larry Seyer Drums page gallery. */
+      .vfx-gallery h3 { margin-top: var(--space-lg, 2.5rem); }
+      .vfx-gallery h3:first-of-type { margin-top: 0; }
+      .vfx-gallery h3[id] { scroll-margin-top: 5rem; }
+      .shot-gallery__intro { color: var(--color-text-secondary); margin: .3rem 0 1rem; }
+      .vfx-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 var(--space-md, 2rem); padding: 0; list-style: none; }
+      .vfx-jump a { display: inline-block; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: var(--radius); padding: .42rem .7rem; transition: color var(--transition), border-color var(--transition); }
+      .vfx-jump a:hover, .vfx-jump a:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
+      .shot-grid { display: grid; gap: 1.2rem; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+      .vfx-hero-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.4rem; }
+      .shot { margin: 0; }
+      .shot__link { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; color: inherit; text-align: left; }
+      .shot__img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: #0d0f12; transition: border-color var(--transition); }
+      .vfx-hero-grid .shot__img { border-top: 3px solid var(--color-accent); }
+      .shot__link:hover .shot__img, .shot__link:focus-visible .shot__img { border-color: var(--color-accent); }
+      .shot figcaption { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-text-secondary); margin-top: 0.6rem; line-height: 1.5; }
+
+      /* Lightbox (moved to the end of body by the script below) */
+      .vfx-lb { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(8, 9, 11, .94); padding: 3.2rem 4rem; }
+      .vfx-lb[hidden] { display: none; }
+      .vfx-lb__figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+      .vfx-lb__img { display: block; max-width: 100%; max-height: calc(100vh - 11rem); max-height: calc(100dvh - 11rem); width: auto; height: auto; border: 1px solid var(--color-border-lit, #4a5058); border-radius: var(--radius); background: #0d0f12; }
+      .vfx-lb__caption { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text); text-align: center; line-height: 1.5; max-width: 60rem; }
+      .vfx-lb__count { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .2em; color: var(--color-text-secondary); }
+      .vfx-lb__btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 2.8rem; height: 2.8rem; padding: 0; font: inherit; font-size: 1.5rem; line-height: 1; color: var(--color-text); background: var(--color-surface, #1a1d22); border: 1px solid var(--color-border-lit, #4a5058); border-radius: var(--radius); cursor: pointer; transition: color var(--transition), border-color var(--transition); }
+      .vfx-lb__btn:hover, .vfx-lb__btn:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
+      .vfx-lb__close { top: .8rem; right: .8rem; }
+      .vfx-lb__prev { left: .8rem; top: 50%; transform: translateY(-50%); }
+      .vfx-lb__next { right: .8rem; top: 50%; transform: translateY(-50%); }
+      html.vfx-lb-open { overflow: hidden; }
+      @media (max-width: 640px) {
+        .vfx-lb { padding: 3.4rem .6rem 4.6rem; }
+        .vfx-lb__prev, .vfx-lb__next { top: auto; bottom: .8rem; transform: none; }
+        .vfx-lb__prev { left: calc(50% - 3.4rem); }
+        .vfx-lb__next { right: calc(50% - 3.4rem); }
+        .vfx-lb__img { max-height: calc(100vh - 14rem); max-height: calc(100dvh - 14rem); }
+      }
+        </style>
         <h2>Screenshots</h2>
-        <div class="screenshots">
-          <figure>
-            <img width="960" height="540" src="../../images/projects/larry-seyer-video-effects-callout.webp" alt="A tutorial callout: an outlined highlight box, an arrow and a label pill reading Call Outs">
-            <figcaption>Callout for tutorial videos</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-spotlight.webp" alt="A spotlight: the picture dimmed except for a rounded box with a thin outline">
-            <figcaption>Spotlight for tutorial videos</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-lower-third.webp" alt="A lower third reading Jane Doe, Drums">
-            <figcaption>Lower third</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-border.webp" alt="A picture framed with a white rounded border and a drop shadow">
-            <figcaption>Border and shadow</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-pip.webp" alt="Picture-in-picture: a round webcam bubble with a white edge in the lower left corner">
-            <figcaption>Picture-in-picture webcam bubble</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-tr-shape.webp" alt="A circular wipe revealing the next shot">
-            <figcaption>Shape wipe transition</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-multicam.webp" alt="One camera from a four-camera multiview recording full screen, with another camera inset in the corner">
-            <figcaption>Multicam from a multiview recording</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-multicam-window.webp" alt="The Multicam window after lining up four cameras by their sound: each camera's clip moved by the amount listed">
-            <figcaption>Cameras lined up by their sound</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" width="960" height="540" src="../../images/projects/larry-seyer-video-effects-title.webp" alt="A title card over a sunset meadow reading Larry Seyer Video Effects, Episode 1: Install and your first effect">
-            <figcaption>Title and subtitle</figcaption>
-          </figure>
+        <p class="mb-md">Every image is a real capture of the control panel and the video window, made with generic demo footage. Click any image to see it full size, then use the left and right arrow keys to move through them.</p>
+        <ul class="vfx-jump" aria-label="Jump to an effect group">
+          <li><a href="#vfx-featured">Featured</a></li>
+          <li><a href="#vfx-transform">Transform</a></li>
+          <li><a href="#vfx-color">Color</a></li>
+          <li><a href="#vfx-look">Look</a></li>
+          <li><a href="#vfx-transition">Transition</a></li>
+          <li><a href="#vfx-title">Title</a></li>
+          <li><a href="#vfx-tutorial">Tutorial</a></li>
+          <li><a href="#vfx-compose">Compose</a></li>
+          <li><a href="#vfx-time">Time</a></li>
+        </ul>
+        <h3 id="vfx-featured">Featured</h3>
+        <div class="shot-grid vfx-hero-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="featured" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-switcher.webp" data-caption="Multicam Switcher: cut between up to nine cameras, each cut with its own transition" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-switcher.webp" alt="Switcher view: the program picture above four camera thumbnails, with the Multicam Switcher controls in the panel"></button>
+              <figcaption>Multicam Switcher: cut between up to nine cameras, each cut with its own transition</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="featured" data-full="../../images/projects/larry-seyer-video-effects-shots/color-color-grade.webp" data-caption="Color Grade: lift, gamma, gain and offset wheels with a before/after split" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-color-grade.webp" alt="A river at sunset with a before/after split line: the left half untouched, the right half warmer; the panel shows four color wheels and primary controls"></button>
+              <figcaption>Color Grade: lift, gamma, gain and offset wheels with a before/after split</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="featured" data-full="../../images/projects/larry-seyer-video-effects-shots/color-isolate-color.webp" data-caption="Isolate Color: keep one color and turn the rest black and white" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-isolate-color.webp" alt="A red and yellow striped hot-air balloon staying in color while the cloudy sky turns gray, with the Isolate Color controls in the panel"></button>
+              <figcaption>Isolate Color: keep one color and turn the rest black and white</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="featured" data-full="../../images/projects/larry-seyer-video-effects-shots/transition-shape-wipe.webp" data-caption="Shape Wipe: circle, box, diamond, clock, barn doors, angled and blinds wipes" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transition-shape-wipe.webp" alt="A circular wipe with a mint glowing edge revealing a river inside an autumn road shot, with the shape menu in the panel"></button>
+              <figcaption>Shape Wipe: circle, box, diamond, clock, barn doors, angled and blinds wipes</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="featured" data-full="../../images/projects/larry-seyer-video-effects-shots/title-title-subtitle.webp" data-caption="Title &amp; Subtitle: title cards that rise, zoom, fade or type on" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/title-title-subtitle.webp" alt="A title card reading Golden Hour, Episode 3: Light and color, over a dimmed sunset meadow, with font, backdrop and animation controls in the panel"></button>
+              <figcaption>Title &amp; Subtitle: title cards that rise, zoom, fade or type on</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="featured" data-full="../../images/projects/larry-seyer-video-effects-shots/tutorial-callout.webp" data-caption="Callout: a box, an arrow and a label pointing at what matters" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/tutorial-callout.webp" alt="A callout box with an arrow and a label reading The color wheels over a screen recording, with the callout controls in the panel"></button>
+              <figcaption>Callout: a box, an arrow and a label pointing at what matters</figcaption>
+            </figure>
         </div>
+        <h3 id="vfx-transform">Transform</h3>
+        <p class="shot-gallery__intro">Place, frame and move the picture: borders, picture-in-picture, pan and zoom, corner pin, reframing and the multicam tools.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-border-shadow.webp" data-caption="Border &amp; Shadow: a gradient border, rounded corners and a soft drop shadow" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-border-shadow.webp" alt="A river scene inset over a cloudy sky with a teal-to-white gradient border, rounded corners and a drop shadow; the panel shows the Border &amp; Shadow controls"></button>
+              <figcaption>Border &amp; Shadow: a gradient border, rounded corners and a soft drop shadow</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-camera-shake.webp" data-caption="Camera Shake: handheld drift, jitter or an earthquake rumble" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-camera-shake.webp" alt="An autumn road shot tilted and shifted by the Camera Shake effect, with the panel showing amount, rotation, speed and style"></button>
+              <figcaption>Camera Shake: handheld drift, jitter or an earthquake rumble</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-corner-pin.webp" data-caption="Corner Pin: drag the four corners on the panel&rsquo;s frame pad" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-corner-pin.webp" alt="A river clip pinned in perspective over a cloudy sky; the panel shows a frame pad with four draggable corner points"></button>
+              <figcaption>Corner Pin: drag the four corners on the panel&rsquo;s frame pad</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-flip-mirror.webp" data-caption="Flip &amp; Mirror: flips, mirrored halves and a four-way kaleidoscope" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-flip-mirror.webp" alt="Sunflowers turned into a four-way kaleidoscope, with the Flip &amp; Mirror mode menu in the panel"></button>
+              <figcaption>Flip &amp; Mirror: flips, mirrored halves and a four-way kaleidoscope</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-camera.webp" data-caption="Multicam Camera: marks each camera track with its number" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-camera.webp" alt="The panel showing the Multicam Camera number on camera track 2, with camera 2&rsquo;s sunflower field in the video window and the switcher view below it"></button>
+              <figcaption>Multicam Camera: marks each camera track with its number</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-clicks.webp" data-caption="Multicam Clicks: click a camera in the video window to cut to it" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-clicks.webp" alt="The Multicam window with camera buttons and transition settings, beside a switcher view of four cameras with the program picture on top"></button>
+              <figcaption>Multicam Clicks: click a camera in the video window to cut to it</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-switcher.webp" data-caption="Multicam Switcher: cut between up to nine cameras, each cut with its own transition" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-multicam-switcher.webp" alt="Switcher view: the program picture above four camera thumbnails, with the Multicam Switcher controls in the panel"></button>
+              <figcaption>Multicam Switcher: cut between up to nine cameras, each cut with its own transition</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-multiview-camera-select.webp" data-caption="Multiview Camera Select: turn a four-camera multiview recording into a multicam edit" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-multiview-camera-select.webp" alt="One camera (a river) from a four-camera multiview recording full screen with a second camera (sunflowers) inset in the corner; the panel shows camera, grid and layout controls"></button>
+              <figcaption>Multiview Camera Select: turn a four-camera multiview recording into a multicam edit</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-pan-zoom.webp" data-caption="Pan &amp; Zoom: a slow move across a photo or shot, with start and end framing" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-pan-zoom.webp" alt="A northern lights scene zoomed in partway through a pan and zoom move; the panel shows start and end zoom, position, duration and easing"></button>
+              <figcaption>Pan &amp; Zoom: a slow move across a photo or shot, with start and end framing</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-picture-in-picture-logo.webp" data-caption="Picture-in-Picture &amp; Logo: corners, circles, borders and animated entrances" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-picture-in-picture-logo.webp" alt="A round picture-in-picture bubble of a cloudy sky with a white border in the lower left corner over a spring stream, with the placement controls in the panel"></button>
+              <figcaption>Picture-in-Picture &amp; Logo: corners, circles, borders and animated entrances</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-reframe-letterbox.webp" data-caption="Reframe &amp; Letterbox: fit, fill or letterbox any shape of footage" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-reframe-letterbox.webp" alt="A vertical phone clip fitted into a wide frame over a blurred copy of itself, with the Reframe &amp; Letterbox controls in the panel"></button>
+              <figcaption>Reframe &amp; Letterbox: fit, fill or letterbox any shape of footage</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-transform.webp" data-caption="Transform: position, scale, rotation, crop, border and shadow" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-transform.webp" alt="A vineyard shot as a tilted card with a border and drop shadow over a cloudy sky; the panel shows position, scale and rotation controls"></button>
+              <figcaption>Transform: position, scale, rotation, crop, border and shadow</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-zoom-to-region.webp" data-caption="Zoom to Region: zoom into any part of a screen recording" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-zoom-to-region.webp" alt="A screen recording zoomed in on the panel&rsquo;s color wheels, with the Zoom to Region controls in the panel"></button>
+              <figcaption>Zoom to Region: zoom into any part of a screen recording</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-feature-multicam-window.webp" data-caption="Multicam window: camera buttons and per-cut transitions in one place" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-feature-multicam-window.webp" alt="The Multicam window with numbered camera buttons and transition settings for the next cut"></button>
+              <figcaption>Multicam window: camera buttons and per-cut transitions in one place</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transform-feature-keyframes.webp" data-caption="Keyframes: one click keys any control, with buttons to step between keys" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transform-feature-keyframes.webp" alt="Close-up of the Transform controls with filled mint key diamonds on Position X, Scale and Rotation, and the Key, Keyframe all and Reset buttons above"></button>
+              <figcaption>Keyframes: one click keys any control, with buttons to step between keys</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-color">Color</h3>
+        <p class="shot-gallery__intro">Grade with lift, gamma, gain and offset wheels, shape the picture with curves, or pick a one-knob look.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-color-grade.webp" data-caption="Color Grade: lift, gamma, gain and offset wheels with a before/after split" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-color-grade.webp" alt="A river at sunset with a before/after split line: the left half untouched, the right half warmer; the panel shows four color wheels and primary controls"></button>
+              <figcaption>Color Grade: lift, gamma, gain and offset wheels with a before/after split</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-color-grade-before-after.webp" data-caption="Color Grade: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/color-color-grade-before-after.webp" alt="Before and after split of the Color Grade effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Color Grade: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-curves.webp" data-caption="Curves: master and red, green and blue curve editors" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-curves.webp" alt="An autumn vineyard with more contrast and warmer highlights; the panel shows the curve editor"></button>
+              <figcaption>Curves: master and red, green and blue curve editors</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-curves-before-after.webp" data-caption="Curves: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/color-curves-before-after.webp" alt="Before and after split of the Curves effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Curves: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-hue-curves.webp" data-caption="Hue Curves: change hue, saturation and brightness by color" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-hue-curves.webp" alt="A sunset meadow with oranges pushed toward red; the panel shows the hue curve editor"></button>
+              <figcaption>Hue Curves: change hue, saturation and brightness by color</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-hue-curves-before-after.webp" data-caption="Hue Curves: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/color-hue-curves-before-after.webp" alt="Before and after split of the Hue Curves effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Hue Curves: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-isolate-color.webp" data-caption="Isolate Color: keep one color and turn the rest black and white" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-isolate-color.webp" alt="A red and yellow striped hot-air balloon staying in color while the cloudy sky turns gray, with the Isolate Color controls in the panel"></button>
+              <figcaption>Isolate Color: keep one color and turn the rest black and white</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-isolate-color-before-after.webp" data-caption="Isolate Color: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/color-isolate-color-before-after.webp" alt="Before and after split of the Isolate Color effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Isolate Color: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-looks.webp" data-caption="Looks: twelve one-knob looks, from black and white to duotone" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-looks.webp" alt="A sunlit river turned into high-contrast black and white by the Noir look, with the look menu and amount in the panel"></button>
+              <figcaption>Looks: twelve one-knob looks, from black and white to duotone</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-looks-before-after.webp" data-caption="Looks: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/color-looks-before-after.webp" alt="Before and after split of the Looks effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Looks: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-vignette.webp" data-caption="Vignette: darken or tint the edges to pull the eye in" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-vignette.webp" alt="Sunflowers with darkened edges from the Vignette effect, with size, softness and roundness in the panel"></button>
+              <figcaption>Vignette: darken or tint the edges to pull the eye in</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-vignette-before-after.webp" data-caption="Vignette: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/color-vignette-before-after.webp" alt="Before and after split of the Vignette effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Vignette: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-feature-color-wheels.webp" data-caption="Color wheels: drag lift, gamma, gain and offset right in the panel" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-feature-color-wheels.webp" alt="Close-up of the panel&rsquo;s four color wheels for lift, gamma, gain and offset, with exposure, contrast, saturation and temperature sliders below"></button>
+              <figcaption>Color wheels: drag lift, gamma, gain and offset right in the panel</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/color-feature-curve-editors.webp" data-caption="Curve editors: RGB curves and hue curves you drag in the panel" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/color-feature-curve-editors.webp" alt="Close-up of the panel&rsquo;s curve editors: an S-shaped master curve with red, green and blue tabs, and a hue-vs-hue curve over a rainbow strip"></button>
+              <figcaption>Curve editors: RGB curves and hue curves you drag in the panel</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-look">Look</h3>
+        <p class="shot-gallery__intro">Film grain, bloom, retro TV, glitches, echo trails and beat-synced pulses.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-beat-pulse.webp" data-caption="Beat Pulse: zoom kicks, flashes and color split in time with the music" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-beat-pulse.webp" alt="A meadow on the beat with a zoom kick, a light flash and a red and blue color split; the panel shows pulse timing controls"></button>
+              <figcaption>Beat Pulse: zoom kicks, flashes and color split in time with the music</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-echo-trails.webp" data-caption="Echo Trails: dreamy echoes and spinning trails" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-echo-trails.webp" alt="A hot-air balloon leaving glowing spinning echo trails across the sky during playback, with the Echo Trails controls in the panel"></button>
+              <figcaption>Echo Trails: dreamy echoes and spinning trails</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-film-look.webp" data-caption="Film Look: grain, weave, flicker, dust and widescreen bars" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-film-look.webp" alt="An autumn road with film grain, dust, warmth and widescreen bars, with the Film Look controls in the panel"></button>
+              <figcaption>Film Look: grain, weave, flicker, dust and widescreen bars</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-film-look-before-after.webp" data-caption="Film Look: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/look-film-look-before-after.webp" alt="Before and after split of the Film Look effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Film Look: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-glitch.webp" data-caption="Glitch: sliced, blocky, color-split digital glitches" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-glitch.webp" alt="A northern lights scene broken into shifted slices and color-split blocks by the Glitch effect"></button>
+              <figcaption>Glitch: sliced, blocky, color-split digital glitches</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-glitch-before-after.webp" data-caption="Glitch: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/look-glitch-before-after.webp" alt="Before and after split of the Glitch effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Glitch: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-glow-bloom.webp" data-caption="Glow &amp; Bloom: stage-light bloom or a soft mist filter" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-glow-bloom.webp" alt="Sunlit meadow grasses glowing with bloom around the bright areas, with intensity, threshold and radius in the panel"></button>
+              <figcaption>Glow &amp; Bloom: stage-light bloom or a soft mist filter</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-glow-bloom-before-after.webp" data-caption="Glow &amp; Bloom: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/look-glow-bloom-before-after.webp" alt="Before and after split of the Glow &amp; Bloom effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Glow &amp; Bloom: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-sharpen-soften.webp" data-caption="Sharpen &amp; Soften: crisp up footage or soften it" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-sharpen-soften.webp" alt="A river scene softened to a dreamy look, with the Sharpen &amp; Soften amount and radius in the panel"></button>
+              <figcaption>Sharpen &amp; Soften: crisp up footage or soften it</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-sharpen-soften-before-after.webp" data-caption="Sharpen &amp; Soften: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/look-sharpen-soften-before-after.webp" alt="Before and after split of the Sharpen &amp; Soften effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Sharpen &amp; Soften: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-vhs-retro-tv.webp" data-caption="VHS &amp; Retro TV: color bleed, scan lines, tracking noise and a play label" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-vhs-retro-tv.webp" alt="A hot-air balloon with color bleed, scan lines, tracking noise and a play label, like an old home video"></button>
+              <figcaption>VHS &amp; Retro TV: color bleed, scan lines, tracking noise and a play label</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-vhs-retro-tv-before-after.webp" data-caption="VHS &amp; Retro TV: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/look-vhs-retro-tv-before-after.webp" alt="Before and after split of the VHS &amp; Retro TV effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>VHS &amp; Retro TV: before and after</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-zoom-motion-blur.webp" data-caption="Zoom &amp; Motion Blur: zoom bursts and directional blur" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/look-zoom-motion-blur.webp" alt="An autumn road with a zoom blur bursting from the center, with mode, amount and center in the panel"></button>
+              <figcaption>Zoom &amp; Motion Blur: zoom bursts and directional blur</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/look-zoom-motion-blur-before-after.webp" data-caption="Zoom &amp; Motion Blur: before and after" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="900" src="../../images/projects/larry-seyer-video-effects-shots/look-zoom-motion-blur-before-after.webp" alt="Before and after split of the Zoom &amp; Motion Blur effect: the left half untouched, the right half with the effect"></button>
+              <figcaption>Zoom &amp; Motion Blur: before and after</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-transition">Transition</h3>
+        <p class="shot-gallery__intro">Put one on a track and every crossfade on it becomes this transition.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transition-dissolve-dip.webp" data-caption="Dissolve &amp; Dip: cross dissolves, dips, blur and luma dissolves" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transition-dissolve-dip.webp" alt="Halfway through a glowing additive dissolve from a snowy aurora night to a sunflower field, with the Dissolve &amp; Dip style menu in the panel"></button>
+              <figcaption>Dissolve &amp; Dip: cross dissolves, dips, blur and luma dissolves</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transition-flash-glitch-light-leak.webp" data-caption="Flash, Glitch &amp; Light Leak: flash, glitch, light leak and film burn transitions" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transition-flash-glitch-light-leak.webp" alt="A warm light leak washing over a cut from a river to an autumn road, with the transition style in the panel"></button>
+              <figcaption>Flash, Glitch &amp; Light Leak: flash, glitch, light leak and film burn transitions</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transition-push-slide.webp" data-caption="Push &amp; Slide: push, slide, split and squeeze in any direction" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transition-push-slide.webp" alt="Halfway through a push to the left: a snowy northern lights scene sliding out as sunflowers push in, with motion blur"></button>
+              <figcaption>Push &amp; Slide: push, slide, split and squeeze in any direction</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transition-shape-wipe.webp" data-caption="Shape Wipe: circle, box, diamond, clock, barn doors, angled and blinds wipes" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transition-shape-wipe.webp" alt="A circular wipe with a mint glowing edge revealing a river inside an autumn road shot, with the shape menu in the panel"></button>
+              <figcaption>Shape Wipe: circle, box, diamond, clock, barn doors, angled and blinds wipes</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/transition-zoom-spin.webp" data-caption="Zoom &amp; Spin: punchy zoom and spin transitions" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/transition-zoom-spin.webp" alt="A spinning, blurred transition out of a sunflower field, with style, strength and blur in the panel"></button>
+              <figcaption>Zoom &amp; Spin: punchy zoom and spin transitions</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-title">Title</h3>
+        <p class="shot-gallery__intro">Lower thirds, title cards and rolling credits that take their text from the item name.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/title-lower-third.webp" data-caption="Lower Third: name and title from the item name, animated by the item fades" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/title-lower-third.webp" alt="A lower third reading Jane Doe, Director of Photography, over a sunlit river, with style, font and color controls in the panel"></button>
+              <figcaption>Lower Third: name and title from the item name, animated by the item fades</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/title-scrolling-credits.webp" data-caption="Scrolling Credits: end credits that roll up or crawl across" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/title-scrolling-credits.webp" alt="End credits rolling up over a dimmed northern lights scene, with speed, font and backdrop controls in the panel"></button>
+              <figcaption>Scrolling Credits: end credits that roll up or crawl across</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/title-title-subtitle.webp" data-caption="Title &amp; Subtitle: title cards that rise, zoom, fade or type on" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/title-title-subtitle.webp" alt="A title card reading Golden Hour, Episode 3: Light and color, over a dimmed sunset meadow, with font, backdrop and animation controls in the panel"></button>
+              <figcaption>Title &amp; Subtitle: title cards that rise, zoom, fade or type on</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-tutorial">Tutorial</h3>
+        <p class="shot-gallery__intro">Callouts, spotlights, magnifiers and blur for screen recordings and how-to videos.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/tutorial-blur-or-pixelate-region.webp" data-caption="Blur or Pixelate Region: hide anything private on screen" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/tutorial-blur-or-pixelate-region.webp" alt="A screen recording with a block of sliders pixelated out, with region, mode and strength controls in the panel"></button>
+              <figcaption>Blur or Pixelate Region: hide anything private on screen</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/tutorial-callout.webp" data-caption="Callout: a box, an arrow and a label pointing at what matters" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/tutorial-callout.webp" alt="A callout box with an arrow and a label reading The color wheels over a screen recording, with the callout controls in the panel"></button>
+              <figcaption>Callout: a box, an arrow and a label pointing at what matters</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/tutorial-magnifier.webp" data-caption="Magnifier: enlarge a small control in a round or square lens" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/tutorial-magnifier.webp" alt="A round magnifier lens enlarging the color wheels in a screen recording, with zoom, size and border controls in the panel"></button>
+              <figcaption>Magnifier: enlarge a small control in a round or square lens</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/tutorial-spotlight.webp" data-caption="Spotlight: dim and blur everything except one area" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/tutorial-spotlight.webp" alt="A screen recording dimmed and blurred except a rounded box around the color wheels, with the Spotlight controls in the panel"></button>
+              <figcaption>Spotlight: dim and blur everything except one area</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/tutorial-feature-drag-frame.webp" data-caption="Drag frame: move points and resize regions right on the panel" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/tutorial-feature-drag-frame.webp" alt="Close-up of the panel&rsquo;s frame pad with a mint spotlight area and its corner resize handle, above the area sliders"></button>
+              <figcaption>Drag frame: move points and resize regions right on the panel</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-compose">Compose</h3>
+        <p class="shot-gallery__intro">Layer clips: blend modes, green screen keying and split screens.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/compose-blend-modes.webp" data-caption="Blend Modes: eleven modes, from Screen and Multiply to Difference" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/compose-blend-modes.webp" alt="A warm light leak blended over an autumn road with the Screen blend mode, with the mode menu and opacity in the panel"></button>
+              <figcaption>Blend Modes: eleven modes, from Screen and Multiply to Difference</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/compose-green-screen-key.webp" data-caption="Green Screen Key: key out green or blue, with spill removal and a crop matte" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/compose-green-screen-key.webp" alt="A hot-air balloon shot on green keyed over a pastel cloudy sky, with tolerance, softness, choke and spill controls in the panel"></button>
+              <figcaption>Green Screen Key: key out green or blue, with spill removal and a crop matte</figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/compose-split-screen.webp" data-caption="Split Screen: side by side, stacked, 2x2, three columns or one large + two small" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/compose-split-screen.webp" alt="Three clips in a one large plus two small split screen with rounded corners and gaps, with the layout controls in the panel"></button>
+              <figcaption>Split Screen: side by side, stacked, 2x2, three columns or one large + two small</figcaption>
+            </figure>
+        </div>
+        <h3 id="vfx-time">Time</h3>
+        <p class="shot-gallery__intro">Freeze frames and stop-motion stutter.</p>
+        <div class="shot-grid">
+            <figure class="shot">
+              <button type="button" class="shot__link" data-set="gallery" data-full="../../images/projects/larry-seyer-video-effects-shots/time-freeze-stutter.webp" data-caption="Freeze &amp; Stutter: freeze frames and stop-motion stutter" aria-haspopup="dialog"><img class="shot__img" loading="lazy" decoding="async" width="1600" height="1000" src="../../images/projects/larry-seyer-video-effects-shots/time-freeze-stutter.webp" alt="A frozen frame of a hot-air balloon in the clouds with a lower third on top, with the Freeze checkbox and Stutter control in the panel"></button>
+              <figcaption>Freeze &amp; Stutter: freeze frames and stop-motion stutter</figcaption>
+            </figure>
+        </div>
+        <div class="vfx-lb" id="vfx-lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+          <button type="button" class="vfx-lb__btn vfx-lb__close" aria-label="Close">&times;</button>
+          <button type="button" class="vfx-lb__btn vfx-lb__prev" aria-label="Previous image">&lsaquo;</button>
+          <figure class="vfx-lb__figure">
+            <img class="vfx-lb__img" alt="">
+            <figcaption class="vfx-lb__caption" aria-live="polite"></figcaption>
+            <span class="vfx-lb__count"></span>
+          </figure>
+          <button type="button" class="vfx-lb__btn vfx-lb__next" aria-label="Next image">&rsaquo;</button>
+        </div>
+        <script>
+      (function () {
+        var root = document.getElementById('screenshots');
+        if (!root) return;
+        var lb = document.getElementById('vfx-lb');
+        document.body.appendChild(lb);
+        var img = lb.querySelector('.vfx-lb__img'), cap = lb.querySelector('.vfx-lb__caption'), cnt = lb.querySelector('.vfx-lb__count');
+        var closeBtn = lb.querySelector('.vfx-lb__close'), prevBtn = lb.querySelector('.vfx-lb__prev'), nextBtn = lb.querySelector('.vfx-lb__next');
+        var sets = {};
+        Array.prototype.forEach.call(root.querySelectorAll('.shot__link'), function (b) {
+          var s = b.getAttribute('data-set');
+          (sets[s] = sets[s] || []).push(b);
+          b.addEventListener('click', function () { open(s, sets[s].indexOf(b)); });
+        });
+        var cur = null, idx = 0, opener = null, hidden = [];
+
+        function show(i) {
+          var list = sets[cur];
+          idx = (i + list.length) % list.length;
+          var b = list[idx], t = b.querySelector('img');
+          img.width = t.getAttribute('width'); img.height = t.getAttribute('height');
+          img.src = b.getAttribute('data-full'); img.alt = t.alt;
+          cap.textContent = b.getAttribute('data-caption');
+          cnt.textContent = (idx + 1) + ' / ' + list.length;
+          [idx + 1, idx - 1].forEach(function (n) { (new Image()).src = list[(n + list.length) % list.length].getAttribute('data-full'); });
+        }
+        function open(s, i) {
+          opener = document.activeElement; cur = s;
+          Array.prototype.forEach.call(document.body.children, function (el) {
+            if (el !== lb && el.tagName !== 'SCRIPT' && !el.inert) { el.inert = true; hidden.push(el); }
+          });
+          show(i);
+          lb.hidden = false;
+          document.documentElement.classList.add('vfx-lb-open');
+          closeBtn.focus();
+        }
+        function close() {
+          lb.hidden = true;
+          document.documentElement.classList.remove('vfx-lb-open');
+          hidden.forEach(function (el) { el.inert = false; }); hidden = [];
+          img.removeAttribute('src');
+          if (opener && document.contains(opener)) opener.focus();
+        }
+        closeBtn.addEventListener('click', close);
+        prevBtn.addEventListener('click', function () { show(idx - 1); });
+        nextBtn.addEventListener('click', function () { show(idx + 1); });
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (lb.hidden) return;
+          if (e.key === 'Escape') { e.preventDefault(); close(); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+          else if (e.key === 'Tab') {
+            var f = [closeBtn, prevBtn, nextBtn], i = f.indexOf(document.activeElement);
+            e.preventDefault();
+            f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+          }
+        });
+        var x0 = null;
+        lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+        });
+      })();
+        </script>
       </div>
     </section>
 
