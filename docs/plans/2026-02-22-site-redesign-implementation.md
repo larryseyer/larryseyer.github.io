@@ -55,7 +55,6 @@ git add -A && git commit -m "chore: clean workspace for redesign"
    ========================================================================== */
 
 /* Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;700&display=swap');
 
 :root {
   /* Colors */
