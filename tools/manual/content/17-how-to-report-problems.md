@@ -7,7 +7,7 @@ summary: "How to send a report from Submit Bug Report in the three-dot menu, wit
 
 If something is wrong, confusing, or different from this guide, I want to hear it. This beta is how we find those things before the tutorial videos — and the release — are finished.
 
-Please send feedback by Monday, December 7.
+Please send feedback by Tuesday, December 15.
 
 ## How to send a report
 

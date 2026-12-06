@@ -44,7 +44,7 @@
         {
           "id": "thank-you-for-testing",
           "title": "Thank you for testing",
-          "text": "I’m Larry Seyer. Thank you for trying Larry Seyer Drums while it is still a beta. This guide is a stand-in while I make the tutorial videos. It is meant to get you playing quickly, show you where the main features live, and warn you about a few things that are unfinished in this build. It is not the finished teaching series. The first tutorial videos are up now, and when the series is finished it will be the standard way people learn the app. This guide matches version 0.98.25 . The last number goes up with each bug-fix build, so About may show 0.98.25 or a later 0.98.x. If something in here doesn’t match what you see on screen, trust the app in front of you and tell me . Please send feedback by Monday, December 7."
+          "text": "I’m Larry Seyer. Thank you for trying Larry Seyer Drums while it is still a beta. This guide is a stand-in while I make the tutorial videos. It is meant to get you playing quickly, show you where the main features live, and warn you about a few things that are unfinished in this build. It is not the finished teaching series. The first tutorial videos are up now, and when the series is finished it will be the standard way people learn the app. This guide matches version 0.98.25 . The last number goes up with each bug-fix build, so About may show 0.98.25 or a later 0.98.x. If something in here doesn’t match what you see on screen, trust the app in front of you and tell me . Please send feedback by Tuesday, December 15."
         },
         {
           "id": "tutorial-videos",
@@ -653,7 +653,7 @@
         {
           "id": "",
           "title": "How to Report Problems",
-          "text": "Temporary quick-start for TestFlight testers until the tutorial videos are ready. If something is wrong, confusing, or different from this guide, I want to hear it. This beta is how we find those things before the tutorial videos — and the release — are finished. Please send feedback by Monday, December 7."
+          "text": "Temporary quick-start for TestFlight testers until the tutorial videos are ready. If something is wrong, confusing, or different from this guide, I want to hear it. This beta is how we find those things before the tutorial videos — and the release — are finished. Please send feedback by Tuesday, December 15."
         },
         {
           "id": "how-to-send-a-report",

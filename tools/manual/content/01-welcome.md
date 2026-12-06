@@ -15,7 +15,7 @@ This guide matches version **0.98.25**. The last number goes up with each bug-fi
 
 If something in here doesn't match what you see on screen, trust the app in front of you and [tell me](17-how-to-report-problems.md).
 
-Please send feedback by Monday, December 7.
+Please send feedback by Tuesday, December 15.
 
 ## Tutorial videos
 
