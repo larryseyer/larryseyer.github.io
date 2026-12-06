@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1752 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1763 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -1337,6 +1337,7 @@
             <tr><td><code>/drums/ui/save/dismiss</code></td><td>int</td><td>Send</td><td>Close a red Not Saved notice, as a tap does.</td></tr>
             <tr><td><code>/drums/ui/keyboard/focus</code></td><td>string</td><td>Read</td><td>Automation: what holds the keyboard: none, editor, inside or elsewhere.</td></tr>
             <tr><td><code>/drums/ui/keyboard/tabsclick</code></td><td>int</td><td>Send</td><td>Automation: take the keyboard away as a host does, then click the page tabs once.</td></tr>
+            <tr><td><code>/drums/ui/key</code></td><td>string</td><td>Set / read</td><td>Automation: send a key by name (such as escape, return, tab, up, space or one character, with shift+, cmd+, ctrl+ or alt+ in front) to whatever has the keyboard. Reads back whether it was used.</td></tr>
             <tr><td><code>/drums/ui/mixer/subtab</code></td><td>string</td><td>Set / read</td><td>Mixer sub-tab: panwid, sends, eq, cmp or level.</td></tr>
             <tr><td><code>/drums/ui/mixer/selection</code></td><td>string</td><td>Read</td><td>Mixer selection.</td></tr>
             <tr><td><code>/drums/ui/mixer/compact</code></td><td>int</td><td>Set / read</td><td>Compact mixer channel view.</td></tr>
@@ -1400,6 +1401,9 @@
             <tr><td><code>/drums/ui/song/block/popup</code></td><td>int</td><td>Send</td><td>Right-click a block.</td></tr>
             <tr><td><code>/drums/ui/song/pool/popup</code></td><td>int</td><td>Send</td><td>Right-click a pool column&rsquo;s style.</td></tr>
             <tr><td><code>/drums/ui/song/pool/styletap</code></td><td>int</td><td>Send</td><td>Click a pool column&rsquo;s style.</td></tr>
+            <tr><td><code>/drums/ui/song/pool/divider</code></td><td>int</td><td>Set / read</td><td>Automation: drag the Pattern Pool divider on the Songs page until the pool is this many points tall. Reads back the pool height and drag range.</td></tr>
+            <tr><td><code>/drums/ui/knob/list</code></td><td>string</td><td>Read</td><td>Automation: the knobs and sliders showing, with the value and double-click default of each.</td></tr>
+            <tr><td><code>/drums/ui/knob/doubletap</code></td><td>string</td><td>Set / read</td><td>Automation: double-tap a showing knob or slider by its listed name, returning it to its default. Reads back the result.</td></tr>
             <tr><td><code>/drums/ui/song/block/styletap</code></td><td>int</td><td>Send</td><td>Click a block&rsquo;s pattern name.</td></tr>
             <tr><td><code>/drums/ui/song/conductor/popup</code></td><td>int</td><td>Send</td><td>Right-click a time signature change.</td></tr>
             <tr><td><code>/drums/ui/song/lane/popup</code></td><td>int</td><td>Send</td><td>Right-click empty lane space (lane*1000 + bar).</td></tr>
@@ -1486,6 +1490,7 @@
             <tr><td><code>/drums/ui/quickpick/fill/solo</code></td><td>int</td><td>Send</td><td>Double-tap the Quick Pick Fill button: lock Fill on as a drum solo. A Fill press during the solo ends it.</td></tr>
             <tr><td><code>/drums/ui/loadoverlay/frames</code></td><td>int</td><td>Read</td><td>Diagnostic: screen refreshes between the loading screen appearing and the last load starting (-1 before the first load).</td></tr>
             <tr><td><code>/drums/ui/menu/chip/hold</code></td><td>int</td><td>Send</td><td>Hold a menu bar by number; on a song menu bank bar this opens its name for renaming.</td></tr>
+            <tr><td><code>/drums/ui/menu/press</code></td><td>string</td><td>Send</td><td>Automation: press and release at a point "x,y" (points) in the open menu.</td></tr>
             <tr><td><code>/drums/ui/sync/geom</code></td><td>string</td><td>Read</td><td>Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it.</td></tr>
             <tr><td><code>/drums/ui/quickpick/beat/hold</code></td><td>int</td><td>Send</td><td>Press and hold beat slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
             <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold sound preset slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
@@ -1560,6 +1565,12 @@
             <tr><td><code>/drums/hoststate/import</code></td><td>string</td><td>Set / read</td><td>Load a host state file (path) as the captured state.</td></tr>
             <tr><td><code>/drums/perf/stack/size/kb</code></td><td>int</td><td>Read</td><td>Audio thread stack size (KB); 0 until measured.</td></tr>
             <tr><td><code>/drums/perf/stack/entry/kb</code></td><td>int</td><td>Read</td><td>Audio thread stack in use when audio processing starts (KB); 0 until measured.</td></tr>
+            <tr><td><code>/drums/perf/tick/hoststate/last/us</code></td><td>float</td><td>Read</td><td>Time the last once-a-second host-state update took (microseconds); -1 in the standalone app.</td></tr>
+            <tr><td><code>/drums/perf/tick/hoststate/max/us</code></td><td>float</td><td>Read</td><td>Longest once-a-second host-state update (microseconds); -1 in the standalone app.</td></tr>
+            <tr><td><code>/drums/perf/tick/pairsong/last/us</code></td><td>float</td><td>Read</td><td>Time the last once-a-second autosave check took (microseconds).</td></tr>
+            <tr><td><code>/drums/perf/tick/pairsong/max/us</code></td><td>float</td><td>Read</td><td>Longest once-a-second autosave check (microseconds).</td></tr>
+            <tr><td><code>/drums/perf/tick/pairsong/parts</code></td><td>string</td><td>Read</td><td>Last and longest time of each step of the autosave check and its writes (microseconds).</td></tr>
+            <tr><td><code>/drums/perf/tick/reset</code></td><td>int</td><td>Set / read</td><td>Reset the update and autosave timing figures.</td></tr>
             <tr><td><code>/drums/song/timeline/hash</code></td><td>string</td><td>Read</td><td>A fingerprint of the song timeline, to confirm an audition changed nothing.</td></tr>
             <tr><td><code>/drums/ui/alert/refusedplugin/selftest</code></td><td>int</td><td>Set / read</td><td>Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none.</td></tr>
           </tbody>
