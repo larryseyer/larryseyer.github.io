@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  GENERATED FILE. Do not edit by hand.
+  Regenerate with: python3 tools/vfx-manual/build_vfx_manual.py
+  Source Markdown lives in tools/vfx-manual/content/.
+-->
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TS207FNV53"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TS207FNV53');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What version 1.1.8 doesn’t do yet, and the few things still being checked.">
+  <meta property="og:title" content="Known limitations - Larry Seyer Video Effects">
+  <meta property="og:description" content="What version 1.1.8 doesn’t do yet, and the few things still being checked.">
+  <meta property="og:image" content="https://larryseyer.com/images/projects/larry-seyer-video-effects-title.webp">
+  <meta property="og:image:alt" content="Larry Seyer Video Effects title card">
+  <meta property="og:url" content="https://larryseyer.com/pages/projects/larry-seyer-video-effects-manual/known-limitations.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://larryseyer.com/images/projects/larry-seyer-video-effects-title.webp">
+  <meta name="twitter:image:alt" content="Larry Seyer Video Effects title card">
+  <title>Known limitations - Larry Seyer Video Effects</title>
+  <link rel="canonical" href="https://larryseyer.com/pages/projects/larry-seyer-video-effects-manual/known-limitations.html">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="manual.css">
+  <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+</head>
+<body class="manual">
+  <a class="skip-link" href="#manual-content">Skip to content</a>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="../../../index.html" class="logo">Larry Seyer</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav">
+        <a href="../../work.html">Work</a>
+        <a href="../../clients.html">Clients</a>
+        <a href="../../work.html#press">Press</a>
+        <a href="../../projects.html" class="active">Projects</a>
+        <a href="../../music.html">Music</a>
+        <a href="../../live.html">Live</a>
+        <a href="../../kits.html">Drum Kits</a>
+        <a href="../../connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+  <button type="button" class="manual-toc-toggle" aria-controls="manual-toc" aria-expanded="false">
+    <span class="manual-toc-toggle__icon" aria-hidden="true">&#9776;</span>
+    <span class="manual-toc-toggle__label">Contents</span>
+  </button>
+  <div class="manual-backdrop"></div>
+  <div class="manual-shell">
+      <aside class="manual-sidebar" id="manual-toc">
+        <p class="manual-sidebar__label">This guide</p>
+        <form class="manual-search" role="search" data-index="search-index.json" action="#" method="get">
+          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search this guide</label>
+          <input id="manual-q" type="search" name="q" placeholder="Search this guide" autocomplete="off">
+          <div class="manual-search-status" role="status" aria-live="polite"></div>
+          <ul class="manual-search-results is-idle"></ul>
+          <p class="manual-search-empty" hidden></p>
+        </form>
+        <nav aria-label="Guide contents">
+          <ul class="manual-toc">
+            <li><a href="index.html">Contents</a></li>
+            <li><a href="introduction.html"><span class="manual-toc-num">01</span>Introduction and requirements</a></li>
+            <li><a href="installing.html"><span class="manual-toc-num">02</span>Installing and updating</a></li>
+            <li><a href="how-it-works.html"><span class="manual-toc-num">03</span>How the pack works</a></li>
+            <li><a href="control-panel.html"><span class="manual-toc-num">04</span>The control panel</a></li>
+            <li><a href="transform.html"><span class="manual-toc-num">05</span>Transform: placing, framing and moving the picture</a></li>
+            <li><a href="color.html"><span class="manual-toc-num">06</span>Color: grading and looks</a></li>
+            <li><a href="look.html"><span class="manual-toc-num">07</span>Look: film, glow, glitch and motion</a></li>
+            <li><a href="transitions.html"><span class="manual-toc-num">08</span>Transitions on crossfades</a></li>
+            <li><a href="titles.html"><span class="manual-toc-num">09</span>Titles, lower thirds and credits</a></li>
+            <li><a href="tutorial.html"><span class="manual-toc-num">10</span>The tutorial toolkit</a></li>
+            <li><a href="compose.html"><span class="manual-toc-num">11</span>Compose: keying, blending and split screens</a></li>
+            <li><a href="time.html"><span class="manual-toc-num">12</span>Time: freeze and stutter</a></li>
+            <li><a href="multicam.html"><span class="manual-toc-num">13</span>The multicam switcher</a></li>
+            <li><a href="keyframes.html"><span class="manual-toc-num">14</span>Keyframes and automation</a></li>
+            <li><a href="performance-and-rendering.html"><span class="manual-toc-num">15</span>Performance and rendering</a></li>
+            <li><a href="ai-assistants.html"><span class="manual-toc-num">16</span>Using it with AI assistants</a></li>
+            <li><a href="troubleshooting.html"><span class="manual-toc-num">17</span>Troubleshooting and FAQ</a></li>
+            <li><a href="known-limitations.html" aria-current="page"><span class="manual-toc-num">18</span>Known limitations</a><ul class="manual-toc-sections">
+<li><a href="#things-that-work-this-way-on-purpose">Things that work this way on purpose</a></li>
+<li><a href="#older-projects">Older projects</a></li>
+<li><a href="#still-being-looked-at">Still being looked at</a></li>
+</ul></li>
+            <li><a href="version-history.html"><span class="manual-toc-num">19</span>Version history</a></li>
+            <li><a href="license-and-links.html"><span class="manual-toc-num">20</span>License, links and tutorials</a></li>
+          </ul>
+        </nav>
+      </aside>
+    <article class="manual-article" id="manual-content">
+<p class="manual-back"><a href="index.html">&larr; All chapters</a> &middot; <a href="../larry-seyer-video-effects.html">Larry Seyer Video Effects</a></p>
+<p class="kicker">Chapter 18 &middot; Larry Seyer Video Effects</p>
+<h1>Known limitations</h1>
+<div class="manual-content">
+<p>I&rsquo;d rather tell you about these than have you find them the hard way. This is the honest list for version 1.1.8.</p>
+<h2 id="things-that-work-this-way-on-purpose"><a class="manual-heading-anchor" href="#things-that-work-this-way-on-purpose">Things that work this way on purpose</a><button type="button" class="manual-copy-link" data-anchor="things-that-work-this-way-on-purpose" aria-label="Copy link to this section">#</button></h2>
+<ul><li><strong>Changes made during playback show about a second late.</strong> REAPER prepares video frames ahead of the play position. Use keyframes when the timing has to be exact (for example, freezing on a frame).</li><li><strong>Jumping into the middle of a multicam transition shows a straight cut.</strong> Transitions play and render in order; play through them to see them.</li><li><strong>Track-only effects.</strong> Transitions, Split Screen, Multicam Camera and Multicam Switcher only work on a track. With an item selected, the panel puts them on that item&rsquo;s track and says so.</li><li><strong>Vertical projects don&rsquo;t reframe automatically.</strong> A wide clip in a vertical project shows as REAPER fits it, as a band across the middle, until you add Reframe &amp; Letterbox.</li><li><strong>Color Grade&rsquo;s before/after split</strong> compares only Color Grade&rsquo;s own input and output, so other effects on the clip show on both halves.</li><li><strong>There&rsquo;s no preset saving in the panel.</strong> The 43 LS presets are the starting points. To keep settings you like, save them in a project or track template, or save your own preset from REAPER&rsquo;s preset menu in the <strong>FX window</strong>. Don&rsquo;t start your own preset&rsquo;s name with <em>LS</em> and a group name (like <code>LS Color: ...</code>), because the pack&rsquo;s installer manages presets named that way.</li></ul>
+<h2 id="older-projects"><a class="manual-heading-anchor" href="#older-projects">Older projects</a><button type="button" class="manual-copy-link" data-anchor="older-projects" aria-label="Copy link to this section">#</button></h2>
+<ul><li><strong>Multicam projects cut before version 1.1.7</strong> are converted when the Multicam window opens. Some of their dissolves can come back as plain cuts, so check the transitions after converting. This won&rsquo;t be changed.</li><li><strong>Title items made before version 1.1.8</strong> still start over every 5 seconds (for example, Scrolling Credits restarts). Adding any effect to such an item through the panel converts it.</li></ul>
+<h2 id="still-being-looked-at"><a class="manual-heading-anchor" href="#still-being-looked-at">Still being looked at</a><button type="button" class="manual-copy-link" data-anchor="still-being-looked-at" aria-label="Copy link to this section">#</button></h2>
+<p>These were reported or noticed while making the tutorials and are on the to-do list:</p>
+<ul><li><strong>Callout&rsquo;s "Dim outside box"</strong> with a rounded box leaves the four corners just outside the rounded outline undimmed, and can draw a faint horizontal line across the frame at the box&rsquo;s bottom edge.</li><li><strong>Picture-in-Picture &amp; Logo in projects set to stretch items to the project size:</strong> a logo can come out smaller than in other projects, because REAPER pads the logo picture to the frame shape.</li><li><strong>Reframe &amp; Letterbox, Film Look and Beat Pulse on still pictures</strong> may show a slight wobble when they move. (Pan &amp; Zoom and Zoom to Region were fixed for this in 1.1.4.)</li><li><strong>Dragging a fade handle</strong> was once seen to make Spotlight or Picture-in-Picture flicker off in the Video window. It couldn&rsquo;t be reproduced; it&rsquo;s most likely the preview frame sitting inside the fade, where the effect is meant to be partly faded.</li><li><strong>Clicking library group headers very quickly</strong> was once seen to drop the second click. It hasn&rsquo;t been reproduced with a real mouse.</li><li><strong>Lining up by audio</strong> has been tested on many kinds of recordings, but not yet on every kind of real room. If a clip stays put, try a cleaner reference such as a board mix.</li><li><strong>Long clips that drift:</strong> when a camera&rsquo;s clock drifts more than 10 ms over a clip, the clip is lined up at its middle and the drift is reported. The pack doesn&rsquo;t correct the drift by changing the clip&rsquo;s speed.</li></ul>
+<p>If you find something else, please open an issue on the <a href="https://github.com/larryseyer/larry-seyer-video-effects/issues">GitHub page</a>.</p>
+</div>
+<nav class="manual-pager manual-pager--three" aria-label="Chapter"><a rel="prev" href="troubleshooting.html"><span class="manual-pager-dir">Previous</span><span>17 Troubleshooting and FAQ</span></a><a class="manual-pager-index" href="index.html"><span class="manual-pager-dir">Index</span><span>Contents</span></a><a rel="next" href="version-history.html"><span class="manual-pager-dir">Next</span><span>19 Version history</span></a></nav>
+
+    </article>
+    <div class="vfx-lb" id="vfx-lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <button type="button" class="vfx-lb__btn vfx-lb__close" aria-label="Close">&times;</button>
+      <button type="button" class="vfx-lb__btn vfx-lb__prev" aria-label="Previous image">&lsaquo;</button>
+      <figure class="vfx-lb__figure">
+        <img class="vfx-lb__img" alt="">
+        <figcaption class="vfx-lb__caption" aria-live="polite"></figcaption>
+        <span class="vfx-lb__count"></span>
+      </figure>
+      <button type="button" class="vfx-lb__btn vfx-lb__next" aria-label="Next image">&rsaquo;</button>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
+      <div class="social-links">
+        <a href="/pages/press.html">Press kit</a>
+        <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.facebook.com/LarrySeyerOfficialPage" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://rumble.com/c/larryseyer" target="_blank" rel="noopener noreferrer">Rumble</a>
+        <a href="https://open.spotify.com/artist/43rLqZlw7co7eyccfN9zRj" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://music.apple.com/us/artist/larry-seyer/20363332" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        <a href="https://music.amazon.com/artists/B00137FA36/larry-seyer" target="_blank" rel="noopener noreferrer">Amazon Music</a>
+        <a href="https://music.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube Music</a>
+        <a href="https://suno.com/@larryseyer?page=songs" target="_blank" rel="noopener noreferrer">Suno</a>
+        <a href="https://www.linkedin.com/in/larryseyer" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../js/main.js"></script>
+  <script src="manual.js"></script>
+  <script src="vfx-manual.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  GENERATED FILE. Do not edit by hand.
+  Regenerate with: python3 tools/vfx-manual/build_vfx_manual.py
+  Source Markdown lives in tools/vfx-manual/content/.
+-->
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TS207FNV53"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TS207FNV53');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set up a multicam from camera tracks, line the cameras up by their sound, cut while it plays, and edit cuts and transitions.">
+  <meta property="og:title" content="The multicam switcher - Larry Seyer Video Effects">
+  <meta property="og:description" content="Set up a multicam from camera tracks, line the cameras up by their sound, cut while it plays, and edit cuts and transitions.">
+  <meta property="og:image" content="https://larryseyer.com/images/projects/larry-seyer-video-effects-title.webp">
+  <meta property="og:image:alt" content="Larry Seyer Video Effects title card">
+  <meta property="og:url" content="https://larryseyer.com/pages/projects/larry-seyer-video-effects-manual/multicam.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://larryseyer.com/images/projects/larry-seyer-video-effects-title.webp">
+  <meta name="twitter:image:alt" content="Larry Seyer Video Effects title card">
+  <title>The multicam switcher - Larry Seyer Video Effects</title>
+  <link rel="canonical" href="https://larryseyer.com/pages/projects/larry-seyer-video-effects-manual/multicam.html">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="manual.css">
+  <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+</head>
+<body class="manual">
+  <a class="skip-link" href="#manual-content">Skip to content</a>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="../../../index.html" class="logo">Larry Seyer</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav">
+        <a href="../../work.html">Work</a>
+        <a href="../../clients.html">Clients</a>
+        <a href="../../work.html#press">Press</a>
+        <a href="../../projects.html" class="active">Projects</a>
+        <a href="../../music.html">Music</a>
+        <a href="../../live.html">Live</a>
+        <a href="../../kits.html">Drum Kits</a>
+        <a href="../../connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+  <button type="button" class="manual-toc-toggle" aria-controls="manual-toc" aria-expanded="false">
+    <span class="manual-toc-toggle__icon" aria-hidden="true">&#9776;</span>
+    <span class="manual-toc-toggle__label">Contents</span>
+  </button>
+  <div class="manual-backdrop"></div>
+  <div class="manual-shell">
+      <aside class="manual-sidebar" id="manual-toc">
+        <p class="manual-sidebar__label">This guide</p>
+        <form class="manual-search" role="search" data-index="search-index.json" action="#" method="get">
+          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search this guide</label>
+          <input id="manual-q" type="search" name="q" placeholder="Search this guide" autocomplete="off">
+          <div class="manual-search-status" role="status" aria-live="polite"></div>
+          <ul class="manual-search-results is-idle"></ul>
+          <p class="manual-search-empty" hidden></p>
+        </form>
+        <nav aria-label="Guide contents">
+          <ul class="manual-toc">
+            <li><a href="index.html">Contents</a></li>
+            <li><a href="introduction.html"><span class="manual-toc-num">01</span>Introduction and requirements</a></li>
+            <li><a href="installing.html"><span class="manual-toc-num">02</span>Installing and updating</a></li>
+            <li><a href="how-it-works.html"><span class="manual-toc-num">03</span>How the pack works</a></li>
+            <li><a href="control-panel.html"><span class="manual-toc-num">04</span>The control panel</a></li>
+            <li><a href="transform.html"><span class="manual-toc-num">05</span>Transform: placing, framing and moving the picture</a></li>
+            <li><a href="color.html"><span class="manual-toc-num">06</span>Color: grading and looks</a></li>
+            <li><a href="look.html"><span class="manual-toc-num">07</span>Look: film, glow, glitch and motion</a></li>
+            <li><a href="transitions.html"><span class="manual-toc-num">08</span>Transitions on crossfades</a></li>
+            <li><a href="titles.html"><span class="manual-toc-num">09</span>Titles, lower thirds and credits</a></li>
+            <li><a href="tutorial.html"><span class="manual-toc-num">10</span>The tutorial toolkit</a></li>
+            <li><a href="compose.html"><span class="manual-toc-num">11</span>Compose: keying, blending and split screens</a></li>
+            <li><a href="time.html"><span class="manual-toc-num">12</span>Time: freeze and stutter</a></li>
+            <li><a href="multicam.html" aria-current="page"><span class="manual-toc-num">13</span>The multicam switcher</a><ul class="manual-toc-sections">
+<li><a href="#setting-up">Setting up</a></li>
+<li><a href="#switcher-view-and-program-view">Switcher view and program view</a></li>
+<li><a href="#cutting-while-it-plays">Cutting while it plays</a></li>
+<li><a href="#fixing-cuts-while-stopped">Fixing cuts while stopped</a></li>
+<li><a href="#cuts-or-transitions">Cuts or transitions</a></li>
+<li><a href="#how-cuts-are-stored">How cuts are stored</a></li>
+<li><a href="#number-keys-anywhere-in-reaper">Number keys anywhere in REAPER</a></li>
+<li><a href="#lining-cameras-up-by-audio">Lining cameras up by audio</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul></li>
+            <li><a href="keyframes.html"><span class="manual-toc-num">14</span>Keyframes and automation</a></li>
+            <li><a href="performance-and-rendering.html"><span class="manual-toc-num">15</span>Performance and rendering</a></li>
+            <li><a href="ai-assistants.html"><span class="manual-toc-num">16</span>Using it with AI assistants</a></li>
+            <li><a href="troubleshooting.html"><span class="manual-toc-num">17</span>Troubleshooting and FAQ</a></li>
+            <li><a href="known-limitations.html"><span class="manual-toc-num">18</span>Known limitations</a></li>
+            <li><a href="version-history.html"><span class="manual-toc-num">19</span>Version history</a></li>
+            <li><a href="license-and-links.html"><span class="manual-toc-num">20</span>License, links and tutorials</a></li>
+          </ul>
+        </nav>
+      </aside>
+    <article class="manual-article" id="manual-content">
+<p class="manual-back"><a href="index.html">&larr; All chapters</a> &middot; <a href="../larry-seyer-video-effects.html">Larry Seyer Video Effects</a></p>
+<p class="kicker">Chapter 13 &middot; Larry Seyer Video Effects</p>
+<h1>The multicam switcher</h1>
+<div class="manual-content">
+<p>When I film a performance with several cameras, I want to cut it the way a live switcher does: play it, and press the number of the camera I want. That&rsquo;s what the Multicam window does. It works with <strong>2 to 9 cameras</strong>, each on its own track.</p>
+<figure><button type="button" class="vfx-zoom" aria-haspopup="dialog" data-full="../../../images/projects/larry-seyer-video-effects-shots/transform-feature-multicam-window.webp"><img src="../../../images/projects/larry-seyer-video-effects-shots/transform-feature-multicam-window.webp" alt="The Multicam window with numbered camera buttons and transition settings for the next cut" width="1600" height="1000" loading="lazy" decoding="async"></button><figcaption>The Multicam window: camera buttons and per-cut transitions in one place</figcaption></figure>
+<h2 id="setting-up"><a class="manual-heading-anchor" href="#setting-up">Setting up</a><button type="button" class="manual-copy-link" data-anchor="setting-up" aria-label="Copy link to this section">#</button></h2>
+<ol><li><strong>Put each camera on its own track.</strong> Name the tracks after the cameras (Wide, Keys, Guitar...). Those names show up in the window and in the Video window.</li><li><strong>Open the Multicam window.</strong> Click <strong>Multicam</strong> in the control panel, or run <em>Larry Seyer Video Effects - Multicam</em> from the Actions list.</li><li><strong>Select the camera tracks</strong> (2 to 9). From top to bottom they become cameras 1, 2, 3 and so on.</li><li>Leave <strong>Line them up by their audio</strong> ticked if the cameras weren&rsquo;t started at the same moment (it&rsquo;s on by default; more on this below). If you&rsquo;ve already lined them up yourself, untick it.</li><li>Click <strong>Set up from selected tracks</strong>.</li></ol>
+<p>The window then:</p>
+<ul><li>adds a track named <strong>Multicam</strong> with the <strong>Multicam Switcher</strong> effect, in front of the camera tracks,</li><li>adds a <strong>Multicam Camera</strong> effect to each camera track, with its number, and</li><li>if lining up by audio is ticked, starts lining the cameras up.</li></ul>
+<p>If fewer than two or more than nine tracks are selected, it says <em>Select your camera tracks first (2 to 9 tracks).</em> Setup is one undo step.</p>
+<h2 id="switcher-view-and-program-view"><a class="manual-heading-anchor" href="#switcher-view-and-program-view">Switcher view and program view</a><button type="button" class="manual-copy-link" data-anchor="switcher-view-and-program-view" aria-label="Copy link to this section">#</button></h2>
+<figure><button type="button" class="vfx-zoom" aria-haspopup="dialog" data-full="../../../images/projects/larry-seyer-video-effects-shots/transform-multicam-switcher.webp"><img src="../../../images/projects/larry-seyer-video-effects-shots/transform-multicam-switcher.webp" alt="Switcher view: the program picture above four camera thumbnails, with the Multicam Switcher controls in the panel" width="1600" height="1000" loading="lazy" decoding="async"></button><figcaption>Switcher view: the program on top, every camera underneath, the live camera outlined in red</figcaption></figure>
+<p>While the Multicam window is open, the Video window shows <strong>switcher view</strong>: the program (your edit) large, with every camera underneath it, labeled with its track name, and the camera that&rsquo;s on air <strong>outlined in red</strong>. The radio buttons at the top of the window switch between <strong>Switcher view</strong> and <strong>Program view</strong>.</p>
+<p>Close the window and the Video window goes back to <strong>program view</strong>, which is what renders. You don&rsquo;t have to remember to switch it back.</p>
+<h2 id="cutting-while-it-plays"><a class="manual-heading-anchor" href="#cutting-while-it-plays">Cutting while it plays</a><button type="button" class="manual-copy-link" data-anchor="cutting-while-it-plays" aria-label="Copy link to this section">#</button></h2>
+<p>Press play (<strong>Space</strong> works while the window has focus), then switch cameras any of these ways:</p>
+<ul><li>press <strong>1 to 9</strong> on the keyboard (the number row or the keypad),</li><li>click a <strong>camera button</strong> in the Multicam window, or</li><li><strong>click a camera</strong> in the Video window&rsquo;s switcher view.</li></ul>
+<p>Each switch is a cut at that moment. If you don&rsquo;t like a section, play it again and switch again: your new pass replaces the earlier cuts from your first switch to your last, plus any cut in the half second before your first switch.</p>
+<figure><button type="button" class="vfx-zoom" aria-haspopup="dialog" data-full="../../../images/projects/larry-seyer-video-effects-shots/transform-multicam-clicks.webp"><img src="../../../images/projects/larry-seyer-video-effects-shots/transform-multicam-clicks.webp" alt="The Multicam window with camera buttons and transition settings, beside a switcher view of four cameras with the program picture on top" width="1600" height="1000" loading="lazy" decoding="async"></button><figcaption>Clicking a camera in the Video window cuts to it</figcaption></figure>
+<p>Clicking in the Video window is handled by the <strong>Multicam Clicks</strong> effect, which the window adds to REAPER&rsquo;s Monitoring FX while it&rsquo;s open and removes when you close it. It&rsquo;s never part of a render.</p>
+<h2 id="fixing-cuts-while-stopped"><a class="manual-heading-anchor" href="#fixing-cuts-while-stopped">Fixing cuts while stopped</a><button type="button" class="manual-copy-link" data-anchor="fixing-cuts-while-stopped" aria-label="Copy link to this section">#</button></h2>
+<p>With playback stopped:</p>
+<ul><li>a <strong>number</strong> (or a click on a camera) changes the camera of the shot at the edit cursor,</li><li><strong>Left</strong> and <strong>Right arrows</strong>, or <strong>&lt; Previous</strong> and <strong>Next &gt;</strong>, jump between cuts,</li><li><strong>Delete</strong> (or Backspace), or <strong>Remove cut</strong>, removes the cut at the cursor.</li></ul>
+<p>Under the cut buttons the window tells you what&rsquo;s at the cursor, for example <em>At the cursor: camera 1 from 1.1.00 (cut).</em></p>
+<h2 id="cuts-or-transitions"><a class="manual-heading-anchor" href="#cuts-or-transitions">Cuts or transitions</a><button type="button" class="manual-copy-link" data-anchor="cuts-or-transitions" aria-label="Copy link to this section">#</button></h2>
+<p>The <strong>Switch with</strong> section sets how a switch happens:</p>
+<ul><li><strong>Cut</strong> (the default), or</li><li><strong>Transition</strong>, with a choice of <strong>Cross dissolve</strong> (the default choice), <strong>Dip to black</strong>, <strong>Dip to white</strong>, <strong>Additive dissolve</strong>, <strong>Blur dissolve</strong>, <strong>Luma dissolve</strong>, <strong>Push</strong>, <strong>Slide in</strong>, <strong>Slide out</strong>, <strong>Split open</strong> or <strong>Squeeze</strong>.</li></ul>
+<p>Set the transition&rsquo;s length with <strong>frames</strong> (1 to 120, default 12). Push, the two Slides, Split open and Squeeze also have a <strong>direction</strong> (Left, Right, Up or Down). The window remembers these settings between sessions.</p>
+<p><strong>Hold Shift</strong> while you switch to get the other one for that single switch: a cut when you&rsquo;re set to a transition, or the transition when you&rsquo;re set to Cut.</p>
+<p>To change a cut that&rsquo;s already there, put the edit cursor on it and click <strong>Give it the transition</strong> (it gets the transition currently chosen) or <strong>Make it a cut</strong>.</p>
+<p>Transitions play and render in order. If you jump the play cursor into the middle of one, it shows as a straight cut, which is expected.</p>
+<h2 id="how-cuts-are-stored"><a class="manual-heading-anchor" href="#how-cuts-are-stored">How cuts are stored</a><button type="button" class="manual-copy-link" data-anchor="how-cuts-are-stored" aria-label="Copy link to this section">#</button></h2>
+<p>The cuts are points on the Multicam Switcher&rsquo;s <strong>Camera</strong> envelope on the Multicam track. So you can also see, drag, copy or delete them in the arrange view like any envelope point.</p>
+<p>Each point carries its cut&rsquo;s transition in its value, just above the camera number. For example, 2.0288 means camera 2 with a 15-frame cross dissolve. Because of that, the transition always travels with its cut when you drag or copy it. To change a cut&rsquo;s camera or transition, use the Multicam window. If you type a whole number into a point by hand, that cut uses the switcher&rsquo;s own <strong>Transition</strong>, <strong>Transition frames</strong> and <strong>Direction</strong> controls instead.</p>
+<p>Projects cut with a version before 1.1.7 kept transitions on separate envelopes. They&rsquo;re converted when the Multicam window opens. Check the transitions after converting, because some can come back as straight cuts (see <a href="known-limitations.html">Known limitations</a>).</p>
+<h2 id="number-keys-anywhere-in-reaper"><a class="manual-heading-anchor" href="#number-keys-anywhere-in-reaper">Number keys anywhere in REAPER</a><button type="button" class="manual-copy-link" data-anchor="number-keys-anywhere-in-reaper" aria-label="Copy link to this section">#</button></h2>
+<p>The number keys work while the Multicam window has focus. After you click in the Video window, the focus is there instead. To switch from the keyboard no matter which window has focus, give the camera actions shortcuts:</p>
+<ol><li>Open <em>Actions &gt; Show action list</em>.</li><li>Find <em>Larry Seyer Video Effects - Multicam camera 1</em>, select it and click <em>Add</em> to assign the <strong>1</strong> key.</li><li>Do the same for cameras 2 to 9, and assign the <em>(Shift)</em> versions to Shift+1 to Shift+9.</li></ol>
+<p>While playing, these actions cut to that camera at the play position. While stopped, they change the shot at the edit cursor. If the project has no Multicam Switcher, they say so.</p>
+<h2 id="lining-cameras-up-by-audio"><a class="manual-heading-anchor" href="#lining-cameras-up-by-audio">Lining cameras up by audio</a><button type="button" class="manual-copy-link" data-anchor="lining-cameras-up-by-audio" aria-label="Copy link to this section">#</button></h2>
+<figure><button type="button" class="vfx-zoom" aria-haspopup="dialog" data-full="images/multicam-window-line-up.jpg"><img src="images/multicam-window-line-up.jpg" alt="The Multicam window after lining up four cameras by their audio: camera buttons, Switch with settings, cut tools and the Line up by audio results listing how far each clip moved" width="560" height="700" loading="lazy" decoding="async"></button><figcaption>Line up by audio: each clip moves to where its sound matches the reference</figcaption></figure>
+<p>Cameras are rarely started at the same moment. If each camera recorded the sound of the performance (its own microphone, or a feed from the desk), the Multicam window can line them up for you. Setup does it automatically when <strong>Line them up by their audio</strong> is ticked. To do it later:</p>
+<ol><li>Open the <strong>Line up by audio</strong> section.</li><li>Choose the <strong>reference</strong>: camera 1 by default, or any other track with clips, such as a board mix.</li><li>Click <strong>Line up the cameras</strong>. A progress bar shows <em>Listening...</em> while it works.</li></ol>
+<p>Every clip on every camera track moves to where its sound matches the reference, to within a millisecond, and the window lists what moved. <strong>Undo</strong> puts everything back in one step.</p>
+<ul><li>A camera that was stopped and started again (several clips on its track) is fine: each clip is lined up on its own.</li><li>A clip that belongs before the start of the project is trimmed at its start instead.</li><li>Clips whose sound doesn&rsquo;t match (a silent camera, a different song) stay where they are, and the list says so. A clip needs about <strong>five seconds</strong> of sound in common with the reference.</li><li>Cameras&rsquo; clocks run at slightly different speeds. When a clip drifts more than <strong>10 ms</strong> against the reference over its length, it&rsquo;s lined up at its middle and the list says how far it drifts.</li><li>Lining up only moves clips. It doesn&rsquo;t change the video or the sound.</li></ul>
+<h2 id="good-to-know"><a class="manual-heading-anchor" href="#good-to-know">Good to know</a><button type="button" class="manual-copy-link" data-anchor="good-to-know" aria-label="Copy link to this section">#</button></h2>
+<ul><li><strong>Color matching:</strong> put color effects on a camera track <strong>before</strong> its Multicam Camera effect. The Multicam Camera effect must stay last, and the Multicam window moves it back to last when it opens.</li><li><strong>Portrait clips</strong> (a phone held upright) show with black bars at the sides, the same way REAPER shows them on their own.</li><li><strong>A camera that starts late or stops early</strong> shows black where its track has no video, and <em>no video</em> in switcher view.</li><li><strong>Camera audio</strong> plays as usual. Mute or lower the camera tracks if your mix is on other tracks.</li><li><strong>One multiview recording</strong> (four or nine cameras recorded into one picture): put it on the track behind the switcher and set the switcher&rsquo;s <strong>Source</strong> to <strong>2x2 multiview</strong> or <strong>3x3 multiview</strong>. <strong>Edge trim</strong> hides the dividers between cells. Multiview Camera Select is the item-by-item alternative (<a href="transform.html#multiview-camera-select">chapter 5</a>).</li></ul>
+<p>The Multicam Switcher&rsquo;s full list of controls is in <a href="transform.html#multicam-switcher">chapter 5</a>.</p>
+</div>
+<nav class="manual-pager manual-pager--three" aria-label="Chapter"><a rel="prev" href="time.html"><span class="manual-pager-dir">Previous</span><span>12 Time: freeze and stutter</span></a><a class="manual-pager-index" href="index.html"><span class="manual-pager-dir">Index</span><span>Contents</span></a><a rel="next" href="keyframes.html"><span class="manual-pager-dir">Next</span><span>14 Keyframes and automation</span></a></nav>
+
+    </article>
+    <div class="vfx-lb" id="vfx-lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <button type="button" class="vfx-lb__btn vfx-lb__close" aria-label="Close">&times;</button>
+      <button type="button" class="vfx-lb__btn vfx-lb__prev" aria-label="Previous image">&lsaquo;</button>
+      <figure class="vfx-lb__figure">
+        <img class="vfx-lb__img" alt="">
+        <figcaption class="vfx-lb__caption" aria-live="polite"></figcaption>
+        <span class="vfx-lb__count"></span>
+      </figure>
+      <button type="button" class="vfx-lb__btn vfx-lb__next" aria-label="Next image">&rsaquo;</button>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
+      <div class="social-links">
+        <a href="/pages/press.html">Press kit</a>
+        <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.facebook.com/LarrySeyerOfficialPage" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://rumble.com/c/larryseyer" target="_blank" rel="noopener noreferrer">Rumble</a>
+        <a href="https://open.spotify.com/artist/43rLqZlw7co7eyccfN9zRj" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://music.apple.com/us/artist/larry-seyer/20363332" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        <a href="https://music.amazon.com/artists/B00137FA36/larry-seyer" target="_blank" rel="noopener noreferrer">Amazon Music</a>
+        <a href="https://music.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube Music</a>
+        <a href="https://suno.com/@larryseyer?page=songs" target="_blank" rel="noopener noreferrer">Suno</a>
+        <a href="https://www.linkedin.com/in/larryseyer" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../js/main.js"></script>
+  <script src="manual.js"></script>
+  <script src="vfx-manual.js"></script>
+
+</body>
+</html>
