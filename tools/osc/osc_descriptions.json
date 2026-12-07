@@ -28,6 +28,10 @@
   [
    "^(/drums/keybinding/)((?!scheme$)[a-z_]+\\.[a-z0-9_]+)$",
    "\\1<action id>"
+  ],
+  [
+   "^(/drums/energy/profile/<0-6>/instrumentCompExp/<0-3>/)([a-z]+)(/(?:amount|pivot|curve))$",
+   "\\1<instrument>\\3"
   ]
  ],
  "families": [
@@ -1009,6 +1013,12 @@
     "/drums/energy/profile/<0-6>/groupTimingMs/<0-3>/<0-7>": "Timing offset (ms) per player and instrument group 0-7.",
     "/drums/energy/profile/<0-6>/instrumentVelocityPercent/<0-3>/<instrument>": "Velocity percent per player and instrument. <instrument> is one of: {values}.",
     "/drums/energy/profile/<0-6>/instrumentTimingMs/<0-3>/<instrument>": "Timing offset (ms) per player and instrument. <instrument> is one of: {values}.",
+    "/drums/energy/profile/<0-6>/compexp/<0-3>/amount": "Level Comp/Exp amount per player (percent, 0-200; 100 is off).",
+    "/drums/energy/profile/<0-6>/compexp/<0-3>/pivot": "Level Comp/Exp pivot velocity per player (1-127).",
+    "/drums/energy/profile/<0-6>/compexp/<0-3>/curve": "Level Comp/Exp curve per player: 0 Linear, 1 Soft, 2 Hard, 3 S-Curve.",
+    "/drums/energy/profile/<0-6>/instrumentCompExp/<0-3>/<instrument>/amount": "Instrument Comp/Exp amount per player and instrument (percent, 0-200; 100 is off). <instrument> is one of: {values}.",
+    "/drums/energy/profile/<0-6>/instrumentCompExp/<0-3>/<instrument>/pivot": "Instrument Comp/Exp pivot velocity per player and instrument (1-127). <instrument> is one of: {values}.",
+    "/drums/energy/profile/<0-6>/instrumentCompExp/<0-3>/<instrument>/curve": "Instrument Comp/Exp curve per player and instrument: 0 Linear, 1 Soft, 2 Hard, 3 S-Curve. <instrument> is one of: {values}.",
     "/drums/energy/profile/<0-6>/dynamics/player": "Dynamics editor: choose the player.",
     "/drums/energy/profile/<0-6>/dynamics/group": "Dynamics editor: choose the group.",
     "/drums/energy/profile/<0-6>/dynamics/instrument": "Dynamics editor: choose the instrument.",
