@@ -1,0 +1,913 @@
+{
+  "pages": [
+    {
+      "id": "index",
+      "title": "Larry Seyer Video Effects manual",
+      "url": "index.html",
+      "number": 0,
+      "summary": "The complete guide to Larry Seyer Video Effects 1.1.8 for REAPER: installing, the control panel, all 43 effects, multicam, keyframes and more.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Larry Seyer Video Effects manual",
+          "text": "Version 1.1.8. 43 video effects for REAPER, with a control panel and a multicam switcher. Multicam Switcher: cut between up to nine cameras, each cut with its own transition"
+        },
+        {
+          "id": "how-to-use-this-guide",
+          "title": "How to use this guide",
+          "text": "Everything the pack does is in here. If you’re new to the pack, read chapters 1 to 4 in order: they get you installed and show you around the control panel. After that, jump to whatever you need. Chapters 5 to 12 cover every effect, group by group, in the same order as the panel’s library, with every control, its range and its default. Use the search box to find an effect or a control by name. Every chapter ends with links to the previous chapter, this index and the next chapter. If you’d rather watch than read, the tutorial videos are listed in chapter 20 ."
+        },
+        {
+          "id": "contents",
+          "title": "Contents",
+          "text": "{{contents-list}}"
+        },
+        {
+          "id": "quick-start",
+          "title": "Quick start",
+          "text": "Install ReaPack , import https://raw.githubusercontent.com/larryseyer/larry-seyer-video-effects/main/index.xml , and install Larry Seyer Video Effects and ReaImGui . Run Larry Seyer Video Effects once from Actions > Show action list . That adds the 43 LS presets. Select an item (one clip) or a track (everything on it), and click an effect in the library. Adjust it on the right and watch the Video window. Hover over any control for help; double-click to reset it. Full details are in Installing and updating ."
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "title": "Introduction and requirements",
+      "url": "introduction.html",
+      "number": 1,
+      "summary": "What Larry Seyer Video Effects is, what you need to run it, and how this guide is laid out.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Introduction and requirements",
+          "text": "Color Grade: lift, gamma, gain and offset wheels with a before/after split REAPER is my video editor as well as my DAW. It cuts, crossfades and renders video very well, but its own video effects stop at the basics. For every show and every tutorial I was either building graphics in another program or doing without. Larry Seyer Video Effects is the toolkit I made so the whole video gets finished in REAPER. It’s 43 video effects for REAPER’s Video Processor, plus a control panel to drive them and a multicam switcher for cutting between cameras. It’s free, and it’s open source under the MIT license. Here’s what’s in the box: Color: lift, gamma, gain and offset wheels, curves, hue curves, isolating one color, one-menu looks and vignettes. Titles: lower thirds, title cards and rolling credits that take their text from the item name and animate over the item’s fades. A tutorial toolkit: callouts with a box, an arrow and a label, zoom to region, spotlight, a magnifier, and blur or pixelate for anything private on screen. Transitions on crossfades: put one on a track and every crossfade on it becomes a dissolve, push, zoom, shape wipe, flash or light leak. Placement and framing: picture-in-picture and logos, pan and zoom, corner pin, borders and drop shadows, and reframing for vertical video. Looks: film, old TV, glow, glitch, sharpening, echo trails, a pulse in time with the music, and motion blur. Compose and time: green screen keying, blend modes, split screens, freeze frames and stutter. A multicam switcher: cut between up to nine cameras while the project plays, lined up for you by their sound."
+        },
+        {
+          "id": "the-one-idea-that-makes-it-work",
+          "title": "The one idea that makes it work",
+          "text": "Every effect is an ordinary REAPER Video Processor preset , named like LS Color: Color Grade . The control panel is just a comfortable way to add and adjust them. That means a project renders exactly the same on any computer that has the presets installed, whether the panel is open or not, and you can always reach an effect without the panel by adding a Video Processor and picking an LS entry from its preset list. How the pack works explains this in more detail."
+        },
+        {
+          "id": "what-you-need",
+          "title": "What you need",
+          "text": "REAPER , with its built-in Video Processor. The effects run inside it, so nothing else is needed to play or render a project that uses them. ReaPack , the free package manager for REAPER, to install the pack and get updates. ReaImGui , a free REAPER extension (installed through ReaPack). The control panel and the Multicam window are built with it. If it’s missing, the panel tells you and offers to open ReaPack on it. The effects themselves don’t need ReaImGui. Only the panel and the Multicam window do."
+        },
+        {
+          "id": "how-to-use-this-guide",
+          "title": "How to use this guide",
+          "text": "The chapters follow the order you’ll probably need them: Chapters 1 to 4 get you installed and comfortable: how the pack works and a tour of the control panel. Chapters 5 to 12 cover every effect, group by group, in the same order as the panel’s library. Each effect has a picture, what it does, where it goes (an item, a track or either), its preset name, a table of every control with its range and default, a few settings to try, and tips. Chapter 13 is the multicam switcher in depth. Chapters 14 to 16 cover keyframes, performance and rendering, and using the pack with an AI assistant. Chapters 17 to 20 are troubleshooting, known limitations, the version history, and the license and links. Use the search box to jump straight to an effect or a control. Everything in this guide describes version 1.1.8 . A few words I use throughout: An item is one clip on the timeline. An effect on an item changes only that clip. A track effect changes everything on the track. Some effects (transitions, Split Screen, the Multicam effects) only work on a track. The Video window is REAPER’s video preview ( View > Video ). In front means the track whose picture covers the others. Project Settings > Video > Track order decides whether that’s the top or the bottom track."
+        }
+      ]
+    },
+    {
+      "id": "installing",
+      "title": "Installing and updating",
+      "url": "installing.html",
+      "number": 2,
+      "summary": "Install with ReaPack, add ReaImGui, run the panel once to add the 43 presets, and keep it up to date.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Installing and updating",
+          "text": "I install everything through ReaPack, so updates arrive the same way. It takes four steps, and the last one matters more than it looks."
+        },
+        {
+          "id": "install",
+          "title": "Install",
+          "text": "Install ReaPack if you don’t have it yet ( reapack.com ). In REAPER, choose Extensions > ReaPack > Import repositories and paste this address: https://raw.githubusercontent.com/larryseyer/larry-seyer-video-effects/main/index.xml Importing the repository doesn’t install anything by itself. It just tells ReaPack where to look. Choose Extensions > ReaPack > Browse packages , type Larry Seyer in the filter, right-click Larry Seyer Video Effects and choose Install . If you don’t have ReaImGui , type ReaImGui in the same window and install that too. Click Apply , and restart REAPER if ReaPack asks you to. Run it once. Open Actions > Show action list , search for Larry Seyer Video Effects and run it. The control panel opens and adds the 43 LS presets to the Video Processor preset list. That last step is the one people miss. ReaPack copies the files, but it can’t add presets to REAPER by itself. Until you run the panel once, the LS presets aren’t in the Video Processor list. If ReaImGui isn’t installed when you run the panel, a message says the pack needs it and offers to open ReaPack on ReaImGui. Install it, click Apply , restart REAPER and run the panel again."
+        },
+        {
+          "id": "what-gets-installed",
+          "title": "What gets installed",
+          "text": "After installing, the Actions list has these entries: Action What it does Larry Seyer Video Effects Opens the control panel (and installs or updates the presets if needed). Larry Seyer Video Effects - Multicam Opens the Multicam window (and installs or updates the presets if needed). Larry Seyer Video Effects - Install or update presets Adds or refreshes the LS presets without opening anything, then tells you how many it installed. Larry Seyer Video Effects - Multicam camera 1 to 9 Switches the multicam to that camera. Meant for the number keys (see The multicam switcher ). Larry Seyer Video Effects - Multicam camera 1 to 9 (Shift) The same, but switches the other way: a cut instead of the transition, or the transition instead of a cut."
+        },
+        {
+          "id": "your-own-presets-are-safe",
+          "title": "Your own presets are safe",
+          "text": "The presets live in REAPER’s Video Processor preset file. When the pack installs, it only touches presets whose names start with LS and a group name (like LS Color: ... ). Everything else in that file, including your own video presets, is kept exactly as it was. The very first install also saves a backup copy of the preset file next to it, named builtin_video_processor.before-LS-Video-FX.ini . Some effects have been renamed over time. Projects that use an old preset name still find the effect."
+        },
+        {
+          "id": "fonts",
+          "title": "Fonts",
+          "text": "The title and callout effects have Font menus that name styles (Clean sans, Serif, Mono and so on). When the panel installs the presets, it picks a font for each style that comes with your computer’s operating system, so titles look right without installing any fonts."
+        },
+        {
+          "id": "updating",
+          "title": "Updating",
+          "text": "Choose Extensions > ReaPack > Synchronize packages . The next time you open the control panel or the Multicam window, it brings the presets up to date on its own. You can also run Larry Seyer Video Effects - Install or update presets from the Actions list."
+        },
+        {
+          "id": "removing-it",
+          "title": "Removing it",
+          "text": "Uninstall Larry Seyer Video Effects in ReaPack’s package browser. That removes the panel, the Multicam window and the actions. The pack doesn’t remove the LS entries from the Video Processor preset list, so projects that use them keep rendering."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the pack works",
+      "url": "how-it-works.html",
+      "number": 3,
+      "summary": "Presets, items and tracks, layers, fades, still pictures, vertical video and fonts: the rules every effect follows.",
+      "sections": [
+        {
+          "id": "",
+          "title": "How the pack works",
+          "text": "A handful of rules apply to every effect in the pack. Once these make sense, the rest of the manual is just details."
+        },
+        {
+          "id": "every-effect-is-a-preset",
+          "title": "Every effect is a preset",
+          "text": "Each effect is an ordinary REAPER Video Processor preset named LS <Group>: <Title> , for example LS Transform: Border & Shadow or LS Tutorial: Spotlight . The effect’s code is stored inside the preset itself. That has a few nice results: A project renders the same on any computer that has the presets , with or without the control panel open. You don’t need the panel to use an effect. Add a Video Processor to an item or track, open its preset list and choose any LS entry. The panel recognizes it as an LS effect the next time you select that item or track. An effect in a project keeps working even if you never open the panel again. The control panel ( chapter 4 ) is the comfortable way to work: color wheels, curve editors, a frame you drag positions on, and a keyframe button beside every control. But underneath, it’s always just setting a Video Processor’s controls."
+        },
+        {
+          "id": "items-and-tracks",
+          "title": "Items and tracks",
+          "text": "An effect on an item changes only that clip. An effect on a track changes everything on the track. Overlays and transitions on a track also work with the tracks behind it. Most effects can go on either. A few only make sense on one: Only on a track: the five transitions, Split Screen, Multicam Camera and Multicam Switcher. Only on an item: Lower Third, Title & Subtitle, Scrolling Credits and Callout, because they take their text from the item’s name. The panel handles this for you. Pick a track-only effect with an item selected and it goes on that item’s track, with a note saying so. Pick a title or callout with no item selected and the panel makes a title item for it. When there are several effects on one item or track, they run top to bottom in the list, so put color correction before titles or borders. An item’s effects run before its track’s effects, which means an item’s effects travel with that clip through a transition (a blurred area stays on its clip while it slides out)."
+        },
+        {
+          "id": "one-item-at-a-time-per-track",
+          "title": "One item at a time per track",
+          "text": "Where items overlap on a track, REAPER shows only one of them, unless a transition effect is on that track. So graphics that overlap in time, like a lower third and a callout, need separate tracks . That’s why the + buttons look for a Titles track that’s free at that moment and add another one only when they’re all busy."
+        },
+        {
+          "id": "layers-which-track-is-in-front",
+          "title": "Layers: which track is in front",
+          "text": "REAPER shows one picture per track at a time and stacks tracks into layers. Project Settings > Video > Track order decides whether the top or the bottom track is in front. REAPER’s default is the top track in front. Effects that shrink, place or frame a picture (picture-in-picture, Border & Shadow, Transform and others) draw the tracks behind them in the space around the picture. So put the foreground clip on a track in front of the background. The panel’s + buttons put new title tracks on the correct side for either Track order setting."
+        },
+        {
+          "id": "fades-drive-the-animation",
+          "title": "Fades drive the animation",
+          "text": "Titles, lower thirds, callouts, picture-in-picture, Zoom to Region, Spotlight and Magnifier animate in over the item’s fade-in and out over its fade-out . Make the fade longer for a slower entrance. Where the edit cursor sits inside a fade, you’ll see the effect part way in, which is expected. The fades don’t fade the picture by themselves. With these effects they only drive the animation, and on a track with a transition they drive the transition. A fade of zero means no animation at that end. Scrolling Credits ignores fades and rolls over its own Duration. If you want one of these fully on regardless of the fades (for example, when the fades are already doing a crossfade), set Animate with to Manual . Then Manual amount controls it, and you can keyframe that. Transitions work the same way but on crossfades : a transition on a track plays on every crossfade between items on that track, for exactly the length of the crossfade. See Transitions on crossfades ."
+        },
+        {
+          "id": "text-comes-from-the-item-name",
+          "title": "Text comes from the item name",
+          "text": "Lower Third, Title & Subtitle, Scrolling Credits and Callout read their text from the item name . Type | to start a new line, so Jane Doe | Director puts Director under the name. The panel gives you a text box for this when one of these effects is selected."
+        },
+        {
+          "id": "still-pictures",
+          "title": "Still pictures",
+          "text": "REAPER treats a still picture (PNG or JPG) as a 5-second clip. With Loop source off it disappears after 5 seconds, and with it on, any effect that moves over time starts over every 5 seconds. When you add an effect to a picture item, the panel makes the picture hold for the whole item with one continuous clock (it wraps the file in a long section of itself). That way Pan & Zoom and Scrolling Credits run once, from start to end. Title items made by the + buttons are built that way from the start. GIF and WebP pictures can be animated, so the panel leaves those alone."
+        },
+        {
+          "id": "vertical-and-square-projects",
+          "title": "Vertical and square projects",
+          "text": "REAPER fits a clip of a different shape inside the frame with bars. A wide clip in a 1080x1920 project shows as a band across the middle. Add Reframe & Letterbox to the clip to fill the frame and choose which part shows. Every position and size in these effects is a fraction of the frame, so the same settings work at 1920x1080, 3840x2160 or 1080x1920."
+        },
+        {
+          "id": "fonts",
+          "title": "Fonts",
+          "text": "The Font menus name styles: Clean sans, Modern sans, Geometric sans, Serif, Humanist sans, Mono and Heavy display. Each style uses a font that comes with your computer’s operating system, picked when the panel installs the presets on that computer."
+        },
+        {
+          "id": "changes-during-playback",
+          "title": "Changes during playback",
+          "text": "REAPER prepares video frames a little ahead of the play position. So a control you change while playing (ticking Freeze, for example) shows up about a second later. Keyframes take effect on their exact frame, so use those when timing matters."
+        }
+      ]
+    },
+    {
+      "id": "control-panel",
+      "title": "The control panel",
+      "url": "control-panel.html",
+      "number": 4,
+      "summary": "A tour of the panel: header buttons, Lock, the effect library and search, the effect list, and every kind of control.",
+      "sections": [
+        {
+          "id": "",
+          "title": "The control panel",
+          "text": "The control panel is where I spend most of my time. Open it from Actions > Show action list by running Larry Seyer Video Effects . It remembers its position and size, and reopens where you left it. The panel with Transform selected: the library on the left, the effect list and controls on the right The panel always works on what you have selected : With an item selected, it shows and edits that item’s effects (just that clip). With no item but a track selected, it shows and edits that track’s effects (everything on the track). With nothing selected, it says Select a track or an item to add and edit video effects."
+        },
+        {
+          "id": "the-header",
+          "title": "The header",
+          "text": "The top row has these buttons: Button What it does + Lower third Adds a lower third item with the text `Your Name \\ + Title Adds a title card item with the text `Title \\ + Callout Adds a callout item with the text Label . Multicam Opens the Multicam window ( chapter 13 ). Help Opens the manual in your web browser. The three + buttons all work the same way. Each one makes a transparent title item 5 seconds long at the edit cursor, or over the time selection if you’ve made one, with half-second fades (shorter on a very short item) that time the animation. The item goes on a track named Titles : the first Titles track that has nothing at that time. Only when every Titles track is busy there does the panel add a new one, in front of everything. The new item is selected, so the panel shows it right away and you can type the text."
+        },
+        {
+          "id": "lock",
+          "title": "Lock",
+          "text": "The second row has a Lock checkbox and the name of what the panel is editing, like Item: interview.mp4 or Track 3: Titles . Long names are shortened with \"...\" and show in full when you hover over them. Tick Lock to keep the panel on the current item or track while you select other things. That’s handy when you want to keep adjusting a title while clicking around the timeline. While Lock is on, the line reads Locked to ... in color. Untick it to follow the selection again. The + buttons turn Lock off, so the panel moves to the new item."
+        },
+        {
+          "id": "the-library",
+          "title": "The library",
+          "text": "The left side is the library : every effect, in groups (Transform, Color, Look, Transition, Title, Tutorial, Compose and Time). Click an effect to add it to the selected item or track. Its controls appear on the right. Hover over an effect to see what it does and where it goes. Click a group header to open or close that group. Each project tab remembers which groups you had open; a new project starts with Transform open. Search effects at the top filters the list. It matches effect names, group names, descriptions and extra keywords, so transition finds all the transitions and handheld finds Camera Shake. While you search, every group with a match opens. If you pick an effect that only works on a track while an item is selected, the panel adds it to that item’s track, switches to the track and tells you in a colored note. Click an item to go back to editing its own effects. If you pick a title or callout with no item selected, the panel makes a title item for it, just like the + buttons."
+        },
+        {
+          "id": "the-effect-list",
+          "title": "The effect list",
+          "text": "At the top of the right side is the list of effects on the item or track, in the order they run (top first). Each line has: a checkbox to switch the effect on or off without removing it, its name (click to show its controls), Up and Down to change the order, and X to remove it. Other Video Processors or plug-ins on the same item or track are listed too, marked (not an LS effect) . The panel doesn’t edit those; open them with their own window. Every change you make in the panel is a normal REAPER undo step."
+        },
+        {
+          "id": "the-effect-header",
+          "title": "The effect header",
+          "text": "Under the list, the selected effect shows its name and a short description, then a row of buttons: Button What it does < Key Moves the edit cursor to the previous keyframe of any control in this effect. Keyframe all Adds a keyframe for every control at the edit cursor. Key > Moves the edit cursor to the next keyframe. Reset Puts every control back to its default. FX window Opens the effect in REAPER’s own Video Processor window. For title and callout effects on an item, there’s also a text box that edits the item name, which is the text on screen. Use | to start a new line. While playback is stopped, the Video window updates about a third of a second after you stop typing."
+        },
+        {
+          "id": "controls",
+          "title": "Controls",
+          "text": "Every control has a tooltip; hover over it to see what it does. Double-click a control to reset it to its default. The controls come in a few kinds."
+        },
+        {
+          "id": "sliders-menus-and-checkboxes",
+          "title": "Sliders, menus and checkboxes",
+          "text": "Most controls are sliders: drag them left or right. Menus choose between named options, and checkboxes switch something on or off. Related colors are combined into a single color picker : click the swatch to choose a color."
+        },
+        {
+          "id": "color-wheels",
+          "title": "Color wheels",
+          "text": "Color wheels: drag lift, gamma, gain and offset right in the panel Color Grade shows lift, gamma, gain and offset as wheels . Drag the dot toward a color to push the shadows, midtones, highlights or everything toward it. Hold Shift for finer moves, and double-click a wheel to center it again. The slider under each wheel is its master control."
+        },
+        {
+          "id": "curve-editors",
+          "title": "Curve editors",
+          "text": "Curve editors: RGB curves and hue curves you drag in the panel Curves shows a curve editor with Master, Red, Green and Blue tabs and seven points per curve. Hue Curves has its own editor with Hue vs Hue shift , Hue vs Saturation and Hue vs Brightness tabs and six points per curve. Drag a point up or down, and double-click a point to reset it."
+        },
+        {
+          "id": "the-frame-pad",
+          "title": "The frame pad",
+          "text": "The frame pad: move points and resize regions right on the panel Effects with a position or an area show a frame pad : a small 16:9 picture of the frame. Drag points to move them. Drag a region to move it, and drag its corner square to resize it. Watch the result in REAPER’s Video window as you go. Effects with a frame pad include Border & Shadow, Callout, Corner Pin, Blur or Pixelate Region, Magnifier, Multiview Camera Select, Pan & Zoom, Reframe & Letterbox, Shape Wipe, Spotlight, Transform, Vignette, Zoom & Motion Blur and Zoom to Region."
+        },
+        {
+          "id": "the-keyframe-diamond",
+          "title": "The keyframe diamond",
+          "text": "Keyframes: one click keys any control, with buttons to step between keys Beside every control is a small diamond : Hollow: the control has no keyframes. Filled: the control has keyframes. Colored: there’s a keyframe right at the edit cursor. Click the diamond to add a keyframe at the edit cursor, or click it again to remove that keyframe. Keyframes and automation has the details."
+        },
+        {
+          "id": "working-without-the-panel",
+          "title": "Working without the panel",
+          "text": "You never have to use the panel. Add a Video processor to any item or track, open its preset list and choose an LS entry. The panel will recognize it later, and REAPER’s own window (the FX window button) shows the same controls as plain sliders."
+        }
+      ]
+    },
+    {
+      "id": "transform",
+      "title": "Transform: placing, framing and moving the picture",
+      "url": "transform.html",
+      "number": 5,
+      "summary": "Borders, picture-in-picture, pan and zoom, corner pin, reframing, camera shake and the multicam effects.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Transform: placing, framing and moving the picture",
+          "text": "These are the effects I reach for to put a picture where I want it. Most of them can go on a single item or on a whole track. The ones that shrink or frame a picture (Border & Shadow, Picture-in-Picture & Logo, Transform) show the tracks behind them in the space around it, so put the foreground clip on a track in front of the background. Which track counts as \"in front\" is set in Project Settings > Video > Track order (see How the pack works ). Effects with a position or an area get a frame pad in the panel: a small 16:9 picture you drag points and regions around on. Border & Shadow, Corner Pin, Multiview Camera Select, Pan & Zoom, Reframe & Letterbox, Transform and Zoom to Region all have one. The three Multicam effects (Multicam Camera, Multicam Clicks and Multicam Switcher) are set up for you by the Multicam window. They’re listed here so every effect is in one place, but the full story is in The multicam switcher . In this chapter: Border & Shadow , Camera Shake , Corner Pin , Flip & Mirror , Multicam Camera , Multicam Clicks , Multicam Switcher , Multiview Camera Select , Pan & Zoom , Picture-in-Picture & Logo , Reframe & Letterbox , Transform , Zoom to Region"
+        },
+        {
+          "id": "border-shadow",
+          "title": "Border & Shadow",
+          "text": "Border & Shadow: a gradient border, rounded corners and a soft drop shadow Frames a clip with a border (solid, double, glow or gradient), rounded corners, a drop shadow and soft inner shading, over the tracks behind it, a blurred copy or a color. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Border & Shadow . Control What it does Range (default) Picture size 1 makes picture plus border fill the frame; smaller insets it. 0.1 to 1 (0.85) Position X Offset, -1 left to 1 right (half-frame units). -1 to 1 (0) Position Y Offset, -1 up to 1 down. -1 to 1 (0) Corner radius Corner rounding, fraction of the shorter side. 0 to 0.5 (0.03) Border style Border look. None, Solid, Double line, Glow, Gradient (default: Solid) Border width Border width, fraction of frame height (glow spreads three times wider). 0 to 0.06 (0.008) Border color Color picker: click the swatch to choose the color. any color (default #FFFFFF) Second border color Color picker: click the swatch to choose the color. any color (default #3DDEA8) Border opacity Border opacity. 0 to 1 (1) Shadow opacity Drop shadow strength. 0 to 1 (0.6) Shadow distance Shadow offset, fraction of frame height. 0 to 0.1 (0.015) Shadow angle Direction the shadow falls in degrees (90 = down). -180 to 180 (120) Shadow softness Shadow blur, fraction of frame height. 0 to 0.15 (0.03) Shadow color Color picker: click the swatch to choose the color. any color (default #000000) Inner shading Darkens the picture toward its edges. 0 to 1 (0.25) Shading size How far the inner shading reaches. 0.005 to 0.3 (0.06) Background What shows around the framed picture. Tracks behind, Blurred copy, Solid color, Black (default: Tracks behind) Background color Color picker: click the swatch to choose the color. any color (default #1A1A1F) Try this: Framed clip over blurred background : Picture size 0.85, Border style Solid, Border width 0.008, Corner radius 0.03, Background Blurred copy, Shadow opacity 0.6. Mint glow frame : Picture size 1, Border style Glow, Border width 0.008, Border red 0.24, Border green 0.87, Border blue 0.66."
+        },
+        {
+          "id": "camera-shake",
+          "title": "Camera Shake",
+          "text": "Camera Shake: handheld drift, jitter or an earthquake rumble Handheld drift, nervous jitter or an earthquake rumble. Automate the amount to hit specific moments. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Camera Shake . It’s in Transform, but searching the library for motion , look , handheld or wobble finds it too. Control What it does Range (default) Amount Movement in frame widths (0.015 gentle, 0.05 violent). 0 to 0.1 (0.015) Rotation (deg) Rotation wobble in degrees. 0 to 10 (1) Speed Wobbles per second. 0.05 to 20 (1.5) Style Smooth handheld drift, nervous jitter, or a mix (earthquake). Handheld, Jitter, Earthquake (default: Handheld) Seed Changes the random pattern. 0 to 100 (1) Zoom to hide edges Zooms in slightly so moving edges stay hidden. off/on (on) Try this: Handheld feel : Amount 0.01, Rotation (deg) 0.6, Speed 1, Style Handheld. Impact hit : Style Earthquake, Amount 0.04. Keyframe Amount from 0.04 down to 0 over half a second."
+        },
+        {
+          "id": "corner-pin",
+          "title": "Corner Pin",
+          "text": "Corner Pin: drag the four corners on the panel’s frame pad Pins the four corners of this clip anywhere on screen, for putting a screen recording onto a monitor or a sign in the shot. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Corner Pin . Drag the four corner points on the panel’s frame pad until they sit on the corners of the screen or sign in your shot. Control What it does Range (default) Top left X Corner positions are fractions of the frame (0..1, may go off screen). -0.5 to 1.5 (0.15) Top left Y Same as the row above. -0.5 to 1.5 (0.15) Top right X Same as the row above. -0.5 to 1.5 (0.85) Top right Y Same as the row above. -0.5 to 1.5 (0.1) Bottom right X Same as the row above. -0.5 to 1.5 (0.8) Bottom right Y Same as the row above. -0.5 to 1.5 (0.9) Bottom left X Same as the row above. -0.5 to 1.5 (0.2) Bottom left Y Same as the row above. -0.5 to 1.5 (0.85) Opacity 0 invisible, 1 solid. 0 to 1 (1) Try this: Screen recording on a monitor in the shot : Top left X 0.31, Top left Y 0.22, Top right X 0.62, Top right Y 0.2, Bottom right X 0.63, Bottom right Y 0.55, Bottom left X 0.3, Bottom left Y 0.56. Put on the screen recording item, on a track in front of the camera shot; move the four corners onto the monitor. Tips: Drag the four corner points on the panel’s frame pad."
+        },
+        {
+          "id": "flip-mirror",
+          "title": "Flip & Mirror",
+          "text": "Flip & Mirror: flips, mirrored halves and a four-way kaleidoscope Flips the picture or mirrors one half onto the other, including a four-way kaleidoscope. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Flip & Mirror . Control What it does Range (default) Mode What to flip or mirror. Off, Flip horizontal, Flip vertical, Rotate 180, Mirror left half, Mirror right half, Mirror top half, Mirror bottom half, Kaleidoscope (default: Flip horizontal) Mirror line Moves the mirror line away from the center, -0.5..0.5. -0.5 to 0.5 (0) Try this: Kaleidoscope : Mode Kaleidoscope."
+        },
+        {
+          "id": "multicam-camera",
+          "title": "Multicam Camera",
+          "text": "Multicam Camera: marks each camera track with its number Marks a track as a camera for the Multicam Switcher and gives it its number. The Multicam action adds it to each camera track; keep it last in the track’s effects (put color matching before it). Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transform: Multicam Camera . You normally don’t add this yourself. The Multicam window puts one on each camera track during setup. It must stay last on the camera track, so put any color matching before it (the Multicam window moves it back to last when it opens). More in The multicam switcher . Control What it does Range (default) Camera number This track’s camera number in the Multicam Switcher (1-9). 1 to 9 (1) Try this: Camera 2 : Camera number 2."
+        },
+        {
+          "id": "multicam-clicks",
+          "title": "Multicam Clicks",
+          "text": "Multicam Clicks: click a camera in the video window to cut to it Lets you click a camera in the video window to cut to it while the Multicam Switcher shows switcher view. Lives in Monitoring FX (never in renders); the Larry Seyer Video Effects - Multicam action adds it while open and removes it when closed. Goes on: REAPER’s Monitoring FX, added and removed by the Multicam window. It never renders. Preset name: LS Transform: Multicam Clicks . This one isn’t in the panel’s library. It lives in REAPER’s Monitoring FX, so it never ends up in a render. The Multicam window adds it while the window is open and removes it when you close the window. Control What it does Range (default) Hover outline Outline the camera under the mouse. off/on (on)"
+        },
+        {
+          "id": "multicam-switcher",
+          "title": "Multicam Switcher",
+          "text": "Multicam Switcher: cut between up to nine cameras, each cut with its own transition Cuts between cameras like a live switcher. Goes on a Multicam track in front of the camera tracks; its Camera envelope is the cut list and each cut carries its own transition. Switcher view shows the program with every camera underneath and the live one outlined in red. Set it up and cut with the Larry Seyer Video Effects - Multicam action (number keys or clicks in the video window). Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transform: Multicam Switcher . The Multicam window adds this to a new Multicam track in front of your cameras. Its Camera envelope is your cut list. See The multicam switcher for setup, switching and editing cuts. Control What it does Range (default) Camera Camera on air. Its envelope holds the cuts: each point switches to that camera. A cut made in the Multicam window also carries its transition in the point’s value, just above the camera number (2.0288 is camera 2 with a 15-frame cross dissolve), so it moves with the point. 1 to 9 (1) View Program shows the edit (what renders). Switcher shows the program with all cameras underneath, for cutting; the Multicam action sets it back to Program when you close it. Program, Switcher (default: Program) Transition How the switch happens at Camera points with a whole-number value (typed by hand). Cuts made in the Multicam window carry their own transition. Cut, Cross dissolve, Dip to black, Dip to white, Additive dissolve, Blur dissolve, Luma dissolve, Push, Slide in, Slide out, Split open, Squeeze (default: Cut) Transition frames Length of the transition in frames (for whole-number Camera points). 1 to 120 (12) Direction Direction for Push, Slide, Split and Squeeze (for whole-number Camera points). Left, Right, Up, Down (default: Left) Smoothness How the transition speeds up and slows down. Linear, Smooth, Ease in, Ease out (default: Smooth) Motion blur Motion blur for Push and Slide. 0 to 1 (0.5) Source Camera tracks: each camera on its own track, marked with a Multicam Camera effect. Multiview: one recording with the cameras in a grid, on the track directly behind. Camera tracks, 2x2 multiview, 3x3 multiview (default: Camera tracks) Edge trim With a multiview recording: cuts this fraction off each cell’s edges to hide dividers. 0 to 0.05 (0.004) Camera names Show each camera’s track name in switcher view. off/on (on) Try this: Switcher view while cutting : View Switcher. 2x2 multiview recording : Source 2x2 multiview. Tips: Run the Larry Seyer Video Effects - Multicam action: select your camera tracks and click Set up, then play and press 1-9 or click a camera in the video window. Edit cuts on the Camera envelope: drag a point to move a cut with its transition. To change a cut’s camera or transition, use the Multicam window (stopped, a number changes the shot at the cursor); typing a whole number into a point makes it use the Transition controls. Transitions play and render in order; when you jump the play cursor into one, it shows as a straight cut."
+        },
+        {
+          "id": "multiview-camera-select",
+          "title": "Multiview Camera Select",
+          "text": "Multiview Camera Select: turn a four-camera multiview recording into a multicam edit Turns a multiview recording (four cameras in one frame) into a multicam edit: show one camera full screen, two side by side, or one inset over another. Put it on each item and pick the camera, then crossfade items for transitions. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Multiview Camera Select . Use this when the cameras were recorded into one picture as a grid. The other route is setting the Multicam Switcher’s Source to 2x2 multiview or 3x3 multiview (see The multicam switcher ). Control What it does Range (default) Camera Camera to show. 2x2: 1 top-left, 2 top-right, 3 bottom-left, 4 bottom-right. 0 shows the whole multiview. 0 to 9 (1) Multiview grid Layout of the multiview recording. 2x2 (4 cameras), 3x3 (9 cameras), Side by side (2), Stacked (2) Punch in Punch in on the chosen camera. 1 to 3 (1) Pan X With punch-in: which part of that camera shows, -1 left to 1 right. -1 to 1 (0) Pan Y -1 top to 1 bottom. -1 to 1 (0) Edge trim Cuts this fraction off each camera’s edges to hide multiview dividers. 0 to 0.05 (0.004) Sharpen Restores crispness when a quarter is enlarged (costs speed at 4K). 0 to 1 (0) Layout One camera, two side by side, or one inset over another. Single camera, Two-up, Picture-in-picture (default: Single camera) Second camera Second camera for Two-up and Picture-in-picture. 1 to 9 (2) Two-up split Where the two-up divides the frame. 0.2 to 0.8 (0.5) Gap Gap between two-up panels, fraction of frame width. 0 to 0.05 (0.006) Inset corner Corner for the inset camera. Top left, Top right, Bottom left, Bottom right (default: Bottom right) Inset size Inset width, fraction of frame width. 0.1 to 0.6 (0.32) Try this: Camera 2 full screen : Camera 2. Guitar close-up from camera 1 : Camera 1, Punch in 1.8, Pan X 0.4, Pan Y 0.3, Sharpen 0.4. Cameras 1 and 4 side by side : Layout Two-up, Camera 1, Second camera 4. Tips: Split the recording at every cut and set the camera on each item. Crossfade neighbouring items and put a Transition effect on the track for dissolves or pushes between cameras."
+        },
+        {
+          "id": "pan-zoom",
+          "title": "Pan & Zoom",
+          "text": "Pan & Zoom: a slow move across a photo or shot, with start and end framing Slow pan and zoom across a photo, screenshot or shot. Set the start and end framing; the move runs for the duration, counted from the item start (item FX) or from the start time (track FX). Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Pan & Zoom . On a still picture the panel makes the picture hold for the whole item, so the move runs once, smoothly, from the start of the item to the end. This effect was called something else before 1.0.4; projects that use the old preset name still load it. Control What it does Range (default) Start zoom Zoom at the start (1 = whole picture). 1 to 5 (1) Start X Start framing: -1 left edge, 1 right edge. -1 to 1 (0) Start Y Start framing: -1 top, 1 bottom. -1 to 1 (0) End zoom Zoom at the end. 1 to 5 (1.35) End X End framing, -1..1. -1 to 1 (0.3) End Y End framing, -1..1. -1 to 1 (-0.2) Duration (s) Length of the move in seconds; set it to the item length. 0.1 to 120 (6) Start time (s) Track FX only: project time in seconds when the move starts. On an item the move starts at the item start. 0 to 3600 (0) Easing How the move speeds up and slows down. Linear, Smooth, Ease in, Ease out (default: Smooth) Try this: Slow push in on a photo : Start zoom 1, End zoom 1.25, End X 0, End Y 0, Duration (s) 8. Put on the photo item; set Duration to the item length. Pan across a wide screenshot : Start zoom 1.4, Start X -1, Start Y 0, End zoom 1.4, End X 1, End Y 0, Duration (s) 6."
+        },
+        {
+          "id": "picture-in-picture-logo",
+          "title": "Picture-in-Picture & Logo",
+          "text": "Picture-in-Picture & Logo: corners, circles, borders and animated entrances Places this clip, screenshot or logo in a corner or anywhere on screen, with rounded or circular framing, border, shadow and an entrance animated by the item fade handles. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Picture-in-Picture & Logo . On a logo with a see-through background, the border follows the outline of the logo (holes included) instead of drawing a box around it. Ordinary video keeps a rectangular border. Control What it does Range (default) Corner Where the box sits on screen. Top left, Top, Top right, Left, Center, Right, Bottom left, Bottom, Bottom right (default: Bottom right) Size Box width as a fraction of frame width. 0.02 to 1 (0.3) Margin Gap from the frame edges, fraction of frame height. 0 to 0.3 (0.04) Nudge X Fine nudge in frame widths. -1 to 1 (0) Nudge Y Fine nudge in frame heights. -1 to 1 (0) Aspect Box shape. Source keeps the clip’s own shape; Circle shape always uses 1:1. Source, 16:9, 4:3, 1:1, 9:16, 4:5 (default: Source) Zoom inside Zoom into the clip inside the box. 1 to 4 (1) Pan inside X Which part of the clip shows when zoomed or cut to another shape: -1 left, 1 right. -1 to 1 (0) Pan inside Y -1 top, 1 bottom. -1 to 1 (0) Shape Rectangle, rounded rectangle or circle. Rectangle, Rounded, Circle (default: Rounded) Corner radius Rounding for the Rounded shape, fraction of the shorter side. 0 to 0.5 (0.12) Border width Border width, fraction of frame height (0 = none). 0 to 0.03 (0.003) Border color Color picker: click the swatch to choose the color. any color (default #FFFFFF) Shadow opacity Shadow strength; the shadow follows the shape and any PNG transparency. 0 to 1 (0.5) Shadow distance How far the shadow falls from the picture. 0 to 0.1 (0.008) Shadow angle Direction the shadow falls, in degrees. -180 to 180 (120) Shadow softness How soft the shadow’s edge is. 0 to 0.1 (0.02) Opacity 0 invisible, 1 solid. 0 to 1 (1) Use image transparency Keep PNG transparency (logos). Turn off to show the image’s transparent areas as black. off/on (on) Entrance Entrance animation. It plays during the item fade-in and runs backwards during the fade-out. None, Fade, Slide in, Pop, Zoom, Rise (default: Fade) Animate with Item fades: the item’s fade handles drive the animation. Manual: Manual amount does (0 hidden, 1 shown). Item fades, Manual (default: Item fades) Manual amount Used when Animate with is Manual: 0 hidden, 1 fully shown. Keyframe it for custom timing. 0 to 1 (1) Try this: Logo bug, bottom right : Corner Bottom right, Size 0.12, Shape Rectangle, Border width 0, Shadow opacity 0.4, Entrance Fade, Use image transparency 1. Put on the logo PNG item, on a track in front of the video. Give the item 0.5 s fades. Round webcam bubble : Corner Bottom left, Size 0.22, Shape Circle, Border width 0.004, Entrance Pop. Put on the webcam item; use Zoom inside and Pan to frame the face. Screenshot card sliding in : Corner Center, Size 0.6, Shape Rounded, Corner radius 0.04, Entrance Slide in. Tips: Use this instead of REAPER’s stock Image overlay preset. If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount."
+        },
+        {
+          "id": "reframe-letterbox",
+          "title": "Reframe & Letterbox",
+          "text": "Reframe & Letterbox: fit, fill or letterbox any shape of footage Fits or fills the frame from any source shape, with pan for choosing what stays in view. Use it for vertical short-form video from widescreen footage, blurred-background fills, and cinematic letterbox bars. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Reframe & Letterbox . This is the effect to use in a vertical or square project. REAPER fits a wide clip inside a tall frame with bars, so a 16:9 clip in a 1080x1920 project shows as a band across the middle. Add Reframe to the clip to fill the frame and choose which part shows. Control What it does Range (default) Mode Fill crops to cover the frame, Fit shows the whole picture, Stretch distorts to fill. Fill (crop), Fit (show all), Stretch Pan X With Fill: which part stays visible, -1 left to 1 right. -1 to 1 (0) Pan Y With Fill: -1 top to 1 bottom. -1 to 1 (0) Zoom Extra zoom on top of the fit. 0.25 to 4 (1) Fit background What fills the empty area in Fit mode. Black, Blurred copy, Solid color (default: Blurred copy) Background color Color picker: click the swatch to choose the color. any color (default #000000) Letterbox bars Cinematic bars drawn over the picture. None, 2.39:1 Cinemascope, 2:1, 1.85:1, 4:3, 1:1 (default: None) Bar opacity Bar darkness. 0 to 1 (1) Try this: Vertical Short from 16:9 footage : Mode Fill (crop), Pan X 0. Set the project video size to 1080x1920 first; keyframe Pan X to follow the action. Fit with blurred background : Mode Fit (show all), Fit background Blurred copy. Cinemascope bars : Mode Fill (crop), Letterbox bars 2.39:1 Cinemascope."
+        },
+        {
+          "id": "transform",
+          "title": "Transform",
+          "text": "Transform: position, scale, rotation, crop, border and shadow Position, scale, rotate, crop, round corners, border and drop shadow in one pass. Keyframe any control with envelopes. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Transform . Control What it does Range (default) Position X Horizontal offset in frame widths: 0 centered, 0.5 moves it half a frame right. -1.5 to 1.5 (0) Position Y Vertical offset in frame heights: positive moves down. -1.5 to 1.5 (0) Scale Size relative to the whole picture fitting the frame: 1 fits, 0.5 is half size. 0 to 5 (1) Stretch X Extra horizontal stretch (1 = none). 0.1 to 4 (1) Stretch Y Extra vertical stretch (1 = none). 0.1 to 4 (1) Rotation Rotation in degrees, clockwise. -720 to 720 (0) Anchor X Pivot for rotate and scale: -1 left edge, 0 center, 1 right edge of the picture. -1 to 1 (0) Anchor Y Pivot for rotate and scale: -1 top edge, 0 center, 1 bottom edge of the picture. -1 to 1 (0) Crop left Fraction of the picture cut off the left. Cropping does not re-center the picture. 0 to 0.95 (0) Crop right Fraction cut off the right. 0 to 0.95 (0) Crop top Fraction cut off the top. 0 to 0.95 (0) Crop bottom Fraction cut off the bottom. 0 to 0.95 (0) Opacity 0 invisible, 1 solid. 0 to 1 (1) Flip horizontal Mirror the picture left to right. off/on (off) Flip vertical Turn the picture upside down. off/on (off) Corner radius Corner rounding as a fraction of the shorter side; 0.5 makes a pill or circle. 0 to 0.5 (0) Border width Border width as a fraction of frame height (0.005 is a thin line at any resolution). 0 to 0.05 (0) Border color Color picker: click the swatch to choose the color. any color (default #FFFFFF) Shadow opacity Drop shadow strength (0 = off). 0 to 1 (0) Shadow distance Shadow offset, fraction of frame height. 0 to 0.1 (0.012) Shadow angle Direction the shadow falls in degrees: 90 straight down, 135 down-left, 45 down-right. -180 to 180 (135) Shadow softness Blur of the shadow edge, fraction of frame height. 0 to 0.1 (0.02) Background What shows around the picture when it is smaller than the frame. Tracks behind, Black, Blurred copy, Solid color (default: Tracks behind) Background color Color picker: click the swatch to choose the color. any color (default #000000) Try this: Picture-in-picture, top right : Scale 0.35, Position X 0.3, Position Y -0.28, Corner radius 0.06, Border width 0.004, Shadow opacity 0.6. Put on the inset clip’s item, on a track in front of the main video. Tilted card : Scale 0.6, Rotation -6, Corner radius 0.05, Border width 0.006, Shadow opacity 0.7. Animated zoom-out : Scale 1.5. Keyframe Scale at 1.5 at the item start and 1 two seconds later. Tips: On an item it changes only that clip; on a track it changes everything on the track. For moves, keyframe Position, Scale and Rotation; the keyframes are ordinary REAPER envelopes."
+        },
+        {
+          "id": "zoom-to-region",
+          "title": "Zoom to Region",
+          "text": "Zoom to Region: zoom into any part of a screen recording Smoothly zooms into a chosen rectangle, ideal for showing a control in a screen recording. Drag the item fade-in and fade-out to set how long the zoom in and out take, or automate the amount. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Transform: Zoom to Region . Draw the area to zoom into on the frame pad. The zoom in and out follow the item fades unless you set Animate with to Manual . Control What it does Range (default) Region left Left edge of the zoom region, fraction of the picture width. 0 to 1 (0.3) Region top Top edge, fraction of picture height. 0 to 1 (0.3) Region width Region width, fraction of picture width. 0.02 to 1 (0.4) Region height Region height, fraction of picture height. 0.02 to 1 (0.4) Animate with Item fades: zooms in over the fade-in and out over the fade-out. Manual: Manual amount controls it. Item fades, Manual (default: Item fades) Manual amount Manual mode: 0 whole picture, 1 zoomed into the region. 0 to 1 (1) Easing How the zoom speeds up and slows down. Linear, Smooth, Ease in, Ease out (default: Smooth) Show region outline Draws the region outline while you set it up. Turn it off before rendering. off/on (off) Try this: Zoom into a control : Region left 0.05, Region top 0.1, Region width 0.3, Region height 0.2, Animate with Item fades. Split the screen recording so one item covers the zoom; its fade-in is the zoom-in time, its fade-out the zoom-out time. Tips: The region is grown to the frame shape so the picture never stretches. If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount. The region grows around its center to the frame shape. A tall strip (such as the whole right half) grows back to the full frame and does not zoom; for 2x on the right half use left 0.5, top 0.25, width 0.5, height 0.5."
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "Color: grading and looks",
+      "url": "color.html",
+      "number": 6,
+      "summary": "Color wheels, curves, hue curves, isolating one color, one-knob looks and vignettes.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Color: grading and looks",
+          "text": "This is the group I use on almost every video. Color Grade is the main tool: lift, gamma, gain and offset wheels plus the usual temperature, tint, contrast and saturation controls. Curves and Hue Curves give you curve editors right in the panel, Isolate Color keeps one color and drains the rest, Looks gives you a finished look from one menu, and Vignette pulls the eye toward the middle. All six can go on an item (just that clip) or a track (everything on it). A grade on a track is a quick way to match a whole camera. Keep grades subtle. Small moves on the wheels go a long way, and the before/after split in Color Grade is the honest way to check what you’ve done. In this chapter: Color Grade , Curves , Hue Curves , Isolate Color , Looks , Vignette"
+        },
+        {
+          "id": "color-grade",
+          "title": "Color Grade",
+          "text": "Color Grade: lift, gamma, gain and offset wheels with a before/after split Color Grade: before and after Primary color grading: lift, gamma, gain and offset wheels, temperature and tint, contrast with pivot, saturation, vibrance, exposure, shadows and highlights, with a before/after split. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Color: Color Grade . The wheels are drawn right in the panel. Drag the dot to push a color into the shadows, midtones or highlights. Hold Shift for finer moves, and double-click a wheel to center it. The slider under each wheel is its master. The before/after split compares only this effect’s input and output, so other effects on the clip show on both halves. Turn the split off before you render. Control What it does Range (default) Lift Lift wheel: color of the shadows. The wheel’s red, green and blue values are offsets; pushing toward one color raises it and lowers the others. -0.5 to 0.5 each Lift master Raises (positive) or lowers the black level. -0.5 to 0.5 (0) Gamma Gamma wheel: color of the midtones. -1 to 1 each Gamma master Brightens (positive) or darkens the midtones. -1 to 1 (0) Gain Gain wheel: color of the highlights. -0.5 to 0.5 each Gain master Overall brightness multiplier (1 = unchanged). 0 to 2 (1) Offset Offset wheel: shifts all tones equally. -0.2 to 0.2 each Offset master Shifts everything brighter or darker. -0.2 to 0.2 (0) Contrast 1 unchanged; above 1 more contrast. 0 to 2 (1) Pivot Tone that contrast pivots around (0.435 is video mid-gray). 0 to 1 (0.435) Saturation Saturation; 0 is black and white. 0 to 2 (1) Vibrance Boosts muted colors more than strong ones, protecting skin tones. -1 to 1 (0) Temperature Negative cooler (blue), positive warmer (orange). -1 to 1 (0) Tint Negative green, positive magenta. -1 to 1 (0) Hue rotate Rotates every color around the color wheel, in degrees. -180 to 180 (0) Exposure (stops) Brightness in photographic stops. -3 to 3 (0) Shadows Lifts (positive) or deepens dark areas only. -1 to 1 (0) Highlights Recovers (negative) or boosts bright areas. -1 to 1 (0) Mix Blend with the original (1 = full effect). 0 to 1 (1) Before/after split Shows this effect’s input on the left half for comparison (looks and effects before or after Color Grade show on both halves). Turn off before rendering. off/on (off) Try this: Warm stage look : Temperature 0.25, Saturation 1.1, Contrast 1.1. Teal shadows, warm highlights : Lift red -0.02, Lift blue 0.04, Gain red 0.06, Gain blue -0.05, Contrast 1.1. Rescue a dark recording : Exposure (stops) 0.5, Shadows 0.3. Tips: Temperature, tint, contrast, exposure and the wheels are very fast. Hue rotate and vibrance are slower at 4K. Subtle: temperature 0.1-0.2, saturation 1.05-1.15. Strong: temperature 0.4, saturation 1.3."
+        },
+        {
+          "id": "curves",
+          "title": "Curves",
+          "text": "Curves: master and red, green and blue curve editors Curves: before and after Custom curves: a master curve plus red, green and blue curves, each with seven points you drag in the panel. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Color: Curves . The panel shows a curve editor with Master, Red, Green and Blue tabs and seven points on each curve. Drag a point up or down, and double-click a point to reset it. Control What it does Range (default) Master Each curve has seven points at input 0%, 17%, 33%, 50%, 67%, 83%, 100%; a point’s value is the output (0..1). Equal values mean no change. 0 to 1 each Red The red curve, seven points as above. 0 to 1 each Green The green curve, seven points as above. 0 to 1 each Blue The blue curve, seven points as above. 0 to 1 each Mix Blend with the original. 0 to 1 (1) Try this: Gentle S-curve : Master 17% 0.12, Master 33% 0.29, Master 67% 0.71, Master 83% 0.88. Faded blacks : Master 0% 0.08. Warmer highlights : Red 83% 0.86, Red 100% 1, Blue 83% 0.8, Blue 100% 0.95. Tips: The channel curves (red, green, blue) are applied first, then the master curve."
+        },
+        {
+          "id": "hue-curves",
+          "title": "Hue Curves",
+          "text": "Hue Curves: change hue, saturation and brightness by color Hue Curves: before and after Hue curves: shift the hue, saturation or brightness of each color range separately, plus saturation by brightness. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Color: Hue Curves . The panel shows a hue curve editor with Hue vs Hue shift, Hue vs Saturation and Hue vs Brightness tabs, six points each. Drag points up or down to change one color range at a time, and double-click a point to reset it. Control What it does Range (default) Hue vs Hue shift Hue shift in degrees for each color range: index 0 red, 1 yellow, 2 green, 3 cyan, 4 blue, 5 magenta. -60 to 60 each Hue vs Saturation Saturation multiplier per color range (same order; 1 unchanged). 0 to 2 each Hue vs Brightness Brightness offset per color range (same order). -0.3 to 0.3 each Shadow saturation Saturation of dark areas. 0 to 2 (1) Midtone saturation Saturation of midtones. 0 to 2 (1) Highlight saturation Saturation of bright areas. 0 to 2 (1) Mix Blend with the original. 0 to 1 (1) Try this: Calm down greens : Green saturation 0.4. Push oranges toward red : Yellow hue shift -10. Desaturate the shadows : Shadow saturation 0.4."
+        },
+        {
+          "id": "isolate-color",
+          "title": "Isolate Color",
+          "text": "Isolate Color: keep one color and turn the rest black and white Isolate Color: before and after Picks one color range and changes it on its own, or keeps it while the rest of the picture goes black and white for a color-pop look. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Color: Isolate Color . Control What it does Range (default) Hue Color to select in degrees: 0 red, 30 orange, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. 0 to 360 (0) Hue width How wide a range of hues counts as selected. 2 to 180 (30) Softness Softness of the selection edge in degrees. 0 to 90 (20) Min saturation Ignore pale colors below this saturation. 0 to 1 (0.2) Min brightness Ignore pixels darker than this. 0 to 1 (0) Max brightness Ignore pixels brighter than this. 0 to 1 (1) Inside hue shift Hue shift for the selected color. -180 to 180 (0) Inside saturation Saturation of the selected color. 0 to 2 (1.2) Inside brightness Brightness change for the selected color. -0.5 to 0.5 (0) Outside saturation Saturation of everything else: 0 makes it black and white (color pop). 0 to 2 (0) Outside brightness Brightness change for everything else. -0.5 to 0.5 (0) Invert selection Swap selected and unselected. off/on (off) Show selection Shows the selection in white. Turn off before rendering. off/on (off) Mix Blend with the original. 0 to 1 (1) Try this: Color pop: keep only reds : Hue 0, Hue width 30, Outside saturation 0. Turn a red guitar blue : Hue 0, Hue width 40, Inside hue shift -120, Outside saturation 1. Tips: Turn on Show selection while adjusting Hue, Hue width and Min saturation."
+        },
+        {
+          "id": "looks",
+          "title": "Looks",
+          "text": "Looks: twelve one-knob looks, from black and white to duotone Looks: before and after One-knob film and music-video looks: black and white, sepia, teal and orange, warm film, cool night, bleach bypass, faded vintage, cross process, punch, golden hour, noir and duotone. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Color: Looks . Control What it does Range (default) Look The look. Black & White, Sepia, Teal & Orange, Warm Film, Cool Night, Bleach Bypass, Faded Vintage, Cross Process, Punch, Golden Hour, Noir, Duotone (default: Teal & Orange) Amount Blend with the original. 0 to 1 (1) Contrast Contrast multiplier for the look. 0 to 2 (1) B&W red weight Black and white mix: how much red contributes (used by Black & White, Sepia and Noir). -1 to 2 (0.3) B&W green weight How much green contributes. -1 to 2 (0.59) B&W blue weight How much blue contributes. -1 to 2 (0.11) Duotone shadows Color picker: click the swatch to choose the color. any color (default #14124C) Duotone highlights Color picker: click the swatch to choose the color. any color (default #FFC773) Try this: Teal and orange : Look Teal & Orange. Black and white : Look Black & White. Duotone in brand colors : Look Duotone, Duotone shadow red 0.05, Duotone shadow green 0.1, Duotone shadow blue 0.12, Duotone highlight red 0.24, Duotone highlight green 0.87, Duotone highlight blue 0.66."
+        },
+        {
+          "id": "vignette",
+          "title": "Vignette",
+          "text": "Vignette: darken or tint the edges to pull the eye in Vignette: before and after Darkens (or tints) the edges of the frame to pull the eye to the center, with adjustable size, softness, shape and center. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Color: Vignette . Control What it does Range (default) Amount Strength at the edges. 0 to 1 (0.5) Size Where the darkening is complete; 1 reaches the edges. 0.1 to 2 (1) Softness Width of the transition. 0.01 to 1 (0.7) Roundness 0 follows the frame shape, 1 is circular. 0 to 1 (0.5) Center X Center, -1 left to 1 right. -1 to 1 (0) Center Y Center, -1 top to 1 bottom. -1 to 1 (0) Color Color picker: click the swatch to choose the color. any color (default #000000) Try this: Subtle : Amount 0.35. White dreamy edges : Color red 1, Color green 1, Color blue 1, Amount 0.5."
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look: film, glow, glitch and motion",
+      "url": "look.html",
+      "number": 7,
+      "summary": "Film and retro looks, glow, glitch, sharpening, echo trails, beat-synced pulses and motion blur.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Look: film, glow, glitch and motion",
+          "text": "These effects change the character of the picture: film grain, an old-TV look, glow, glitches, sharpening, echo trails, a pulse in time with the music and motion blur. They all go on an item or a track. Most of them have an amount or mix control, so you can take them from a hint to a lot. They’re also good candidates for keyframes: a Glitch that only fires on a hit, or a Beat Pulse that comes in at the chorus. In this chapter: Beat Pulse , Echo Trails , Film Look , Glitch , Glow & Bloom , Sharpen & Soften , VHS & Retro TV , Zoom & Motion Blur"
+        },
+        {
+          "id": "beat-pulse",
+          "title": "Beat Pulse",
+          "text": "Beat Pulse: zoom kicks, flashes and color split in time with the music Punches the picture in time with the music using the project tempo: zoom kicks, light flashes, color split and shake on every beat, half beat or bar. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Beat Pulse . Control What it does Range (default) Pulse on How often it pulses, using the project tempo. Every bar, Every 2 beats, Every beat, Every 1/2 beat, Every 1/4 beat (default: Every beat) Decay How fast each pulse fades, as a fraction of the interval. 0.02 to 1 (0.35) Offset (beats) Moves pulses earlier or later, in beats. -0.5 to 0.5 (0) Zoom kick Zoom kick size. 0 to 0.3 (0.05) Flash Light flash strength. 0 to 1 (0.25) Color split Color split on the hit. 0 to 1 (0) Shake Shake on the hit. 0 to 1 (0) Flash color Color picker: click the swatch to choose the color. any color (default #FFFFFF) Try this: Kick on every beat : Pulse on Every beat, Zoom kick 0.05, Flash 0.2. Bar accents : Pulse on Every bar, Zoom kick 0.1, Flash 0.5, Color split 0.5. Tips: Uses the project tempo and time signature: set them to match the song."
+        },
+        {
+          "id": "echo-trails",
+          "title": "Echo Trails",
+          "text": "Echo Trails: dreamy echoes and spinning trails Moving subjects leave fading echoes behind them, with optional zoom or spin drift for psychedelic tunnels. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Echo Trails . Echo Trails starts fresh after you jump the play cursor, so you won’t see a ghost of where you were before. Control What it does Range (default) Trail length Trail length (0 none, 0.95 very long). 0 to 0.98 (0.8) Mode Blend smears every moving part; Additive glow keeps only the trails that are brighter than the picture, adding light where they cross. Blend, Additive glow (default: Blend) Zoom drift Trails zoom in or out over time. -0.05 to 0.05 (0) Spin drift Trails rotate over time, degrees per frame. -5 to 5 (0) Try this: Dreamy echoes : Trail length 0.85. Psychedelic tunnel : Trail length 0.9, Mode Additive glow, Zoom drift 0.01, Spin drift 1."
+        },
+        {
+          "id": "film-look",
+          "title": "Film Look",
+          "text": "Film Look: grain, weave, flicker, dust and widescreen bars Film Look: before and after Film grain, gate weave, flicker, dust and scratches, faded blacks, warmth, vignette and optional widescreen bars. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Film Look . Control What it does Range (default) Grain Grain strength. 0 to 1 (0.25) Grain size Grain size in pixels at 1080p. 1 to 4 (1.5) Gate weave Frame wobble like a film projector. 0 to 1 (0.3) Flicker Brightness flicker. 0 to 1 (0.2) Dust & scratches Dust specks and occasional scratches. 0 to 1 (0.3) Faded blacks Lifts black to this level. 0 to 0.4 (0.08) Warmth Negative cooler, positive warmer. -1 to 1 (0.2) Vignette Edge darkening. 0 to 1 (0.35) Bars Widescreen bars. None, 2.39:1, 1.85:1 (default: None) Try this: Vintage film : Grain 0.35, Dust & scratches 0.5, Faded blacks 0.12, Warmth 0.4. Clean cinematic : Grain 0.15, Gate weave 0, Flicker 0, Dust & scratches 0, Bars 2.39:1."
+        },
+        {
+          "id": "glitch",
+          "title": "Glitch",
+          "text": "Glitch: sliced, blocky, color-split digital glitches Glitch: before and after Digital breakup: torn slices, displaced blocks and color splitting. Automate the amount for hits, or lock bursts to the beat. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Glitch . The default Amount is 0.75, which is clearly visible. Turn it down for something subtler, or keyframe it so it only hits on certain beats. Control What it does Range (default) Amount Overall strength; keyframe it for hits. 0 to 1 (0.75) Slice tearing Torn horizontal slices. 0 to 1 (0.6) Block displacement Displaced rectangles. 0 to 1 (0.5) Color split Color channel splitting. 0 to 1 (0.6) Changes per second How often the glitch pattern changes per second. 1 to 30 (12) Burst on each beat Bursts on every beat of the project tempo. off/on (off) Seed Changes the random pattern. 0 to 100 (1) Try this: Glitch on the beat : Amount 0.7, Burst on each beat 1. Set the project tempo to the song first."
+        },
+        {
+          "id": "glow-bloom",
+          "title": "Glow & Bloom",
+          "text": "Glow & Bloom: stage-light bloom or a soft mist filter Glow & Bloom: before and after Bright parts bloom into a soft glow, or the whole image gets a dreamy diffusion like a mist filter. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Glow & Bloom . Control What it does Range (default) Mode Bloom glows only bright areas; Soft diffusion blends a soft copy over everything (mist filter). Bloom, Soft diffusion (default: Bloom) Intensity Glow strength. 0 to 2 (0.6) Threshold Bloom: only parts brighter than this glow. 0 to 1 (0.65) Size Glow size. 0 to 1 (0.5) Tint Color picker: click the swatch to choose the color. any color (default #FFFFFF) Try this: Stage light bloom : Mode Bloom, Intensity 0.8, Threshold 0.6. Mist filter : Mode Soft diffusion, Intensity 0.6."
+        },
+        {
+          "id": "sharpen-soften",
+          "title": "Sharpen & Soften",
+          "text": "Sharpen & Soften: crisp up footage or soften it Sharpen & Soften: before and after Crisps up soft or upscaled footage, or softens it for a gentler, diffused look. Positive amounts sharpen, negative amounts soften. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Sharpen & Soften . Control What it does Range (default) Amount Positive sharpens, negative softens. -1 to 2 (0.5) Radius Size of the detail affected (1 fine to 4 coarse). 1 to 4 (1) Threshold Ignores differences below this so noise is not sharpened. 0 to 0.2 (0.02) Try this: Crisp up upscaled footage : Amount 0.8, Radius 1. Soft dreamy : Amount -0.6, Radius 3."
+        },
+        {
+          "id": "vhs-retro-tv",
+          "title": "VHS & Retro TV",
+          "text": "VHS & Retro TV: color bleed, scan lines, tracking noise and a play label VHS & Retro TV: before and after Worn videotape: color bleed, soft picture, scanlines, noise, rolling tracking glitches and an optional PLAY label. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: VHS & Retro TV . Control What it does Range (default) Color bleed Color fringing. 0 to 1 (0.5) Softness Horizontal smear like tape. 0 to 1 (0.5) Scanlines Scanline darkness. 0 to 1 (0.3) Noise Noise. 0 to 1 (0.25) Tracking Rolling tracking glitch band. 0 to 1 (0.4) Washed out Washed-out color. 0 to 1 (0.25) PLAY label Shows a PLAY label in the corner. off/on (on) Try this: Home video flashback : Color bleed 0.6, Tracking 0.5, PLAY label 1."
+        },
+        {
+          "id": "zoom-motion-blur",
+          "title": "Zoom & Motion Blur",
+          "text": "Zoom & Motion Blur: zoom bursts and directional blur Zoom & Motion Blur: before and after Radial zoom blur bursting from a point, or directional blur that streaks the picture at any angle. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Look: Zoom & Motion Blur . Control What it does Range (default) Mode Zoom blurs outward from a point; Directional streaks along an angle. Zoom, Directional (default: Zoom) Amount Blur strength. 0 to 1 (0.3) Center X Zoom center, -1 left to 1 right. -1 to 1 (0) Center Y Zoom center, -1 top to 1 bottom. -1 to 1 (0) Angle Directional angle in degrees. -180 to 180 (0) Quality More samples look smoother but are slower. 4 to 32 (16) Try this: Burst from center : Mode Zoom, Amount 0.5."
+        }
+      ]
+    },
+    {
+      "id": "transitions",
+      "title": "Transitions on crossfades",
+      "url": "transitions.html",
+      "number": 8,
+      "summary": "How transitions work on a track's crossfades, and the five transition effects.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Transitions on crossfades",
+          "text": "Transitions in this pack don’t sit between two clips. You put a transition effect on a track , and from then on every crossfade between items on that track becomes that transition , lasting exactly as long as the crossfade. Make the overlap longer and the transition gets longer. Here’s the whole routine: Put the two clips on the same track and slide the second one so it overlaps the first. Make sure the overlap is a crossfade (the first item fades out while the second fades in across the overlap). Select the track (or an item on it) and click a transition in the library. With an item selected, the panel puts the transition on that item’s track and tells you so. Play across the crossfade. Because the transition belongs to the track, one effect covers every cut on it. If you want a different transition at one spot, put those clips on another track with its own transition. Each transition has a Source setting. Item crossfades (the default) runs it on every crossfade on the track. Manual blends this track into the next track behind it instead, using Manual progress : 0 shows this track and 1 shows the track behind, so you keyframe it from 0 to 1 over the time you want the transition to take. Reverse plays it the other way. The Multicam Switcher has its own set of transitions for camera switches; those are covered in The multicam switcher . In this chapter: Dissolve & Dip , Flash, Glitch & Light Leak , Push & Slide , Shape Wipe , Zoom & Spin"
+        },
+        {
+          "id": "dissolve-dip",
+          "title": "Dissolve & Dip",
+          "text": "Dissolve & Dip: cross dissolves, dips, blur and luma dissolves Put on a track: every crossfade between items on that track becomes this transition, lasting as long as the crossfade. Cross dissolve, dip to black, white or a color, additive, blur and luma dissolves. Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transition: Dissolve & Dip . Control What it does Range (default) Style Kind of dissolve. Cross dissolve, Dip to black, Dip to white, Dip to color, Additive dissolve, Blur dissolve, Luma dissolve (default: Cross dissolve) Smoothness How the transition speeds up and slows down. Linear, Smooth, Ease in, Ease out (default: Smooth) Dip color Color picker: click the swatch to choose the color. any color (default #3399E6) Source Item crossfades: runs on every crossfade between items on this track. Manual: blends this track into the next track behind it using Manual progress. Item crossfades, Manual (this track to the one behind) Manual progress Manual mode: 0 shows this track, 1 the track behind. Keyframe 0 to 1 over the transition. 0 to 1 (0) Reverse Swap outgoing and incoming (use if a direction comes out backwards). off/on (off) Try this: Cross dissolve : Style Cross dissolve. Dip to black : Style Dip to black. Tips: Put this on the track. Overlap two items on that track (a crossfade); the transition lasts as long as the overlap. One instance handles every crossfade on the track. Use separate tracks for different transition styles."
+        },
+        {
+          "id": "flash-glitch-light-leak",
+          "title": "Flash, Glitch & Light Leak",
+          "text": "Flash, Glitch & Light Leak: flash, glitch, light leak and film burn transitions Put on a track: crossfades cut through a white flash, a digital glitch, a warm light leak or a film burn. Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transition: Flash, Glitch & Light Leak . Control What it does Range (default) Style Flash cuts through white; Glitch cuts with digital breakup; Light leak and Film burn add warm light. Flash, Glitch, Light leak, Film burn (default: Flash) Strength Strength of the flash or light. 0 to 1 (0.8) Light color Color picker: click the swatch to choose the color. any color (default #FF9E40) Source Item crossfades: runs on every crossfade between items on this track. Manual: blends this track into the next track behind it using Manual progress. Item crossfades, Manual (this track to the one behind) Manual progress Manual mode: 0 shows this track, 1 the track behind. Keyframe 0 to 1 over the transition. 0 to 1 (0) Reverse Swap outgoing and incoming (use if a direction comes out backwards). off/on (off) Try this: White flash : Style Flash. Light leak : Style Light leak. Tips: Put this on the track. Overlap two items on that track (a crossfade); the transition lasts as long as the overlap. One instance handles every crossfade on the track. Use separate tracks for different transition styles."
+        },
+        {
+          "id": "push-slide",
+          "title": "Push & Slide",
+          "text": "Push & Slide: push, slide, split and squeeze in any direction Put on a track: crossfades become a push, slide, reveal, split or squeeze in any direction, with optional motion blur. Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transition: Push & Slide . Control What it does Range (default) Style Push moves both shots; Slide in covers; Slide out uncovers; Split opens like doors; Squeeze compresses. Push, Slide in, Slide out, Split open, Squeeze (default: Push) Direction Direction the pictures move; the new shot enters from the opposite side (Left: it comes in from the right). Left, Right, Up, Down (default: Left) Motion blur Motion blur during the move. 0 to 1 (0.5) Smoothness How the transition speeds up and slows down. Linear, Smooth, Ease in, Ease out (default: Smooth) Source Item crossfades: runs on every crossfade between items on this track. Manual: blends this track into the next track behind it using Manual progress. Item crossfades, Manual (this track to the one behind) Manual progress Manual mode: 0 shows this track, 1 the track behind. Keyframe 0 to 1 over the transition. 0 to 1 (0) Reverse Swap outgoing and incoming (use if a direction comes out backwards). off/on (off) Try this: Push left : Style Push, Direction Left. Slide up : Style Slide in, Direction Up. Tips: Put this on the track. Overlap two items on that track (a crossfade); the transition lasts as long as the overlap. One instance handles every crossfade on the track. Use separate tracks for different transition styles."
+        },
+        {
+          "id": "shape-wipe",
+          "title": "Shape Wipe",
+          "text": "Shape Wipe: circle, box, diamond, clock, barn doors, angled and blinds wipes Put on a track: crossfades reveal the next shot through a growing circle, box, diamond, clock sweep, barn doors, angled wipe or blinds, with soft edges and an optional glowing border. Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transition: Shape Wipe . Drag the wipe’s center point on the panel’s frame pad for circle, box and diamond wipes. Control What it does Range (default) Shape Shape of the reveal. Circle, Box, Diamond, Clock, Barn doors (vertical), Barn doors (horizontal), Angled wipe, Blinds Softness Edge softness. 0.002 to 0.5 (0.08) Center X Center, -1 left to 1 right. -1 to 1 (0) Center Y Center, -1 top to 1 bottom. -1 to 1 (0) Angle Angle for Angled wipe and Blinds, degrees. -180 to 180 (0) Blinds count Number of blinds. 2 to 40 (8) Border Glowing edge width (0 = none). 0 to 0.05 (0) Border color Color picker: click the swatch to choose the color. any color (default #FFD980) Shrink instead of grow Shrink from the edges instead of growing from the center. off/on (off) Source Item crossfades: runs on every crossfade between items on this track. Manual: blends this track into the next track behind it using Manual progress. Item crossfades, Manual (this track to the one behind) Manual progress Manual mode: 0 shows this track, 1 the track behind. Keyframe 0 to 1 over the transition. 0 to 1 (0) Reverse Swap outgoing and incoming (use if a direction comes out backwards). off/on (off) Try this: Iris open : Shape Circle, Softness 0.05. Clock wipe : Shape Clock. Angled wipe with glowing edge : Shape Angled wipe, Angle 30, Border 0.01. Tips: Put this on the track. Overlap two items on that track (a crossfade); the transition lasts as long as the overlap. One instance handles every crossfade on the track. Use separate tracks for different transition styles."
+        },
+        {
+          "id": "zoom-spin",
+          "title": "Zoom & Spin",
+          "text": "Zoom & Spin: punchy zoom and spin transitions Put on a track: crossfades punch through with a zoom in, zoom out or spinning zoom, blurred at the peak for speed. Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Transition: Zoom & Spin . Control What it does Range (default) Style Zoom in through, zoom out, or spinning zoom. Zoom in, Zoom out, Spin (default: Zoom in) Strength How far it zooms. 0 to 1 (0.6) Zoom blur Zoom blur at the peak. 0 to 1 (0.6) Source Item crossfades: runs on every crossfade between items on this track. Manual: blends this track into the next track behind it using Manual progress. Item crossfades, Manual (this track to the one behind) Manual progress Manual mode: 0 shows this track, 1 the track behind. Keyframe 0 to 1 over the transition. 0 to 1 (0) Reverse Swap outgoing and incoming (use if a direction comes out backwards). off/on (off) Try this: Punchy zoom-in : Style Zoom in, Strength 0.6. Tips: Put this on the track. Overlap two items on that track (a crossfade); the transition lasts as long as the overlap. One instance handles every crossfade on the track. Use separate tracks for different transition styles."
+        }
+      ]
+    },
+    {
+      "id": "titles",
+      "title": "Titles, lower thirds and credits",
+      "url": "titles.html",
+      "number": 9,
+      "summary": "Title cards, lower thirds and rolling credits that take their text from the item name.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Titles, lower thirds and credits",
+          "text": "Titles were the reason I started this pack. All three title effects take their text from the item name . Type | where you want a new line, so Jane Doe | Director gives you a name and a role underneath. For Lower Third and Title & Subtitle, the item’s fade-in and fade-out set how long the title takes to animate on and off. Scrolling Credits rolls over its own Duration instead. The quickest way to make one is the + Lower third or + Title button at the top of the panel. It makes a transparent title item 5 seconds long at the edit cursor (or over the time selection, if you have one), with half-second fades, on a track named Titles . It uses the first Titles track that has nothing at that time and only adds a new one, in front of everything, when they’re all busy. The new item is selected, and the panel shows a text box where you type the title. The Video window catches up about a third of a second after you stop typing. If you pick a title effect from the library while no item is selected, the panel makes the same kind of title item for you. With an item selected, it goes on that item. The Font menus name styles rather than fonts (Clean sans, Modern sans, Geometric sans, Serif, Humanist sans, Mono, Heavy display). Each style uses a font that comes with your computer’s operating system, picked when the panel installs the presets on that computer. In this chapter: Lower Third , Scrolling Credits , Title & Subtitle"
+        },
+        {
+          "id": "lower-third",
+          "title": "Lower Third",
+          "text": "Lower Third: name and title from the item name, animated by the item fades Name and subtitle bar for the lower part of the screen. Name the item \"Name | Subtitle\". Drag the item fade-in and fade-out to set how long it animates on and off. Goes on: an item. If no item is selected when you pick it, the panel makes a title item for it. Preset name: LS Title: Lower Third . Text: from the item name, in the form Name | Subtitle . Use | to start a new line. The quickest way to make one is the + Lower third button, which starts with the text Your Name | Subtitle . Control What it does Range (default) Style Look of the bar. Bar with accent, Pill, Minimal line, Accent block (default: Bar with accent) Align Left, center or right. Left, Center, Right (default: Left) Side margin Distance from the side, fraction of frame width. 0 to 0.4 (0.06) Height on screen Vertical center of the bar, fraction of frame height (0.8 is low on screen). 0 to 1 (0.8) Text size Name text height, fraction of frame height. 0.015 to 0.15 (0.05) Subtitle size Subtitle size relative to the name. 0.3 to 1 (0.6) Bar Color picker: click the swatch to choose the color. any color (default #12141A) Bar opacity Bar opacity. 0 to 1 (0.85) Accent Color picker: click the swatch to choose the color. any color (default #3DDEA8) Text Color picker: click the swatch to choose the color. any color (default #FFFFFF) Font Lettering style. Each style uses a font that comes with your computer. Clean sans, Modern sans, Geometric sans, Serif, Humanist sans, Mono, Heavy display (default: Clean sans) Bold name Bold name. off/on (on) Animation Animation; plays over the item fade-in and reverses over the fade-out. Slide, Wipe, Fade, Pop (default: Slide) Animate with Item fades or Manual amount. Item fades, Manual (default: Item fades) Manual amount Manual mode: 0 hidden, 1 shown. 0 to 1 (1) Try this: Guest name : Style Bar with accent, Align Left. Item name: \"Jane Doe | Director\". Item fades 0.5 s. Centered pill : Style Pill, Align Center, Font Modern sans. Tips: Use the panel’s + Lower third button, or put it on a transparent title item. The text is the item name; | starts the subtitle. If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount."
+        },
+        {
+          "id": "scrolling-credits",
+          "title": "Scrolling Credits",
+          "text": "Scrolling Credits: end credits that roll up or crawl across Rolling end credits or a sideways news-style crawl. Name the item with lines separated by \"|\"; a line like \"Camera: Sam Taylor\" becomes two columns. Set the duration to the item length. Goes on: an item. If no item is selected when you pick it, the panel makes a title item for it. Preset name: LS Title: Scrolling Credits . Text: from the item name, in the form Line one | Role: Name | ... . Use | to start a new line. Each line of the item name is one line of credits; use | between lines. Set Duration to the length of the item so the roll fills it. Title items made with 1.1.8 hold the picture for the whole item, so the roll no longer starts over every 5 seconds. Control What it does Range (default) Mode Roll up the screen, or crawl sideways along the bottom. Roll up, Crawl left (default: Roll up) Duration (s) Seconds for the whole roll; set it to the item length. 1 to 600 (10) Text size Text height, fraction of frame height. 0.015 to 0.15 (0.045) Line spacing Line spacing. 1 to 3 (1.6) Font Lettering style. Each style uses a font that comes with your computer. Clean sans, Modern sans, Geometric sans, Serif, Humanist sans, Mono, Heavy display (default: Modern sans) Text Color picker: click the swatch to choose the color. any color (default #FFFFFF) Role text Color picker: click the swatch to choose the color. any color (default #B2B2B2) Backdrop Darkening or color behind the text. None, Dim picture, Solid color (default: Dim picture) Backdrop color Color picker: click the swatch to choose the color. any color (default #000000) Backdrop opacity Backdrop opacity. 0 to 1 (0.6) Try this: End credits : Mode Roll up, Duration (s) 12. Item name: \"Our Show | Director: Jane Doe | Camera: Sam Taylor | Thanks for watching\". Tips: Separate lines with |. A line with a colon, like \"Director: Jane Doe\", becomes two columns. The roll starts with the text just below the frame and ends with it just above. Allow about 1.5 s per line. Item fades have no effect."
+        },
+        {
+          "id": "title-subtitle",
+          "title": "Title & Subtitle",
+          "text": "Title & Subtitle: title cards that rise, zoom, fade or type on Large centered title with an optional subtitle and backdrop. Name the item \"Title | Subtitle\". Item fades animate it in and out. Goes on: an item. If no item is selected when you pick it, the panel makes a title item for it. Preset name: LS Title: Title & Subtitle . Text: from the item name, in the form Title | Subtitle . Use | to start a new line. The quickest way to make one is the + Title button, which starts with the text Title | Subtitle . Control What it does Range (default) Height on screen Vertical position, fraction of frame height. 0 to 1 (0.5) Title size Title text height, fraction of frame height. 0.02 to 0.3 (0.1) Subtitle size Subtitle size relative to the title. 0.15 to 1 (0.4) Title color Color picker: click the swatch to choose the color. any color (default #FFFFFF) Subtitle color Color picker: click the swatch to choose the color. any color (default #D9D9D9) Backdrop Darkening, color or gradient behind the text. None, Dim picture, Solid color, Bottom gradient (default: Dim picture) Backdrop color Color picker: click the swatch to choose the color. any color (default #000000) Backdrop opacity Backdrop opacity. 0 to 1 (0.45) Font Lettering style. Each style uses a font that comes with your computer. Clean sans, Modern sans, Geometric sans, Serif, Humanist sans, Mono, Heavy display (default: Modern sans) Bold Bold title. off/on (on) Text shadow Soft text shadow. off/on (on) Animation Fade, rise, zoom or typewriter (types the text over the fade-in). Fade, Rise, Zoom, Typewriter (default: Rise) Animate with Item fades or Manual amount. Item fades, Manual (default: Item fades) Manual amount Manual mode: 0 hidden, 1 shown. 0 to 1 (1) Try this: Episode title : Animation Rise, Font Modern sans, Backdrop Dim picture. Item name: \"The Spice of Life | The Larry Seyer Show\". Typewriter : Animation Typewriter, Font Mono, Backdrop None. Tips: Use the panel’s + Title button. The text is the item name; | starts the subtitle. If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount."
+        }
+      ]
+    },
+    {
+      "id": "tutorial",
+      "title": "The tutorial toolkit",
+      "url": "tutorial.html",
+      "number": 10,
+      "summary": "Callouts, spotlight, magnifier and blurring anything private on screen.",
+      "sections": [
+        {
+          "id": "",
+          "title": "The tutorial toolkit",
+          "text": "I make a lot of tutorial videos, and these four effects are the ones that used to send me to another program. Callout draws a box, an arrow and a label pointing at what matters. Spotlight dims everything except one area. Magnifier enlarges a small control in a lens. Blur or Pixelate Region hides anything private, like an email address or a password field. Areas are drawn on the panel’s frame pad : drag a region to move it and drag its corner square to resize it. Callout, Spotlight and Magnifier animate in and out over the item fades, the same as titles, so a callout eases in and out with its item. If you want one fully on regardless of the fades, set Animate with to Manual (and keyframe Manual amount if you want to drive it yourself). Blur or Pixelate Region has no fade animation; it covers its area for as long as it’s there. + Callout at the top of the panel makes a callout item just like the title buttons do, with the text Label for you to replace. In this chapter: Blur or Pixelate Region , Callout , Magnifier , Spotlight"
+        },
+        {
+          "id": "blur-or-pixelate-region",
+          "title": "Blur or Pixelate Region",
+          "text": "Blur or Pixelate Region: hide anything private on screen Hides part of the picture, such as an email address, serial number or face, with blur, pixelation or a solid box. Stack several to hide several things. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Tutorial: Blur or Pixelate Region . Control What it does Range (default) Area left Hidden area, fractions of the frame (left, top, width, height). 0 to 1 (0.4) Area top Same as the row above. 0 to 1 (0.4) Area width Same as the row above. 0.005 to 1 (0.2) Area height Same as the row above. 0.005 to 1 (0.1) Mode Blur, pixelate or a solid box. Blur, Pixelate, Solid box (default: Blur) Strength Blur or pixel size; 0.6 or more makes text unreadable. 0 to 1 (0.6) Shape Rectangle, rounded or ellipse. Use Rectangle for areas that touch the frame edges. Rectangle, Rounded, Ellipse (default: Rounded) Edge softness Edge softness, fraction of frame height. 0 to 0.1 (0.004) Box color Color picker: click the swatch to choose the color. any color (default #1A1A1A) Try this: Hide an email address : Area left 0.6, Area top 0.05, Area width 0.3, Area height 0.05, Mode Blur, Strength 0.8. Tips: Stack several instances to hide several things."
+        },
+        {
+          "id": "callout",
+          "title": "Callout",
+          "text": "Callout: a box, an arrow and a label pointing at what matters Labels a control in a screen recording: an outlined highlight box, an arrow and a label pill. The label text is the item name. Item fades animate it in and out. Goes on: an item. If no item is selected when you pick it, the panel makes a title item for it. Preset name: LS Tutorial: Callout . Text: from the item name, in the form Label text . Use | to start a new line. The quickest way to make one is the + Callout button. The Box + arrow + badge style adds a numbered badge, which is handy for step-by-step tutorials. Control What it does Range (default) Box left Highlight box rectangle, fractions of the frame (left, top, width, height). 0 to 1 (0.08) Box top Same as the row above. 0 to 1 (0.1) Box width Same as the row above. 0.005 to 1 (0.18) Box height Same as the row above. 0.005 to 1 (0.05) Label X Label pill center X, fraction of frame width. 0 to 1 (0.45) Label Y Label pill center Y, fraction of frame height. 0 to 1 (0.125) Style Which parts to draw. Badge only is a round pill sized for a short number; Box + arrow + badge points a numbered badge at the box. Box + arrow + label, Arrow + label, Label only, Box only, Badge only, Box + arrow + badge (default: Box + arrow + label) Text size Label text height, fraction of frame height. 0.01 to 0.12 (0.032) Line width Line width of the box, arrow and pill outline, fraction of frame height. 0.0005 to 0.01 (0.0028) Box rounding Box corner rounding (0 square to 1 fully round). 0 to 1 (0.25) Accent Color picker: click the swatch to choose the color. any color (default #3DDEA8) Label fill Color picker: click the swatch to choose the color. any color (default #0F1717) Text Color picker: click the swatch to choose the color. any color (default #FFFFFF) Dim outside box Darkens everything outside the box. 0 to 1 (0) Font Lettering style. Each style uses a font that comes with your computer. Clean sans, Modern sans, Geometric sans, Serif, Humanist sans, Mono, Heavy display (default: Clean sans) Animation Fade, Draw on (the arrow grows toward the target) or Pop. None, Fade, Draw on, Pop (default: Draw on) Animate with Item fades or Manual amount. Item fades, Manual (default: Item fades) Manual amount Manual mode: 0 hidden, 1 shown. 0 to 1 (1) Try this: Point at a control : Box left 0.08, Box top 0.1, Box width 0.18, Box height 0.05, Label X 0.45, Label Y 0.125. Item name: \"Call Outs\". Place the box over the control and the label beside it. Numbered step : Style Box + arrow + badge, Box left 0.08, Box top 0.1, Box width 0.18, Box height 0.05, Label X 0.32, Label Y 0.125. Item name: \"1\". One callout item per step, numbered 1, 2, 3. Tips: Use the panel’s + Callout button. The label text is the item name. The default colors are a mint outline and a dark pill; change them under Accent, Label fill and Text. If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount. The arrow runs from the label toward the box from any direction, so the label can sit on any side."
+        },
+        {
+          "id": "magnifier",
+          "title": "Magnifier",
+          "text": "Magnifier: enlarge a small control in a round or square lens A zoom lens that shows a small detail enlarged somewhere else on screen, with a marker on the original spot and an optional connecting line. Item fades animate it. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Tutorial: Magnifier . Control What it does Range (default) Detail X Spot to magnify X, fraction of frame width. 0 to 1 (0.3) Detail Y Spot to magnify Y, fraction of frame height. 0 to 1 (0.3) Lens X Where the lens appears X. 0 to 1 (0.7) Lens Y Where the lens appears Y. 0 to 1 (0.5) Lens size Lens diameter, fraction of frame height. 0.05 to 1 (0.35) Zoom Magnification. 1 to 8 (2.5) Shape Circle or rounded square. Circle, Rounded square (default: Circle) Border width Border width, fraction of frame height. 0 to 0.03 (0.004) Border color Color picker: click the swatch to choose the color. any color (default #FFFFFF) Shadow Lens shadow. 0 to 1 (0.5) Mark the detail Circles the original spot and draws a line to the lens. off/on (on) Animate with Item fades or Manual amount. Item fades, Manual (default: Item fades) Manual amount Manual mode: 0 hidden, 1 shown. 0 to 1 (1) Try this: Enlarge a small knob : Detail X 0.3, Detail Y 0.4, Lens X 0.7, Lens Y 0.5, Lens size 0.35, Zoom 3. Tips: If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount."
+        },
+        {
+          "id": "spotlight",
+          "title": "Spotlight",
+          "text": "Spotlight: dim and blur everything except one area Dims and optionally blurs everything except one area, with an outline around it, to pull attention to a control or part of the screen. Item fades animate it. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Tutorial: Spotlight . Control What it does Range (default) Area left Spotlight area, fractions of the frame (left, top, width, height). 0 to 1 (0.3) Area top Same as the row above. 0 to 1 (0.3) Area width Same as the row above. 0.01 to 1 (0.4) Area height Same as the row above. 0.01 to 1 (0.3) Shape Rectangle, rounded or ellipse. Rectangle, Rounded, Ellipse (default: Rounded) Rounding Rounding for the Rounded shape. 0 to 1 (0.15) Edge softness Edge softness, fraction of frame height. 0 to 0.2 (0.01) Dim outside Darkness outside the area. 0 to 1 (0.6) Blur outside Blur outside the area (slower at 4K). 0 to 1 (0) Outline width Outline width, fraction of frame height (0 = none). 0 to 0.02 (0.003) Outline color Color picker: click the swatch to choose the color. any color (default #3DDEA8) Animate with Item fades or Manual amount. Item fades, Manual (default: Item fades) Manual amount Manual mode: 0 off, 1 full. 0 to 1 (1) Try this: Focus on one panel : Area left 0.1, Area top 0.15, Area width 0.35, Area height 0.4, Shape Rounded, Dim outside 0.6. Tips: If the item’s fades already make a crossfade, set Animate with to Manual and keyframe Manual amount."
+        }
+      ]
+    },
+    {
+      "id": "compose",
+      "title": "Compose: keying, blending and split screens",
+      "url": "compose.html",
+      "number": 11,
+      "summary": "Green screen keying, blend modes and split-screen layouts.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Compose: keying, blending and split screens",
+          "text": "These three effects combine pictures. Green Screen Key removes a green or blue background so the tracks behind show through. Blend Modes blends a clip with the tracks behind it. Split Screen lays several tracks out side by side or in a grid. Split Screen works on a whole track, so the panel puts it on a track even if you have an item selected, and it tells you when it does. In this chapter: Blend Modes , Green Screen Key , Split Screen"
+        },
+        {
+          "id": "blend-modes",
+          "title": "Blend Modes",
+          "text": "Blend Modes: eleven modes, from Screen and Multiply to Difference Blends this layer over the tracks behind it like a photo editor layer: multiply, screen, overlay, soft light, add, subtract, difference, lighten, darken and color dodge. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Compose: Blend Modes . Control What it does Range (default) Blend mode How this layer combines with the tracks behind it. Normal, Multiply, Screen, Overlay, Soft light, Add, Subtract, Difference, Lighten, Darken, Color dodge (default: Screen) Opacity Layer opacity. 0 to 1 (1) Try this: Light leak overlay : Blend mode Screen, Opacity 0.8. Put on a track holding a light-leak clip, above the footage. Tips: Put this on the track in front; it blends that track’s video over everything behind it."
+        },
+        {
+          "id": "green-screen-key",
+          "title": "Green Screen Key",
+          "text": "Green Screen Key: key out green or blue, with spill removal and a crop matte Removes a green or blue backdrop (or any picked color) and puts this clip over the tracks behind it, with spill suppression, edge control and a garbage matte crop. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Compose: Green Screen Key . Control What it does Range (default) Key color Backdrop color to remove. Green, Blue, Custom hue (default: Green) Custom hue Custom hue in degrees (used with Custom hue). 0 to 360 (120) Tolerance Raise if backdrop color remains; lower if the subject gets holes. 0 to 1 (0.12) Softness Edge softness of the key. 0.005 to 1 (0.12) Edge choke Above 1 tightens edges. 0.25 to 4 (1) Spill removal Removes backdrop color reflected on the subject. 0 to 1 (0.7) Crop left Garbage matte: crop away parts outside the backdrop. 0 to 0.5 (0) Crop right Same as the row above. 0 to 0.5 (0) Crop top Same as the row above. 0 to 0.5 (0) Crop bottom Same as the row above. 0 to 0.5 (0) Show matte Shows the key as black and white. Turn off before rendering. off/on (off) Try this: Standard green screen : Key color Green. Put on the green-screen clip on a track in front of the new background."
+        },
+        {
+          "id": "split-screen",
+          "title": "Split Screen",
+          "text": "Split Screen: side by side, stacked, 2x2, three columns or one large + two small Arranges this track and the tracks behind it side by side, stacked, one large with two small, a 2x2 grid or three columns, with gaps, rounded corners and per-panel framing. Goes on: a track. With an item selected, the panel puts it on that item’s track. Preset name: LS Compose: Split Screen . Split Screen goes on a track. If you pick it with an item selected, the panel adds it to that item’s track and tells you so. Control What it does Range (default) Layout Panel arrangement. Side by side, Stacked, One large + two small, 2x2 grid, Three columns (default: Side by side) Split position Where two-panel layouts divide. 0.2 to 0.8 (0.5) Gap Gap between panels, fraction of frame height. 0 to 0.05 (0.008) Outer margin Outer margin, fraction of frame height. 0 to 0.1 (0) Corner radius Panel corner rounding. 0 to 0.2 (0) Gap color Color picker: click the swatch to choose the color. any color (default #0D0D0F) Panel 1 pan Which part of the source shows in its panel, -1..1 (along the cropped direction). -1 to 1 (0) Panel 2 pan Same as the row above. -1 to 1 (0) Panel 3 pan Same as the row above. -1 to 1 (0) Panel 4 pan Same as the row above. -1 to 1 (0) Zoom Zoom inside every panel. 1 to 3 (1) Try this: Two cameras side by side : Layout Side by side, Gap 0.008. Put on the front video track; the track directly behind it supplies panel 2. Tips: Panel 1 is this track; panels 2-4 are the next tracks behind it that have video."
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Time: freeze and stutter",
+      "url": "time.html",
+      "number": 12,
+      "summary": "Freeze frames and stop-motion stutter.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Time: freeze and stutter",
+          "text": "There’s one effect here, and it’s a useful one: freeze a frame, or make the picture stutter like stop-motion. REAPER prepares video frames a little ahead of the play position, so if you switch Freeze on while the project is playing, you’ll see it about a second later. To freeze on an exact frame, keyframe it instead (see Keyframes and automation ). In this chapter: Freeze & Stutter"
+        },
+        {
+          "id": "freeze-stutter",
+          "title": "Freeze & Stutter",
+          "text": "Freeze & Stutter: freeze frames and stop-motion stutter Freeze holds the picture from the moment it switches on (automate it for freeze frames). Stutter holds every frame for several frames for a choppy, stop-motion feel. Goes on: an item (just that clip) or a track (everything on the track). Preset name: LS Time: Freeze & Stutter . Switching Freeze on during playback shows up about a second later, because REAPER has already prepared the next frames. Keyframe it to freeze on an exact frame. Control What it does Range (default) Freeze Turn on (keyframe it) to hold the current picture. Ticked during playback it holds about a second later (REAPER prepares frames ahead); a keyframe holds the exact frame. off/on (off) Stutter (hold frames) Holds each frame for this many frames (1 = off). 1 to 30 (1) Try this: Freeze frame : Freeze 1. Keyframe Freeze from 0 to 1 at the moment to hold, and back to 0 to release."
+        }
+      ]
+    },
+    {
+      "id": "multicam",
+      "title": "The multicam switcher",
+      "url": "multicam.html",
+      "number": 13,
+      "summary": "Set up a multicam from camera tracks, line the cameras up by their sound, cut while it plays, and edit cuts and transitions.",
+      "sections": [
+        {
+          "id": "",
+          "title": "The multicam switcher",
+          "text": "When I film a performance with several cameras, I want to cut it the way a live switcher does: play it, and press the number of the camera I want. That’s what the Multicam window does. It works with 2 to 9 cameras , each on its own track. The Multicam window: camera buttons and per-cut transitions in one place"
+        },
+        {
+          "id": "setting-up",
+          "title": "Setting up",
+          "text": "Put each camera on its own track. Name the tracks after the cameras (Wide, Keys, Guitar...). Those names show up in the window and in the Video window. Open the Multicam window. Click Multicam in the control panel, or run Larry Seyer Video Effects - Multicam from the Actions list. Select the camera tracks (2 to 9). From top to bottom they become cameras 1, 2, 3 and so on. Leave Line them up by their audio ticked if the cameras weren’t started at the same moment (it’s on by default; more on this below). If you’ve already lined them up yourself, untick it. Click Set up from selected tracks . The window then: adds a track named Multicam with the Multicam Switcher effect, in front of the camera tracks, adds a Multicam Camera effect to each camera track, with its number, and if lining up by audio is ticked, starts lining the cameras up. If fewer than two or more than nine tracks are selected, it says Select your camera tracks first (2 to 9 tracks). Setup is one undo step."
+        },
+        {
+          "id": "switcher-view-and-program-view",
+          "title": "Switcher view and program view",
+          "text": "Switcher view: the program on top, every camera underneath, the live camera outlined in red While the Multicam window is open, the Video window shows switcher view : the program (your edit) large, with every camera underneath it, labeled with its track name, and the camera that’s on air outlined in red . The radio buttons at the top of the window switch between Switcher view and Program view . Close the window and the Video window goes back to program view , which is what renders. You don’t have to remember to switch it back."
+        },
+        {
+          "id": "cutting-while-it-plays",
+          "title": "Cutting while it plays",
+          "text": "Press play ( Space works while the window has focus), then switch cameras any of these ways: press 1 to 9 on the keyboard (the number row or the keypad), click a camera button in the Multicam window, or click a camera in the Video window’s switcher view. Each switch is a cut at that moment. If you don’t like a section, play it again and switch again: your new pass replaces the earlier cuts from your first switch to your last, plus any cut in the half second before your first switch. Clicking a camera in the Video window cuts to it Clicking in the Video window is handled by the Multicam Clicks effect, which the window adds to REAPER’s Monitoring FX while it’s open and removes when you close it. It’s never part of a render."
+        },
+        {
+          "id": "fixing-cuts-while-stopped",
+          "title": "Fixing cuts while stopped",
+          "text": "With playback stopped: a number (or a click on a camera) changes the camera of the shot at the edit cursor, Left and Right arrows , or < Previous and Next > , jump between cuts, Delete (or Backspace), or Remove cut , removes the cut at the cursor. Under the cut buttons the window tells you what’s at the cursor, for example At the cursor: camera 1 from 1.1.00 (cut)."
+        },
+        {
+          "id": "cuts-or-transitions",
+          "title": "Cuts or transitions",
+          "text": "The Switch with section sets how a switch happens: Cut (the default), or Transition , with a choice of Cross dissolve (the default choice), Dip to black , Dip to white , Additive dissolve , Blur dissolve , Luma dissolve , Push , Slide in , Slide out , Split open or Squeeze . Set the transition’s length with frames (1 to 120, default 12). Push, the two Slides, Split open and Squeeze also have a direction (Left, Right, Up or Down). The window remembers these settings between sessions. Hold Shift while you switch to get the other one for that single switch: a cut when you’re set to a transition, or the transition when you’re set to Cut. To change a cut that’s already there, put the edit cursor on it and click Give it the transition (it gets the transition currently chosen) or Make it a cut . Transitions play and render in order. If you jump the play cursor into the middle of one, it shows as a straight cut, which is expected."
+        },
+        {
+          "id": "how-cuts-are-stored",
+          "title": "How cuts are stored",
+          "text": "The cuts are points on the Multicam Switcher’s Camera envelope on the Multicam track. So you can also see, drag, copy or delete them in the arrange view like any envelope point. Each point carries its cut’s transition in its value, just above the camera number. For example, 2.0288 means camera 2 with a 15-frame cross dissolve. Because of that, the transition always travels with its cut when you drag or copy it. To change a cut’s camera or transition, use the Multicam window. If you type a whole number into a point by hand, that cut uses the switcher’s own Transition , Transition frames and Direction controls instead. Projects cut with a version before 1.1.7 kept transitions on separate envelopes. They’re converted when the Multicam window opens. Check the transitions after converting, because some can come back as straight cuts (see Known limitations )."
+        },
+        {
+          "id": "number-keys-anywhere-in-reaper",
+          "title": "Number keys anywhere in REAPER",
+          "text": "The number keys work while the Multicam window has focus. After you click in the Video window, the focus is there instead. To switch from the keyboard no matter which window has focus, give the camera actions shortcuts: Open Actions > Show action list . Find Larry Seyer Video Effects - Multicam camera 1 , select it and click Add to assign the 1 key. Do the same for cameras 2 to 9, and assign the (Shift) versions to Shift+1 to Shift+9. While playing, these actions cut to that camera at the play position. While stopped, they change the shot at the edit cursor. If the project has no Multicam Switcher, they say so."
+        },
+        {
+          "id": "lining-cameras-up-by-audio",
+          "title": "Lining cameras up by audio",
+          "text": "Line up by audio: each clip moves to where its sound matches the reference Cameras are rarely started at the same moment. If each camera recorded the sound of the performance (its own microphone, or a feed from the desk), the Multicam window can line them up for you. Setup does it automatically when Line them up by their audio is ticked. To do it later: Open the Line up by audio section. Choose the reference : camera 1 by default, or any other track with clips, such as a board mix. Click Line up the cameras . A progress bar shows Listening... while it works. Every clip on every camera track moves to where its sound matches the reference, to within a millisecond, and the window lists what moved. Undo puts everything back in one step. A camera that was stopped and started again (several clips on its track) is fine: each clip is lined up on its own. A clip that belongs before the start of the project is trimmed at its start instead. Clips whose sound doesn’t match (a silent camera, a different song) stay where they are, and the list says so. A clip needs about five seconds of sound in common with the reference. Cameras’ clocks run at slightly different speeds. When a clip drifts more than 10 ms against the reference over its length, it’s lined up at its middle and the list says how far it drifts. Lining up only moves clips. It doesn’t change the video or the sound."
+        },
+        {
+          "id": "good-to-know",
+          "title": "Good to know",
+          "text": "Color matching: put color effects on a camera track before its Multicam Camera effect. The Multicam Camera effect must stay last, and the Multicam window moves it back to last when it opens. Portrait clips (a phone held upright) show with black bars at the sides, the same way REAPER shows them on their own. A camera that starts late or stops early shows black where its track has no video, and no video in switcher view. Camera audio plays as usual. Mute or lower the camera tracks if your mix is on other tracks. One multiview recording (four or nine cameras recorded into one picture): put it on the track behind the switcher and set the switcher’s Source to 2x2 multiview or 3x3 multiview . Edge trim hides the dividers between cells. Multiview Camera Select is the item-by-item alternative ( chapter 5 ). The Multicam Switcher’s full list of controls is in chapter 5 ."
+        }
+      ]
+    },
+    {
+      "id": "keyframes",
+      "title": "Keyframes and automation",
+      "url": "keyframes.html",
+      "number": 14,
+      "summary": "Keyframe any control from the panel, step between keys, and edit keyframes as ordinary REAPER envelopes.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Keyframes and automation",
+          "text": "Any control on any effect can change over time. In the panel that takes one click, and underneath it’s plain REAPER automation, so you can edit it however you like. Keyframes: one click keys any control, with buttons to step between keys"
+        },
+        {
+          "id": "keyframing-in-the-panel",
+          "title": "Keyframing in the panel",
+          "text": "Put the edit cursor where you want the change to happen. Set the control to the value you want there. Click the diamond beside the control. That’s a keyframe. Move the edit cursor, change the control again, and click the diamond again (or, once the control already has keyframes, just change the value: see below). The diamond tells you where you are: Hollow: no keyframes on this control. Filled: this control has keyframes somewhere. Colored: there’s a keyframe right at the edit cursor. Click it to remove that keyframe. Once a control has keyframes, changing it keys the new value at the edit cursor. You don’t have to click the diamond each time; just move the cursor and adjust. The buttons above the controls help too: < Key and Key > move the edit cursor to the previous or next keyframe of any control in this effect. Keyframe all keys every control in the effect at the edit cursor, with the values they have there. That’s a good way to lock in a starting point before you animate. During playback, keyed controls in the panel show their values at the play position."
+        },
+        {
+          "id": "what-a-keyframe-really-is",
+          "title": "What a keyframe really is",
+          "text": "Keyframes are ordinary REAPER FX envelopes on the Video Processor, holding the control’s real value, with linear points. On an item , they’re take envelopes, so they move with the item when you move it. On a track , they’re track envelopes, tied to project time. You can show them in the arrange view and drag, copy or delete points there like any other automation. An effect’s own easing (for example, the Smoothness setting on a transition or the Easing setting on Zoom to Region) still shapes the motion between your points."
+        },
+        {
+          "id": "common-uses",
+          "title": "Common uses",
+          "text": "Zoom in on a moment with Zoom to Region or Transform: key the normal framing, move ahead, key the zoomed framing. Make a Glitch or Camera Shake hit on a beat: key the amount at zero, then up for a few frames, then back to zero. Freeze on an exact frame: key Freeze & Stutter’s Freeze on at that frame. Switching it on by hand during playback lands about a second late, because REAPER has already prepared the next frames. Drive an effect yourself instead of with the fades: set Animate with to Manual and keyframe Manual amount from 0 to 1. A straight ramp is enough; the effect adds its own easing. Drive a transition by hand: set the transition’s Source to Manual and keyframe Manual progress from 0 to 1."
+        },
+        {
+          "id": "changes-during-playback",
+          "title": "Changes during playback",
+          "text": "Changing a control while the project plays shows up about a second later, because REAPER prepares video frames ahead of the play position. Keyframes take effect on their exact frame. When timing matters, use keyframes."
+        }
+      ]
+    },
+    {
+      "id": "performance-and-rendering",
+      "title": "Performance and rendering",
+      "url": "performance-and-rendering.html",
+      "number": 15,
+      "summary": "Which effects are heavy, how to keep playback smooth, and the preview switches to turn off before you render.",
+      "sections": [
+        {
+          "id": "keeping-playback-smooth",
+          "title": "Keeping playback smooth",
+          "text": "Most effects in the pack are light. The ones that work on every pixel of every frame are slower, especially at 4K: Color Grade, when you use Hue rotate or Vibrance (the wheels, temperature, tint, contrast and exposure are very fast) Hue Curves Isolate Color Looks Sharpen & Soften Green Screen Key Blend Modes the Luma dissolve style of Dissolve & Dip, and Shape Wipe If playback stutters while you’re editing: Lower the preview resolution in REAPER’s Video window. That only affects the preview, not the render. Switch heavy effects off with their checkbox in the panel’s effect list while you cut, and back on before the final render. Multiview Camera Select’s Sharpen control also costs speed at 4K. Leave it at 0 until you need it."
+        },
+        {
+          "id": "before-you-render",
+          "title": "Before you render",
+          "text": "A few controls exist only to help you set things up. They’re all off by default , but if you turned one on, turn it off before rendering, or it will show up in the video: Effect Control What it shows Color Grade Before/after split The original on the left half of the picture Isolate Color Show selection The selected color as white Zoom to Region Show region outline The outline of the zoom region Green Screen Key Show matte The key as black and white Multicam Switcher View Switcher shows every camera; Program is the edit The Multicam window sets the switcher back to Program when you close it, so if you close the window before rendering you’re covered. The Multicam Clicks effect lives in REAPER’s Monitoring FX and never renders."
+        },
+        {
+          "id": "rendering",
+          "title": "Rendering",
+          "text": "Render the way you always do in REAPER ( File > Render ). The effects are ordinary Video Processor presets, so they render like any other Video Processor. You don’t need the control panel open, and anyone with the presets installed can render the project and get the same result. A quick check before a long render: render a short section with your titles, transitions and anything keyframed, and watch it through. Keyframes land on their exact frames in a render even if a change you made during playback looked a little late in the preview."
+        },
+        {
+          "id": "projects-on-another-computer",
+          "title": "Projects on another computer",
+          "text": "To open a project on another computer, install the pack there and run the panel once so the presets are added (see Installing and updating ). Font styles are matched to that computer’s own fonts when the presets are installed, so titles keep their style."
+        }
+      ]
+    },
+    {
+      "id": "ai-assistants",
+      "title": "Using it with AI assistants",
+      "url": "ai-assistants.html",
+      "number": 16,
+      "summary": "The AI reference, the scripting API that takes control names, and the ready-made skill folder.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Using it with AI assistants",
+          "text": "The pack is ready for AI assistants. If you work with one that can drive REAPER through scripts, it comes with everything the assistant needs to use every effect correctly."
+        },
+        {
+          "id": "the-ai-reference",
+          "title": "The AI reference",
+          "text": "Video/docs/AI-REFERENCE.md in the repository is a complete reference written for AI assistants. It’s generated from the same effect files as this manual, so it always matches the code. It covers: how to check that the presets are installed and find the pack’s folder, the scripting API (below), the rules that aren’t obvious (items and tracks, one item at a time per track, layers, text from item names, fades driving animation, transitions on crossfades, keyframes, effect order), recipes for tutorial videos and for multicam editing, and every effect with its preset name, placement, controls, ranges and working examples. Point your assistant at that file and ask it to build or change your video."
+        },
+        {
+          "id": "the-scripting-api",
+          "title": "The scripting API",
+          "text": "Video/lib/agent.lua is a small ReaScript Lua API that lets a script use control names instead of numbers , with real values instead of 0 to 1. Every call checks names and ranges and stops with a clear message listing the valid choices. A script loads it like this (the pack’s folder is saved in REAPER the first time the panel or the install action runs): local LS = dofile(reaper.GetExtState(\"LS_VIDEO_FX\", \"path\") .. \"lib/agent.lua\") LS.ensure_presets() local fx = LS.add_to_item(item, \"LS Color: Color Grade\", { temp = 0.25, sat = 1.1 }) Function What it does LS.ensure_presets() Installs or updates the presets in this REAPER if needed. LS.effects() , LS.effect(name) , LS.controls(name) List the effects, find one by preset name or title, and list its controls. LS.add_to_item(item, name, params) Adds an effect to one clip. LS.add_to_track(track, name, params) Adds an effect to a track. LS.set(obj, fx, params) Changes controls on an effect that’s already there. LS.keyframe(obj, fx, var, time, value) Writes a keyframe: the control reaches the value at that project time. LS.add_title(track, pos, len, text, name, params, fade_in, fade_out) Makes a transparent title item with that text and adds a title, lower third, credits or callout effect. LS.add_track(name, index) , LS.add_track_in_front_of(track, name) , LS.front_is_top() Add tracks on the correct side for either Track order setting. LS.add_media(track, path, pos, len, offset) Puts a media file on a track (a still picture holds for the whole item). LS.crossfade(item_a, item_b) Turns an overlap into a crossfade, so a transition on the track plays there. LS.multicam_setup(tracks) Sets up a multicam from 2 to 9 camera tracks. LS.multicam_sync(multicam_track, reference_track) Lines the cameras up by their audio, in one undo step. LS.multicam_cut(multicam_track, time, cam, transition, frames, dir) Switches to a camera at a time, with a cut or a transition."
+        },
+        {
+          "id": "the-skill-folder",
+          "title": "The skill folder",
+          "text": "The pack also includes a ready-made skill folder for AI assistants that support skills. It’s in the pack’s ai folder (in the repository, under Video/ai/ ), and ReaPack installs it with everything else. It holds a short set of instructions and a copy of the reference. Copy it into your assistant’s skills folder and the assistant knows how to use every effect when you ask it to build or edit a video in REAPER. Check your assistant’s own documentation for where skills go."
+        },
+        {
+          "id": "things-worth-telling-your-assistant",
+          "title": "Things worth telling your assistant",
+          "text": "Run the panel once in REAPER first, so the presets are installed and the pack’s folder is known. Turn off the preview-only switches before rendering (see Performance and rendering ). Render a short section and look at it before rendering the whole video."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting and FAQ",
+      "url": "troubleshooting.html",
+      "number": 17,
+      "summary": "Answers to the questions that come up most: missing presets, titles that vanish, transitions that don't play, and more.",
+      "sections": [
+        {
+          "id": "installing",
+          "title": "Installing",
+          "text": "I installed the pack but there are no LS presets in the Video Processor. ReaPack copies the files but can’t add presets. Open Actions > Show action list and run Larry Seyer Video Effects once. The panel adds the 43 presets when it opens. You can also run Larry Seyer Video Effects - Install or update presets . The panel says it needs ReaImGui. Click Yes to open ReaPack on ReaImGui, install it, click Apply , restart REAPER and run the panel again. The effects themselves don’t need ReaImGui; only the panel and the Multicam window do. I imported the repository, but nothing appeared. Importing only tells ReaPack where to look. Go to Extensions > ReaPack > Browse packages , find Larry Seyer Video Effects , right-click it, choose Install and click Apply . How do I update? Extensions > ReaPack > Synchronize packages , then open the panel (or the Multicam window) once. It updates the presets by itself."
+        },
+        {
+          "id": "the-panel",
+          "title": "The panel",
+          "text": "The panel says \"Select a track or an item to add and edit video effects.\" The panel works on what’s selected. Click an item to work on that clip, or a track to work on everything on it. I clicked another item but the panel didn’t follow. Lock is on. The second header row reads Locked to ... in color. Untick Lock. I picked an effect with an item selected, but it went on the track. That effect only works on a track (transitions, Split Screen). The panel put it on that item’s track and showed a note saying so. Click an item to go back to editing its own effects. An effect shows \"(not an LS effect)\". That’s another plug-in or Video Processor on the same item or track. The panel lists it but doesn’t edit it. Open it with its own window. A control jumped back to its starting value. Double-clicking a control resets it to its default. Use REAPER’s undo if that wasn’t what you meant."
+        },
+        {
+          "id": "titles-and-graphics",
+          "title": "Titles and graphics",
+          "text": "My title shows the words \"Title | Subtitle\". That’s the starting text. Type your own in the panel’s text box (or rename the item). | starts a new line. My title or callout is only partly visible. The edit cursor is probably inside the item’s fade, where the animation is part way in. Move the cursor past the fade-in. If the fades are already doing a crossfade, set Animate with to Manual . I typed new title text but the Video window didn’t change. While stopped, the Video window catches up about a third of a second after you stop typing. If it still doesn’t, nudge the edit cursor. A still picture disappears after 5 seconds, or its effect starts over every 5 seconds. REAPER treats a picture as a 5-second clip. Adding any effect to the picture item through the panel makes it hold for the whole item. Title items made with an older version of the pack still start over every 5 seconds until you add an effect to them through the panel, which converts them. Two titles at the same time, and one is missing. A track shows one item at a time. Put overlapping graphics on separate tracks. The + buttons do that for you by using the first free Titles track. My picture-in-picture or border doesn’t show the background I expect. The background comes from the tracks behind the effect. Check Project Settings > Video > Track order and make sure the foreground clip is on a track in front of the background. My wide clip shows as a band across a vertical project. That’s how REAPER fits a different shape. Add Reframe & Letterbox to the clip."
+        },
+        {
+          "id": "transitions",
+          "title": "Transitions",
+          "text": "I put a transition on the track, but the cut is still hard. The two items need to overlap and crossfade : the first fades out and the second fades in across the overlap. The transition lasts exactly as long as the crossfade. Also check the transition’s Source is Item crossfades . I want two different transitions on one track. One transition effect handles every crossfade on its track. Put the clips that need a different transition on another track with its own transition."
+        },
+        {
+          "id": "color",
+          "title": "Color",
+          "text": "Half my picture looks different. Color Grade’s Before/after split is on. Turn it off (and always before rendering). My picture turned into a black and white mask. Isolate Color’s Show selection or Green Screen Key’s Show matte is on. Turn it off."
+        },
+        {
+          "id": "multicam",
+          "title": "Multicam",
+          "text": "The number keys don’t switch cameras. They work while the Multicam window has focus. After you click in the Video window, the focus is there. Click the Multicam window, or assign the Multicam camera 1 to 9 actions to the number keys (see The multicam switcher ). A camera shows black or \"no video\". That camera’s track has no video at that moment (it started late or stopped early). Line up by audio left a clip where it was. Its sound didn’t match the reference clearly enough. A clip needs about five seconds of sound in common with the reference. Try another reference track, such as a board mix. My render shows all the cameras. The Multicam Switcher’s View is set to Switcher . Close the Multicam window (which sets it back to Program ) or set View to Program ."
+        },
+        {
+          "id": "performance",
+          "title": "Performance",
+          "text": "Playback stutters. Lower the preview resolution in the Video window, or switch the heavy effects off while you edit. See Performance and rendering . I changed a control during playback and it took a second to show. REAPER prepares frames ahead of the play position. Keyframes land on their exact frame."
+        }
+      ]
+    },
+    {
+      "id": "known-limitations",
+      "title": "Known limitations",
+      "url": "known-limitations.html",
+      "number": 18,
+      "summary": "What version 1.1.8 doesn't do yet, and the few things still being checked.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Known limitations",
+          "text": "I’d rather tell you about these than have you find them the hard way. This is the honest list for version 1.1.8."
+        },
+        {
+          "id": "things-that-work-this-way-on-purpose",
+          "title": "Things that work this way on purpose",
+          "text": "Changes made during playback show about a second late. REAPER prepares video frames ahead of the play position. Use keyframes when the timing has to be exact (for example, freezing on a frame). Jumping into the middle of a multicam transition shows a straight cut. Transitions play and render in order; play through them to see them. Track-only effects. Transitions, Split Screen, Multicam Camera and Multicam Switcher only work on a track. With an item selected, the panel puts them on that item’s track and says so. Vertical projects don’t reframe automatically. A wide clip in a vertical project shows as REAPER fits it, as a band across the middle, until you add Reframe & Letterbox. Color Grade’s before/after split compares only Color Grade’s own input and output, so other effects on the clip show on both halves. There’s no preset saving in the panel. The 43 LS presets are the starting points. To keep settings you like, save them in a project or track template, or save your own preset from REAPER’s preset menu in the FX window . Don’t start your own preset’s name with LS and a group name (like LS Color: ... ), because the pack’s installer manages presets named that way."
+        },
+        {
+          "id": "older-projects",
+          "title": "Older projects",
+          "text": "Multicam projects cut before version 1.1.7 are converted when the Multicam window opens. Some of their dissolves can come back as plain cuts, so check the transitions after converting. This won’t be changed. Title items made before version 1.1.8 still start over every 5 seconds (for example, Scrolling Credits restarts). Adding any effect to such an item through the panel converts it."
+        },
+        {
+          "id": "still-being-looked-at",
+          "title": "Still being looked at",
+          "text": "These were reported or noticed while making the tutorials and are on the to-do list: Callout’s \"Dim outside box\" with a rounded box leaves the four corners just outside the rounded outline undimmed, and can draw a faint horizontal line across the frame at the box’s bottom edge. Picture-in-Picture & Logo in projects set to stretch items to the project size: a logo can come out smaller than in other projects, because REAPER pads the logo picture to the frame shape. Reframe & Letterbox, Film Look and Beat Pulse on still pictures may show a slight wobble when they move. (Pan & Zoom and Zoom to Region were fixed for this in 1.1.4.) Dragging a fade handle was once seen to make Spotlight or Picture-in-Picture flicker off in the Video window. It couldn’t be reproduced; it’s most likely the preview frame sitting inside the fade, where the effect is meant to be partly faded. Clicking library group headers very quickly was once seen to drop the second click. It hasn’t been reproduced with a real mouse. Lining up by audio has been tested on many kinds of recordings, but not yet on every kind of real room. If a clip stays put, try a cleaner reference such as a board mix. Long clips that drift: when a camera’s clock drifts more than 10 ms over a clip, the clip is lined up at its middle and the drift is reported. The pack doesn’t correct the drift by changing the clip’s speed. If you find something else, please open an issue on the GitHub page ."
+        }
+      ]
+    },
+    {
+      "id": "version-history",
+      "title": "Version history",
+      "url": "version-history.html",
+      "number": 19,
+      "summary": "What changed in each release, from 1.0.0 to 1.1.8.",
+      "sections": [
+        {
+          "id": "",
+          "title": "Version history",
+          "text": "Dates are US Central time. ReaPack shows the same notes when you update."
+        },
+        {
+          "id": "1-1-8-november-22-2026",
+          "title": "1.1.8 (November 22, 2026)",
+          "text": "The + Lower third , + Title and + Callout buttons reuse a free Titles track and select the new item, and Lock stays off. Long item names no longer push the header buttons away. The header is now two rows, and long names end in \"...\" with the full name on hover. The panel reopens where it was. Library search finds effects by group name, description and extra keywords. Still pictures hold for the whole item, so Scrolling Credits and Pan & Zoom no longer restart every 5 seconds. Logo borders in Picture-in-Picture & Logo follow the logo’s transparency. Echo Trails keeps the picture’s brightness and starts fresh after a cursor jump. Callout has a new Box + arrow + badge style for numbered steps. Font menus name styles and use each computer’s own fonts. Glitch is stronger by default."
+        },
+        {
+          "id": "1-1-7-november-21-2026",
+          "title": "1.1.7 (November 21, 2026)",
+          "text": "Multicam: each cut now carries its transition in its Camera envelope point, so dragging, copying or deleting a cut in the arrange view keeps its transition, with or without the Multicam window open. Projects cut with earlier versions are converted when the Multicam window opens."
+        },
+        {
+          "id": "1-1-6-november-21-2026",
+          "title": "1.1.6 (November 21, 2026)",
+          "text": "Multicam: portrait clips are fitted with black bars instead of stretched. Dragging a cut’s Camera point moves its transition with it. A new switching pass also replaces a cut in the half second before its first switch. The arrow keys no longer move the focus outline in the Multicam window."
+        },
+        {
+          "id": "1-1-5-november-21-2026",
+          "title": "1.1.5 (November 21, 2026)",
+          "text": "The panel’s frame pad and controls follow keyframes: a keyframed region or point no longer jumps, and shows the keyframed value at the edit cursor (the play position while playing). Keyframe all keys the values the keyframes give at the edit cursor."
+        },
+        {
+          "id": "1-1-4-november-21-2026",
+          "title": "1.1.4 (November 21, 2026)",
+          "text": "Pan & Zoom and Zoom to Region move smoothly on photos and screenshots; the slow zoom no longer jitters on still pictures."
+        },
+        {
+          "id": "1-1-3-november-20-2026",
+          "title": "1.1.3 (November 20, 2026)",
+          "text": "If ReaImGui is missing, the panel and the Multicam window offer to open ReaPack on it. Clearer install steps, clearer wording for line-up results, and a picture of the Multicam window in the manual."
+        },
+        {
+          "id": "1-1-2-november-20-2026",
+          "title": "1.1.2 (November 20, 2026)",
+          "text": "Multicam: line the cameras up by their audio, with a setup option that’s on by default. Clips move to where their sound matches camera 1 or any reference track, to within a millisecond, in one undo step. Clips that don’t match stay put and are listed. Scripts can use LS.multicam_sync ."
+        },
+        {
+          "id": "1-1-1-november-20-2026",
+          "title": "1.1.1 (November 20, 2026)",
+          "text": "The repository moved to github.com/larryseyer/larry-seyer-video-effects . The old address still works."
+        },
+        {
+          "id": "1-1-0-november-20-2026",
+          "title": "1.1.0 (November 20, 2026)",
+          "text": "The multicam switcher: cut between camera tracks while the project plays with the number keys, the Multicam window or a click on a camera in the Video window. Each switch can be a cut or one of 11 transitions. New actions: Larry Seyer Video Effects - Multicam , and Multicam camera 1 to 9 plus Shift versions. This brought the pack to 43 effects."
+        },
+        {
+          "id": "1-0-4-november-20-2026",
+          "title": "1.0.4 (November 20, 2026)",
+          "text": "The pan-and-zoom effect was renamed Pan & Zoom . Projects that use the old name keep working."
+        },
+        {
+          "id": "1-0-3-november-20-2026",
+          "title": "1.0.3 (November 20, 2026)",
+          "text": "Effect descriptions and documentation no longer name other products."
+        },
+        {
+          "id": "1-0-2-november-20-2026",
+          "title": "1.0.2 (November 20, 2026)",
+          "text": "Works with either Track order setting (top or bottom track in front); the panel’s + buttons put new title tracks in front. Fixed installing presets on a REAPER that had never saved a preset."
+        },
+        {
+          "id": "1-0-1-november-20-2026",
+          "title": "1.0.1 (November 20, 2026)",
+          "text": "Lower thirds, titles, credits and callouts no longer black out the video in projects whose video settings stretch items to the project size."
+        },
+        {
+          "id": "1-0-0-november-20-2026",
+          "title": "1.0.0 (November 20, 2026)",
+          "text": "First release: 40 Video Processor effects with the control panel, the manual and the AI reference."
+        }
+      ]
+    },
+    {
+      "id": "license-and-links",
+      "title": "License, links and tutorials",
+      "url": "license-and-links.html",
+      "number": 20,
+      "summary": "The MIT license, where to get the pack, the tutorial videos, and how to report a problem.",
+      "sections": [
+        {
+          "id": "license",
+          "title": "License",
+          "text": "Larry Seyer Video Effects is free and open source under the MIT License . Copyright (c) 2026 Larry Seyer. You can use it in any project, commercial or not, and you can copy, change and share it, as long as the copyright and license notice go with it. The full text is in the LICENSE file . REAPER itself isn’t part of this pack. ReaPack and ReaImGui are separate free projects."
+        },
+        {
+          "id": "links",
+          "title": "Links",
+          "text": "Product page: larryseyer.com/pages/projects/larry-seyer-video-effects.html Source code and issues: github.com/larryseyer/larry-seyer-video-effects ReaPack repository address: https://raw.githubusercontent.com/larryseyer/larry-seyer-video-effects/main/index.xml ReaPack: reapack.com"
+        },
+        {
+          "id": "tutorial-videos",
+          "title": "Tutorial videos",
+          "text": "I made a series of short tutorial videos that walk through the pack, starting with installing it and adding your first effect. You’ll find them on my channel, linked from the product page. # Tutorial Goes with 1 Install and your first effect Installing and updating 2 Control panel tour The control panel 3 Multicam switching and lining up by audio The multicam switcher 4 Spotlight and Picture-in-Picture Tutorial toolkit , Transform 5 Tutorial toolkit Tutorial toolkit 6 Titles and lower thirds Titles 7 Transitions Transitions 8 Color and looks Color 9 Placement and framing Transform 10 Compose and time Compose , Time 11 Looks and motion Look"
+        },
+        {
+          "id": "reporting-a-problem",
+          "title": "Reporting a problem",
+          "text": "If something doesn’t work the way this manual says, please open an issue on the GitHub page . Tell me your pack version (shown in ReaPack), what you did, what you expected and what happened. A short screen recording or a small project helps a lot."
+        }
+      ]
+    }
+  ]
+}
