@@ -79,6 +79,67 @@
       .anc-table td { border-bottom: 0; padding: .3rem .8rem; }
       .anc-table td::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent); }
     }
+
+    /* Family tree chart */
+    .anc-doc [id], #family-tree [id] { scroll-margin-top: 90px; }
+    .anc-doc h3:target, .anc-doc h4:target { color: var(--color-accent); }
+    .tree-intro { margin-bottom: var(--space-sm); }
+    .tree-intro .label { display: inline-block; margin-bottom: .6rem; }
+    .tree-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: 0 0 var(--space-xs); }
+    .tree-legend__line { display: inline-flex; align-items: center; gap: .5rem; margin-left: .6rem; font-size: .8rem; color: var(--color-text-secondary); }
+    .tree-legend__dash { display: inline-block; width: 28px; border-top: 2px dashed var(--color-accent-3); }
+    .tree-hint { font-size: .8rem; color: var(--color-text-secondary); margin: 0 0 var(--space-xs); }
+    .t-scroller { --tn-w: 204px; --tn-gap: 18px; overflow-x: auto; overflow-y: hidden; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; padding: var(--space-sm); }
+    .t-scroller:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+    .t-inner { width: max-content; }
+    .t-gens { display: flex; margin-bottom: .6rem; padding-bottom: .5rem; border-bottom: 1px solid var(--color-border); }
+    .t-gens span { flex: 0 0 calc(var(--tn-w) + var(--tn-gap) * 2); font-family: var(--font-mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); }
+    .t-root, .t-kids { list-style: none; margin: 0; padding: 0; }
+    .t-item { position: relative; display: flex; align-items: center; padding: 2px 0 2px var(--tn-gap); }
+    .t-root > .t-item { padding-left: 0; }
+    .t-kids { position: relative; display: flex; flex-direction: column; margin-left: var(--tn-gap); }
+    /* connectors */
+    .t-item::before { content: ""; position: absolute; left: 0; top: 50%; width: var(--tn-gap); border-top: 2px solid var(--color-border-lit); }
+    .t-item::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--color-border-lit); }
+    .t-item:first-child::after { top: 50%; }
+    .t-item:last-child::after { bottom: 50%; }
+    .t-item:only-child::after { display: none; }
+    .t-root > .t-item::before, .t-root > .t-item::after { display: none; }
+    .t-kids::before { content: ""; position: absolute; left: calc(var(--tn-gap) * -1); top: 50%; width: var(--tn-gap); border-top: 2px solid var(--color-border-lit); }
+    .t-un::before, .t-un::after { border-color: var(--color-accent-3); border-style: dashed; }
+    .t-kids--un::before { border-color: var(--color-accent-3); border-style: dashed; }
+    /* nodes */
+    .t-node { position: relative; display: block; box-sizing: border-box; width: var(--tn-w); padding: .38rem .5rem .42rem .8rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 5px; color: var(--color-text); text-decoration: none; }
+    .t-node::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: 5px 0 0 5px; background: var(--stripe, var(--color-border-lit)); }
+    .t-node:hover, .t-node:focus-visible { background: var(--color-surface-2); border-color: var(--color-accent); color: var(--color-text); }
+    .t-node:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+    .t-node--ph { background: transparent; border-style: dashed; border-color: var(--color-accent-3); }
+    .t-name { display: block; font-size: .82rem; font-weight: 600; line-height: 1.25; }
+    .t-meta { display: block; margin-top: .12rem; font-size: .7rem; line-height: 1.3; color: var(--color-text-secondary); }
+    .t-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+    .t-tag { display: inline-block; font-family: var(--font-mono); font-size: .56rem; line-height: 1; letter-spacing: .07em; padding: .22em .5em; border: 1px solid currentColor; border-radius: 100px; white-space: nowrap; }
+    .t-tag--rec { color: var(--color-accent-2); }
+    .t-tag--ff { color: var(--color-accent); }
+    .t-tag--lb { color: #b8a3f0; }
+    .t-tag--tr { color: #8f99a8; }
+    .t-tag--un { color: var(--color-accent-3); border-style: dashed; }
+    .t-tag--none { color: var(--color-text-secondary); border-style: dashed; }
+    .tree-legend .t-tag { font-size: .62rem; }
+    @media (max-width: 700px) {
+      .tree-hint, .t-gens { display: none; }
+      .t-scroller { overflow: visible; padding: var(--space-xs) .6rem var(--space-xs) .4rem; }
+      .t-inner { width: auto; }
+      .t-item { display: block; padding: 3px 0 3px 16px; }
+      .t-kids { display: block; margin-left: 0; }
+      .t-kids::before { display: none; }
+      .t-node { width: auto; }
+      .t-item::before { left: 8px; top: 25px; width: 8px; }
+      .t-item::after { left: 8px; top: 0; bottom: 0; }
+      .t-item:first-child::after { top: 0; }
+      .t-item:last-child::after, .t-item:only-child::after { display: block; bottom: auto; height: 26px; }
+      .t-tag { font-size: .54rem; }
+      .tree-legend__line { margin-left: 0; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -125,6 +186,31 @@
         </ul>
       </div>
     </section>
+    <!-- Family tree -->
+    <section class="section" id="family-tree">
+      <div class="container">
+        <div class="anc-doc tree-intro">
+          <span class="label">Family tree</span>
+          <h2>The tree at a glance.</h2>
+          <p>Direct ancestors only. Select a name to open its entry below.</p>
+        </div>
+        <div class="tree-legend" aria-label="Legend">
+          <span class="t-tag t-tag--rec">RECORD</span>
+          <span class="t-tag t-tag--ff">FAMILY FILE</span>
+          <span class="t-tag t-tag--lb">LEFTY&rsquo;S BOOK</span>
+          <span class="t-tag t-tag--tr">TREE</span>
+          <span class="tree-legend__line"><i class="tree-legend__dash" aria-hidden="true"></i>Dashed line: link not proven</span>
+        </div>
+        <p class="tree-hint">Scroll sideways to follow the lines further back.</p>
+        <div class="t-scroller" tabindex="0" role="region" aria-label="Family tree, scrolls sideways">
+          <div class="t-inner">
+            <div class="t-gens" aria-hidden="true"><span>Larry</span><span>Parents</span><span>Grandparents</span><span>Great-grandparents</span><span>2nd great-grandparents</span><span>3rd great-grandparents</span><span>4th great-grandparents</span><span>5th great-grandparents</span><span>6th great-grandparents</span></div>
+            <ul class="t-root" aria-label="Family tree of Larry Seyer, from Larry back through eight generations"><li class="t-item"><a class="t-node" href="#pedigree-overview" style="--stripe:var(--color-border-lit)"><span class="t-name">Larry Seyer</span><span class="t-meta">born 1952</span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#pedigree-overview" style="--stripe:#b8a3f0"><span class="t-name">Lawrence Louis &ldquo;Lefty&rdquo; Seyer</span><span class="t-meta">born 1928</span><span class="t-tags"><span class="t-tag t-tag--lb">LEFTY&rsquo;S BOOK</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#phillip-jacob-seyer-1886-1961" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Phillip Jacob Seyer</span><span class="t-meta">1886&ndash;1961 &middot; b. Commerce, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#lorenz-lawrence-seyer-1856-1912" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Lorenz &ldquo;Lawrence&rdquo; Seyer</span><span class="t-meta">1856&ndash;1912</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#joseph-frank-joseph-seyer-1824-25-1905-the-immigrant" style="--stripe:var(--color-accent)"><span class="t-name">Joseph (&ldquo;Frank Joseph&rdquo;) Seyer</span><span class="t-meta">1824/25&ndash;1905 &middot; b. Alsace, France</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node t-node--ph" href="#joseph-frank-joseph-seyer-1824-25-1905-the-immigrant" style="--stripe:var(--color-border-lit)"><span class="t-name">Parents unknown</span><span class="t-meta">home village unproven</span><span class="t-tags"><span class="t-tag t-tag--un">UNPROVEN</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#wife-richardia-wanc-wantz-seyer-c-1834-1883" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Richardia (Wanc / Wantz) Seyer</span><span class="t-meta">c. 1834&ndash;1883 &middot; b. Alsace</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#wife-richardia-wanc-wantz-seyer-c-1834-1883" style="--stripe:#8f99a8"><span class="t-name">Mary A. Wantz</span><span class="t-meta">b. about 1800 &middot; Stark County, Ohio in 1880</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#wife-mary-elisabeth-urhahn-1864-1905" style="--stripe:var(--color-accent)"><span class="t-name">Mary Elisabeth Urhahn</span><span class="t-meta">1864&ndash;1905 &middot; b. Fort Wayne, Indiana (or Ohio)</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#wife-mary-elisabeth-urhahn-1864-1905" style="--stripe:var(--color-accent)"><span class="t-name">Peter Urhahn</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li><li class="t-item"><a class="t-node" href="#wife-mary-elisabeth-urhahn-1864-1905" style="--stripe:var(--color-accent)"><span class="t-name">Elisabeth Kunz</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#alvina-christine-dohogne-1887-1975" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Alvina Christine Dohogne</span><span class="t-meta">1887&ndash;1975 &middot; b. Kelso, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#constantine-constant-dohogne-1842-1927-the-immigrant" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Constantine &ldquo;Constant&rdquo; Dohogne</span><span class="t-meta">1842&ndash;1927 &middot; b. Francorchamps (Ster), Belgium</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-joseph-john-joseph-dohogne-1813-1874-marie-anne-dechamps-1812-1874-the-immigrant-couple" style="--stripe:var(--color-accent-2)"><span class="t-name">Jean Joseph (&ldquo;John Joseph&rdquo;) Dohogne</span><span class="t-meta">1813&ndash;1874 &middot; b. Ster, Belgium</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Jean Joseph Dohogne</span><span class="t-meta">1773&ndash;1825 &middot; b. Ster</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#hubert-dohogne-1740-1804" style="--stripe:#8f99a8"><span class="t-name">Hubert Dohogne</span><span class="t-meta">1740&ndash;1804 &middot; b. Ster</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Nicolas Dohogne</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Marie Lemaire</span><span class="t-meta">1711&ndash;1785 &middot; b. Francorchamps</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Nicolas Colinet Lemaire</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Jeanne Querin Dohogne</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li><li class="t-item t-un"><a class="t-node" href="#hubert-dohogne-1740-1804" style="--stripe:#8f99a8"><span class="t-name">Marie Fran&ccedil;oise Lebovette</span><span class="t-meta">wife&rsquo;s identity to be checked</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Anne Catherine Collin</span><span class="t-meta">1773&ndash;1838 &middot; b. Ster</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Pierre Colin</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Anne-Marie Bertrand Sevrin</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#jean-joseph-john-joseph-dohogne-1813-1874-marie-anne-dechamps-1812-1874-the-immigrant-couple" style="--stripe:var(--color-accent-2)"><span class="t-name">Marie Anne Dechamps</span><span class="t-meta">1812&ndash;1874 &middot; b. Francorchamps or Ster</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Henri Martin Dechamps</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Henri Dechamps</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Marie Michel</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Marie (Anne) Catherine Jacob</span><span class="t-meta">of Hockay</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">George Jacob</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Geniton Beaujean</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#rosena-heisserer-1849-1936" style="--stripe:#8f99a8"><span class="t-name">Rosena Heisserer</span><span class="t-meta">1849&ndash;1936 &middot; b. New Hamburg, Missouri</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#anton-antoine-heisserer-1810-1885-anna-katharina-hahn-1809-1871-immigrants-from-schirrhein-alsace" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Anton (Antoine) Heisserer</span><span class="t-meta">1810&ndash;1885 &middot; baptized at Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-georges-heisserer-b-1774-marie-anne-walter-1775-1833" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Jean Georges Heisserer</span><span class="t-meta">b. 1774</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item"><a class="t-node" href="#jean-georges-heisserer-b-1774-marie-anne-walter-1775-1833" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Marie Anne Walter</span><span class="t-meta">1775&ndash;1833</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#anton-antoine-heisserer-1810-1885-anna-katharina-hahn-1809-1871-immigrants-from-schirrhein-alsace" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Anna Katharina Hahn</span><span class="t-meta">1809&ndash;1871 &middot; baptized at Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#ignace-hahn-1780-1862-barbara-schmitter-1780-1830" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Ignace Hahn</span><span class="t-meta">1780&ndash;1862</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-pierre-hahn-1745-1798-regina-halter-1742-1825" style="--stripe:#8f99a8"><span class="t-name">Jean-Pierre Hahn</span><span class="t-meta">1745&ndash;1798 &middot; Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item"><a class="t-node" href="#jean-pierre-hahn-1745-1798-regina-halter-1742-1825" style="--stripe:#8f99a8"><span class="t-name">Regina Halter</span><span class="t-meta">1742&ndash;1825 &middot; Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#ignace-hahn-1780-1862-barbara-schmitter-1780-1830" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Barbara Schmitter</span><span class="t-meta">1780&ndash;1830</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#pedigree-overview" style="--stripe:var(--color-border-lit)"><span class="t-name">Ida Mae Glasscock</span><span class="t-meta">born 1928</span><span class="t-tags"><span class="t-tag t-tag--none">NO LABEL</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#theodore-douglas-glasscock-1905-1981" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Theodore Douglas Glasscock</span><span class="t-meta">1905&ndash;1981 &middot; b. Oran, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#william-price-glasscock-ii-1844-1928" style="--stripe:var(--color-accent)"><span class="t-name">William Price Glasscock II</span><span class="t-meta">1844&ndash;1928</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#william-price-glasscock-i-maggie-elizabeth-price" style="--stripe:var(--color-accent)"><span class="t-name">William Price Glasscock I</span><span class="t-meta">no dates or places known</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li><li class="t-item"><a class="t-node" href="#william-price-glasscock-i-maggie-elizabeth-price" style="--stripe:var(--color-accent)"><span class="t-name">Maggie Elizabeth Price</span><span class="t-meta">no dates or places known</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#wife-ida-mildred-jenkins-1861-1915" style="--stripe:var(--color-accent)"><span class="t-name">Ida Mildred Jenkins</span><span class="t-meta">1861&ndash;1915 &middot; b. West Virginia</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#irmina-catherine-glaus" style="--stripe:var(--color-accent)"><span class="t-name">Irmina Catherine Glaus</span><span class="t-meta">b. 1907 &middot; New Hamburg, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#george-glaus-1883-1956" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,var(--color-accent) 50% 100%)"><span class="t-name">George Glaus</span><span class="t-meta">1883&ndash;1956</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node t-node--ph" href="#george-glaus-1883-1956" style="--stripe:var(--color-border-lit)"><span class="t-name">Parents not yet identified</span><span class="t-meta">link to the 1840 Schirrhein settlers unproven</span><span class="t-tags"><span class="t-tag t-tag--un">UNPROVEN</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#wife-theresa-thresia-schlosser-1886" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,var(--color-accent) 50% 100%)"><span class="t-name">Theresa (Thresia) Schlosser</span><span class="t-meta">1886&ndash;? &middot; b. Charleston, Missouri</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#wife-theresa-thresia-schlosser-1886" style="--stripe:var(--color-accent-2)"><span class="t-name">Nicholas &ldquo;Nick&rdquo; Schlosser</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item"><a class="t-node" href="#wife-theresa-thresia-schlosser-1886" style="--stripe:var(--color-accent-2)"><span class="t-name">Mary Blas</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li></ul></li></ul></li></ul></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Pedigree overview -->
     <section class="section" id="pedigree-overview">
       <div class="container anc-doc">
@@ -463,17 +549,31 @@
   <script>
     // Open a collapsed line when a link or the URL points inside it.
     (function () {
-      function openTarget() {
-        var id = decodeURIComponent(location.hash.slice(1));
-        if (!id) return;
-        var el = document.getElementById(id);
+      function openChain(el) {
         while (el) {
           if (el.tagName === 'DETAILS') el.open = true;
           el = el.parentElement;
         }
       }
+      function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        openChain(document.getElementById(id));
+      }
       window.addEventListener('hashchange', openTarget);
       openTarget();
+      // Family tree: open the target line first, then jump to it.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a.t-node') : null;
+        if (!a) return;
+        var id = decodeURIComponent(a.getAttribute('href').slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        openChain(el);
+        if (history.pushState) history.pushState(null, '', '#' + id);
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     })();
   </script>
 </body>
