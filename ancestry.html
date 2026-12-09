@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TS207FNV53"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TS207FNV53');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Ancestry of Larry Seyer - the Seyer, Dohogne, Glasscock and Glaus family lines, from Alsace and the Belgian Ardennes to Scott County, Missouri, with a confidence label on every entry.">
+  <meta property="og:title" content="The Ancestry of Larry Seyer">
+  <meta property="og:description" content="The Seyer, Dohogne, Glasscock and Glaus family lines, from Alsace and the Belgian Ardennes to Scott County, Missouri, with a confidence label on every entry.">
+  <meta property="og:image" content="https://larryseyer.com/images/ls-share-card.jpg">
+  <meta property="og:url" content="https://larryseyer.com/ancestry.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>The Ancestry of Larry Seyer</title>
+  <link rel="canonical" href="https://larryseyer.com/ancestry.html">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    /* Ancestry page */
+    .anc-doc { max-width: 860px; }
+    .project-hero h1 { max-width: none; }
+    .anc-doc h2 { margin-bottom: 1.25rem; }
+    .anc-doc h3 { margin: 2rem 0 .75rem; color: var(--color-text); }
+    .anc-doc h4 { margin: 1.5rem 0 .6rem; color: var(--color-accent-2); font-weight: 600; }
+    .anc-doc h5 { margin: 1.25rem 0 .5rem; color: var(--color-text); font-weight: 600; font-size: 1rem; }
+    .anc-doc p { max-width: 72ch; }
+    .anc-doc strong { color: var(--color-text); font-weight: 600; }
+
+    .anc-list { list-style: none; margin: .25rem 0 0; padding: 0; }
+    .anc-list li { position: relative; padding: .3rem 0 .3rem 1.2rem; color: #b9bcc1; }
+    .anc-list li::before { content: ""; position: absolute; left: .15rem; top: .95em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+    .anc-list .anc-list { margin: .2rem 0 .2rem .6rem; }
+    .anc-list .anc-list li::before { background: transparent; border: 1px solid var(--color-accent-2); width: 5px; height: 5px; }
+    .anc-list li.anc-list-note { padding-left: 1.2rem; }
+    .anc-list li.anc-list-note::before { display: none; }
+
+    .anc-conf { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .03em; color: var(--color-accent); white-space: normal; }
+
+    .anc-note { margin: 1.5rem 0 .5rem; padding: .9rem 1.2rem; border-left: 3px solid var(--color-accent-3); background: var(--color-surface); border-radius: 0 4px 4px 0; }
+    .anc-note p { margin: 0; }
+
+    /* Collapsible grandparent lines and nested sub-lines */
+    .anc-line, .anc-sub { border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 6px; }
+    .anc-sub { margin-top: 2rem; background: var(--color-surface-2); }
+    .anc-line > summary, .anc-sub > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; }
+    .anc-line > summary::-webkit-details-marker, .anc-sub > summary::-webkit-details-marker { display: none; }
+    .anc-line > summary::after, .anc-sub > summary::after { content: ""; flex: 0 0 auto; width: .7rem; height: .7rem; margin-left: auto; border-right: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent); transform: rotate(45deg); transition: transform .2s ease; }
+    .anc-line[open] > summary::after, .anc-sub[open] > summary::after { transform: rotate(-135deg); }
+    .anc-line > summary h2, .anc-sub > summary h3 { margin: 0; }
+    .anc-line > summary h2 { font-size: clamp(1.5rem, 3.2vw, 2.3rem); }
+    .anc-sub > summary h3 { font-size: clamp(1.15rem, 2.4vw, 1.45rem); }
+    .anc-line__body, .anc-sub__body { padding: .25rem 1.4rem 1.6rem; border-top: 1px solid var(--color-border); }
+    .anc-line__body > h3:first-child, .anc-sub__body > h4:first-child { margin-top: 1.1rem; }
+    .anc-line-section { padding: .6rem 0; border-top: 0; }
+    .anc-line-section + .anc-line-section { padding-top: 0; }
+    #pedigree-overview + .anc-line-section { padding-top: 0; }
+
+    /* Immigrant table */
+    .anc-table-wrap { overflow-x: auto; margin-top: .5rem; }
+    .anc-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .anc-table th, .anc-table td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--color-border); color: #b9bcc1; }
+    .anc-table th { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent); font-weight: 400; }
+
+    .anc-doc a { overflow-wrap: anywhere; }
+
+    @media (max-width: 600px) {
+      .anc-line > summary, .anc-sub > summary { padding: .9rem 1rem; gap: .6rem; }
+      .anc-line__body, .anc-sub__body { padding: .25rem 1rem 1.25rem; }
+      .anc-table, .anc-table tbody, .anc-table tr, .anc-table td { display: block; width: 100%; }
+      .anc-table thead { display: none; }
+      .anc-table tr { border: 1px solid var(--color-border); border-radius: 6px; margin-bottom: .8rem; padding: .3rem .2rem; }
+      .anc-table td { border-bottom: 0; padding: .3rem .8rem; }
+      .anc-table td::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent); }
+    }
+
+    /* Family tree chart */
+    .anc-doc [id], #family-tree [id] { scroll-margin-top: 90px; }
+    .anc-doc h3:target, .anc-doc h4:target, .anc-doc h5:target { color: var(--color-accent); }
+    .tree-intro { margin-bottom: var(--space-sm); }
+    .tree-intro .label { display: inline-block; margin-bottom: .6rem; }
+    .tree-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: 0 0 var(--space-xs); }
+    .tree-legend__line { display: inline-flex; align-items: center; gap: .5rem; margin-left: .6rem; font-size: .8rem; color: var(--color-text-secondary); }
+    .tree-legend__dash { display: inline-block; width: 28px; border-top: 2px dashed var(--color-accent-3); }
+    .tree-hint { font-size: .8rem; color: var(--color-text-secondary); margin: 0 0 var(--space-xs); }
+    .t-scroller { --tn-w: 204px; --tn-gap: 18px; overflow-x: auto; overflow-y: hidden; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; padding: var(--space-sm); }
+    .t-scroller:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+    .t-inner { width: max-content; }
+    .t-gens { display: flex; margin-bottom: .6rem; padding-bottom: .5rem; border-bottom: 1px solid var(--color-border); }
+    .t-gens span { flex: 0 0 calc(var(--tn-w) + var(--tn-gap) * 2); font-family: var(--font-mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); }
+    .t-root, .t-kids { list-style: none; margin: 0; padding: 0; }
+    .t-item { position: relative; display: flex; align-items: center; padding: 2px 0 2px var(--tn-gap); }
+    .t-root > .t-item { padding-left: 0; }
+    .t-kids { position: relative; display: flex; flex-direction: column; margin-left: var(--tn-gap); }
+    /* connectors */
+    .t-item::before { content: ""; position: absolute; left: 0; top: 50%; width: var(--tn-gap); border-top: 2px solid var(--color-border-lit); }
+    .t-item::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--color-border-lit); }
+    .t-item:first-child::after { top: 50%; }
+    .t-item:last-child::after { bottom: 50%; }
+    .t-item:only-child::after { display: none; }
+    .t-root > .t-item::before, .t-root > .t-item::after { display: none; }
+    .t-kids::before { content: ""; position: absolute; left: calc(var(--tn-gap) * -1); top: 50%; width: var(--tn-gap); border-top: 2px solid var(--color-border-lit); }
+    .t-un::before, .t-un::after { border-color: var(--color-accent-3); border-style: dashed; }
+    .t-kids--un::before { border-color: var(--color-accent-3); border-style: dashed; }
+    /* nodes */
+    .t-node { position: relative; display: block; box-sizing: border-box; width: var(--tn-w); padding: .38rem .5rem .42rem .8rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 5px; color: var(--color-text); text-decoration: none; }
+    .t-node::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: 5px 0 0 5px; background: var(--stripe, var(--color-border-lit)); }
+    .t-node:hover, .t-node:focus-visible { background: var(--color-surface-2); border-color: var(--color-accent); color: var(--color-text); }
+    .t-node:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+    .t-node--ph { background: transparent; border-style: dashed; border-color: var(--color-accent-3); }
+    .t-name { display: block; font-size: .82rem; font-weight: 600; line-height: 1.25; }
+    .t-meta { display: block; margin-top: .12rem; font-size: .7rem; line-height: 1.3; color: var(--color-text-secondary); }
+    .t-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+    .t-tag { display: inline-block; font-family: var(--font-mono); font-size: .56rem; line-height: 1; letter-spacing: .07em; padding: .22em .5em; border: 1px solid currentColor; border-radius: 100px; white-space: nowrap; }
+    .t-tag--rec { color: var(--color-accent-2); }
+    .t-tag--ff { color: var(--color-accent); }
+    .t-tag--lb { color: #b8a3f0; }
+    .t-tag--tr { color: #8f99a8; }
+    .t-tag--un { color: var(--color-accent-3); border-style: dashed; }
+    .t-tag--none { color: var(--color-text-secondary); border-style: dashed; }
+    .tree-legend .t-tag { font-size: .62rem; }
+    @media (max-width: 700px) {
+      .tree-hint, .t-gens { display: none; }
+      .t-scroller { overflow: visible; padding: var(--space-xs) .6rem var(--space-xs) .4rem; }
+      .t-inner { width: auto; }
+      .t-item { display: block; padding: 3px 0 3px 16px; }
+      .t-kids { display: block; margin-left: 0; }
+      .t-kids::before { display: none; }
+      .t-node { width: auto; }
+      .t-item::before { left: 8px; top: 25px; width: 8px; }
+      .t-item::after { left: 8px; top: 0; bottom: 0; }
+      .t-item:first-child::after { top: 0; }
+      .t-item:last-child::after, .t-item:only-child::after { display: block; bottom: auto; height: 26px; }
+      .t-tag { font-size: .54rem; }
+      .tree-legend__line { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">Larry Seyer</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav">
+        <a href="/pages/work.html">Work</a>
+        <a href="/pages/clients.html">Clients</a>
+        <a href="/pages/work.html#press">Press</a>
+        <a href="/pages/projects.html">Projects</a>
+        <a href="/pages/music.html">Music</a>
+        <a href="/pages/live.html">Live</a>
+        <a href="/pages/kits.html">Drum Kits</a>
+        <a href="/pages/connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="project-hero">
+      <div class="container">
+        <h1>The Ancestry of Larry Seyer</h1>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="section" id="introduction">
+      <div class="container anc-doc">
+        <h2>Introduction</h2>
+        <p>Larry Seyer is a musician and producer based in Austin, Texas. His family story begins in two small Catholic farming villages of Europe and ends in the river-bottom country of Scott County, Missouri.</p>
+        <p>On his father&rsquo;s side, the families came from Alsace (Schirrhein and its neighbors near Haguenau) and from the Belgian Ardennes (Ster and Francorchamps, near Spa). In the 1840s and 1850s they settled around New Hamburg and Kelso, Missouri.</p>
+        <p>On his mother&rsquo;s side, the Glaus and Schlosser families were part of the same Alsatian settlement. The Glasscock family, through a Virginia-born great-grandmother and a great-grandfather born in Missouri (his death certificate says Kentucky), brings in an older American line.</p>
+        <p>This page brings together Larry&rsquo;s own 1995 family file, his father&rsquo;s memoir, and public records. Every entry carries a confidence label, and unproven links are marked as such.</p>
+        <p><strong>Confidence labels:</strong></p>
+        <ul class="anc-list">
+        <li><strong>RECORD:</strong> a record, an index, a memorial or a published history.</li>
+        <li><strong>FAMILY FILE:</strong> Larry&rsquo;s 1995 research.</li>
+        <li><strong>LEFTY&rsquo;S BOOK:</strong> the memoir of Larry&rsquo;s father.</li>
+        <li><strong>TREE:</strong> online family trees only, so less certain.</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Family tree -->
+    <section class="section" id="family-tree">
+      <div class="container">
+        <div class="anc-doc tree-intro">
+          <span class="label">Family tree</span>
+          <h2>The tree at a glance.</h2>
+          <p>Direct ancestors only. Select a name to open its entry below.</p>
+        </div>
+        <div class="tree-legend" aria-label="Legend">
+          <span class="t-tag t-tag--rec">RECORD</span>
+          <span class="t-tag t-tag--ff">FAMILY FILE</span>
+          <span class="t-tag t-tag--lb">LEFTY&rsquo;S BOOK</span>
+          <span class="t-tag t-tag--tr">TREE</span>
+          <span class="tree-legend__line"><i class="tree-legend__dash" aria-hidden="true"></i>Dashed line: link not proven</span>
+        </div>
+        <p class="tree-hint">Scroll sideways to follow the lines further back.</p>
+        <div class="t-scroller" tabindex="0" role="region" aria-label="Family tree, scrolls sideways">
+          <div class="t-inner">
+            <div class="t-gens" aria-hidden="true"><span>Larry</span><span>Parents</span><span>Grandparents</span><span>Great-grandparents</span><span>2nd great-grandparents</span><span>3rd great-grandparents</span><span>4th great-grandparents</span><span>5th great-grandparents</span><span>6th great-grandparents</span></div>
+            <ul class="t-root" aria-label="Family tree of Larry Seyer, from Larry back through eight generations"><li class="t-item"><a class="t-node" href="#pedigree-overview" style="--stripe:var(--color-border-lit)"><span class="t-name">Larry Seyer</span><span class="t-meta">born 1952</span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#pedigree-overview" style="--stripe:#b8a3f0"><span class="t-name">Lawrence Louis &ldquo;Lefty&rdquo; Seyer</span><span class="t-meta">born 1928</span><span class="t-tags"><span class="t-tag t-tag--lb">LEFTY&rsquo;S BOOK</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#phillip-jacob-seyer-1886-1961" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Phillip Jacob Seyer</span><span class="t-meta">1886&ndash;1961 &middot; b. Commerce, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#lorenz-lawrence-seyer-1856-1912" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Lorenz &ldquo;Lawrence&rdquo; Seyer</span><span class="t-meta">1856&ndash;1912</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#joseph-frank-joseph-seyer-1824-25-1905-the-immigrant" style="--stripe:var(--color-accent)"><span class="t-name">Joseph (&ldquo;Frank Joseph&rdquo;) Seyer</span><span class="t-meta">1824/25&ndash;1905 &middot; b. Alsace, France</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node t-node--ph" href="#joseph-frank-joseph-seyer-1824-25-1905-the-immigrant" style="--stripe:var(--color-border-lit)"><span class="t-name">Parents unknown</span><span class="t-meta">home village unproven</span><span class="t-tags"><span class="t-tag t-tag--un">UNPROVEN</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#wife-richardia-wanc-wantz-seyer-c-1834-1883" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Richardia (Wanc / Wantz) Seyer</span><span class="t-meta">c. 1834&ndash;1883 &middot; b. Alsace</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#wife-richardia-wanc-wantz-seyer-c-1834-1883" style="--stripe:#8f99a8"><span class="t-name">Mary A. Wantz</span><span class="t-meta">b. about 1800 &middot; Stark County, Ohio in 1880</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#wife-mary-elisabeth-urhahn-1864-1905" style="--stripe:var(--color-accent)"><span class="t-name">Mary Elisabeth Urhahn</span><span class="t-meta">1864&ndash;1905 &middot; b. Fort Wayne, Indiana (or Ohio)</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#wife-mary-elisabeth-urhahn-1864-1905" style="--stripe:var(--color-accent)"><span class="t-name">Peter Urhahn</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li><li class="t-item"><a class="t-node" href="#wife-mary-elisabeth-urhahn-1864-1905" style="--stripe:var(--color-accent)"><span class="t-name">Elisabeth Kunz</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#alvina-christine-dohogne-1887-1975" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Alvina Christine Dohogne</span><span class="t-meta">1887&ndash;1975 &middot; b. Kelso, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#constantine-constant-dohogne-1842-1927-the-immigrant" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Constantine &ldquo;Constant&rdquo; Dohogne</span><span class="t-meta">1842&ndash;1927 &middot; b. Francorchamps (Ster), Belgium</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-joseph-john-joseph-dohogne-1813-1874-marie-anne-dechamps-1812-1874-the-immigrant-couple" style="--stripe:var(--color-accent-2)"><span class="t-name">Jean Joseph (&ldquo;John Joseph&rdquo;) Dohogne</span><span class="t-meta">1813&ndash;1874 &middot; b. Ster, Belgium</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Jean Joseph Dohogne</span><span class="t-meta">1773&ndash;1825 &middot; b. Ster</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#hubert-dohogne-1740-1804" style="--stripe:#8f99a8"><span class="t-name">Hubert Dohogne</span><span class="t-meta">1740&ndash;1804 &middot; b. Ster</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Nicolas Dohogne</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Marie Lemaire</span><span class="t-meta">1711&ndash;1785 &middot; b. Francorchamps</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Nicolas Colinet Lemaire</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#nicolas-dohogne-marie-lemaire" style="--stripe:#8f99a8"><span class="t-name">Jeanne Querin Dohogne</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li><li class="t-item t-un"><a class="t-node" href="#hubert-dohogne-1740-1804" style="--stripe:#8f99a8"><span class="t-name">Marie Fran&ccedil;oise Lebovette</span><span class="t-meta">wife&rsquo;s identity to be checked</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Anne Catherine Collin</span><span class="t-meta">1773&ndash;1838 &middot; b. Ster</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Pierre Colin</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838" style="--stripe:#8f99a8"><span class="t-name">Anne-Marie Bertrand Sevrin</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#jean-joseph-john-joseph-dohogne-1813-1874-marie-anne-dechamps-1812-1874-the-immigrant-couple" style="--stripe:var(--color-accent-2)"><span class="t-name">Marie Anne Dechamps</span><span class="t-meta">1812&ndash;1874 &middot; b. Francorchamps or Ster</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Henri Martin Dechamps</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Henri Dechamps</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Marie Michel</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Marie (Anne) Catherine Jacob</span><span class="t-meta">of Hockay</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">George Jacob</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#henri-martin-dechamps-marie-anne-catherine-jacob" style="--stripe:var(--color-accent-2)"><span class="t-name">Geniton Beaujean</span><span class="t-meta">identification probable</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#rosena-heisserer-1849-1936" style="--stripe:#8f99a8"><span class="t-name">Rosena Heisserer</span><span class="t-meta">1849&ndash;1936 &middot; b. New Hamburg, Missouri</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#anton-antoine-heisserer-1810-1885-anna-katharina-hahn-1809-1871-immigrants-from-schirrhein-alsace" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Anton (Antoine) Heisserer</span><span class="t-meta">1810&ndash;1885 &middot; baptized at Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-georges-heisserer-b-1774-marie-anne-walter-1775-1833" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Jean Georges Heisserer</span><span class="t-meta">b. 1774</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item"><a class="t-node" href="#jean-georges-heisserer-b-1774-marie-anne-walter-1775-1833" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Marie Anne Walter</span><span class="t-meta">1775&ndash;1833</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#anton-antoine-heisserer-1810-1885-anna-katharina-hahn-1809-1871-immigrants-from-schirrhein-alsace" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Anna Katharina Hahn</span><span class="t-meta">1809&ndash;1871 &middot; baptized at Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#ignace-hahn-1780-1862-barbara-schmitter-1780-1830" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Ignace Hahn</span><span class="t-meta">1780&ndash;1862</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#jean-pierre-hahn-1745-1798-regina-halter-1742-1825" style="--stripe:#8f99a8"><span class="t-name">Jean-Pierre Hahn</span><span class="t-meta">1745&ndash;1798 &middot; Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li><li class="t-item"><a class="t-node" href="#jean-pierre-hahn-1745-1798-regina-halter-1742-1825" style="--stripe:#8f99a8"><span class="t-name">Regina Halter</span><span class="t-meta">1742&ndash;1825 &middot; Schirrhein</span><span class="t-tags"><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#ignace-hahn-1780-1862-barbara-schmitter-1780-1830" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,#8f99a8 50% 100%)"><span class="t-name">Barbara Schmitter</span><span class="t-meta">1780&ndash;1830</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--tr">TREE</span></span></a></li></ul></li></ul></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#pedigree-overview" style="--stripe:var(--color-border-lit)"><span class="t-name">Ida Mae Glasscock</span><span class="t-meta">born 1928</span><span class="t-tags"><span class="t-tag t-tag--none">NO LABEL</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#theodore-douglas-glasscock-1905-1981" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Theodore Douglas Glasscock</span><span class="t-meta">1905&ndash;1981 &middot; b. Oran, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#william-price-glasscock-ii-1844-1928" style="--stripe:var(--color-accent-2)"><span class="t-name">William Price Glasscock II</span><span class="t-meta">1844&ndash;1928</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node" href="#william-s-parents-two-conflicting-accounts" style="--stripe:var(--color-accent-2)"><span class="t-name">John Glascock</span><span class="t-meta">probable father &middot; 52 in the 1850 census &middot; b. North Carolina</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#william-s-parents-two-conflicting-accounts" style="--stripe:var(--color-accent)"><span class="t-name">William Price Glasscock I</span><span class="t-meta">family file account &middot; no dates or places known</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li><li class="t-item t-un"><a class="t-node" href="#william-s-parents-two-conflicting-accounts" style="--stripe:var(--color-accent)"><span class="t-name">Maggie Elizabeth Price</span><span class="t-meta">family file account &middot; no dates or places known</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#wife-ida-mildred-jenkins-1861-1915" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,var(--color-accent) 50% 100%)"><span class="t-name">Ida Mildred Jenkins</span><span class="t-meta">1861&ndash;1915 &middot; b. Virginia</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#her-parents-from-the-1915-death-certificate-spellings-uncertain" style="--stripe:var(--color-accent-2)"><span class="t-name">Warren Jenkins</span><span class="t-meta">b. Virginia &middot; spelling uncertain</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item"><a class="t-node" href="#her-parents-from-the-1915-death-certificate-spellings-uncertain" style="--stripe:var(--color-accent-2)"><span class="t-name">Hannah Robert / Roberts</span><span class="t-meta">b. Virginia &middot; spelling uncertain</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li></ul></li><li class="t-item"><a class="t-node" href="#irmina-catherine-glaus" style="--stripe:linear-gradient(to bottom,var(--color-accent) 0% 50%,var(--color-accent-2) 50% 100%)"><span class="t-name">Irmina Catherine Glaus</span><span class="t-meta">1907&ndash;1999 &middot; b. New Hamburg, Missouri</span><span class="t-tags"><span class="t-tag t-tag--ff">FAMILY FILE</span><span class="t-tag t-tag--rec">RECORD</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#george-glaus-1883-1956" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,var(--color-accent) 50% 100%)"><span class="t-name">George Glaus</span><span class="t-meta">1883&ndash;1956</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids t-kids--un"><li class="t-item t-un"><a class="t-node t-node--ph" href="#george-glaus-1883-1956" style="--stripe:var(--color-border-lit)"><span class="t-name">Parents not yet identified</span><span class="t-meta">link to the 1840 Schirrhein settlers unproven</span><span class="t-tags"><span class="t-tag t-tag--un">UNPROVEN</span></span></a></li></ul></li><li class="t-item"><a class="t-node" href="#wife-theresa-thresia-schlosser-1886" style="--stripe:linear-gradient(to bottom,var(--color-accent-2) 0% 50%,var(--color-accent) 50% 100%)"><span class="t-name">Theresa (Thresia) Schlosser</span><span class="t-meta">1886&ndash;? &middot; b. Charleston, Missouri</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span><span class="t-tag t-tag--ff">FAMILY FILE</span></span></a><ul class="t-kids"><li class="t-item"><a class="t-node" href="#wife-theresa-thresia-schlosser-1886" style="--stripe:var(--color-accent-2)"><span class="t-name">Nicholas &ldquo;Nick&rdquo; Schlosser</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li><li class="t-item"><a class="t-node" href="#wife-theresa-thresia-schlosser-1886" style="--stripe:var(--color-accent-2)"><span class="t-name">Mary Blas</span><span class="t-tags"><span class="t-tag t-tag--rec">RECORD</span></span></a></li></ul></li></ul></li></ul></li></ul></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pedigree overview -->
+    <section class="section" id="pedigree-overview">
+      <div class="container anc-doc">
+        <h2>Pedigree overview</h2>
+        <p><strong>Larry Seyer</strong> (born 1952)</p>
+        <ul class="anc-list">
+        <li><strong>Father: Lawrence Louis &ldquo;Lefty&rdquo; Seyer</strong> (born 1928, Stoddard County, Missouri)<ul class="anc-list">
+        <li>Grandfather: <strong>Phillip Jacob Seyer</strong>, see the SEYER line</li>
+        <li>Grandmother: <strong>Alvina Christine Dohogne</strong>, see the DOHOGNE line</li>
+        </ul></li>
+        <li><strong>Mother: Ida Mae Glasscock</strong> (born 1928)<ul class="anc-list">
+        <li>Grandfather: <strong>Theodore Douglas Glasscock</strong>, see the GLASSCOCK line</li>
+        <li>Grandmother: <strong>Irmina Catherine Glaus</strong>, see the GLAUS line</li>
+        </ul></li>
+        </ul>
+        <p>Larry&rsquo;s siblings (name only): Mary Therese, Martin Douglas, Jane Audrey, Kevin Gerrard, Anita Christine, Robert Leslie, Bennett Charles.</p>
+        <p><strong>Lefty</strong> was born at home in 1928, in Stoddard County between Advance and Bell City, Missouri. He was named after his grandfather Lawrence, &ldquo;which his parents originally spelled Lorenz&rdquo;. <span class="anc-conf">(LEFTY&rsquo;S BOOK)</span></p>
+      </div>
+    </section>
+    <!-- LINE 1: SEYER (Larry's father's father) -->
+    <section class="section anc-line-section" id="seyer">
+      <div class="container anc-doc">
+        <details class="anc-line">
+          <summary class="anc-line__summary"><h2>LINE 1: SEYER (Larry&rsquo;s father&rsquo;s father)</h2></summary>
+          <div class="anc-line__body">
+            <h3 id="phillip-jacob-seyer-1886-1961">Phillip Jacob Seyer (1886–1961)</h3>
+            <ul class="anc-list">
+            <li>Born 28 Feb 1886, Commerce, Missouri. Died 25 Feb 1961. <span class="anc-conf">(FAMILY FILE; RECORD: Find a Grave)</span></li>
+            <li>Married Alvina Christine Dohogne at Kelso, Missouri, in 1908. The family file gives 25 Jul and Find a Grave gives 25 Aug. They moved to Advance in 1910. <span class="anc-conf">(LEFTY&rsquo;S BOOK)</span></li>
+            <li>Children:<ul class="anc-list">
+            <li>Zeno Joseph (1910–1969)</li>
+            <li>Alma Mary, &ldquo;Sr. Mary Michaelette&rdquo; (1913–2004)</li>
+            <li>Syvilla (1915–1973)</li>
+            <li>Agnes Alvina, Sr. Mary Agnes (b. 1917)</li>
+            <li>Henry Lawrence (1919–1922)</li>
+            <li>Ray Constantine (1922–2016)</li>
+            <li>Albert Phillip (1924–1980)</li>
+            <li>Paul James (b. 1926)</li>
+            <li><strong>Lawrence Louis &ldquo;Lefty&rdquo;</strong> (b. 1928)</li>
+            <li>Elmer Joseph (1930–2019)</li>
+            <li>Mary Ann</li>
+            </ul></li>
+            </ul>
+            <h3 id="lorenz-lawrence-seyer-1856-1912">Lorenz &ldquo;Lawrence&rdquo; Seyer (1856–1912)</h3>
+            <ul class="anc-list">
+            <li>Born 21 Oct 1856, Dayton, Ohio, as the family remembers it. <span class="anc-conf">(FAMILY FILE; RECORD: Find a Grave)</span></li>
+            <li>Died at Kelso in 1912: 8 Jul in the family file, 8 Aug on Find a Grave. Buried at St. Augustine Cemetery, Kelso.</li>
+            <li>Find a Grave calls him &ldquo;son of Joseph and Richardia Wanc&rdquo;.</li>
+            </ul>
+            <h4 id="wife-mary-elisabeth-urhahn-1864-1905">Wife: Mary Elisabeth Urhahn (1864–1905)</h4>
+            <ul class="anc-list">
+            <li>Born 10 Jul 1864, Fort Wayne, Indiana (or Ohio). <span class="anc-conf">(FAMILY FILE)</span></li>
+            <li>Married Lorenz 14 Apr 1885 at St. Augustine Church, Kelso.</li>
+            <li>Died 23 Apr 1905 at Kelso, giving birth to her seventh child.</li>
+            <li>Her parents: <strong>Peter Urhahn</strong> and <strong>Elisabeth Kunz</strong>. No dates or places are known. <span class="anc-conf">(FAMILY FILE)</span></li>
+            </ul>
+            <h3 id="joseph-frank-joseph-seyer-1824-25-1905-the-immigrant">Joseph (&ldquo;Frank Joseph&rdquo;) Seyer (1824/25–1905), the immigrant</h3>
+            <ul class="anc-list">
+            <li>Born in <strong>Alsace, France</strong>, on 14 Jun 1825 per the family file, or Aug 1824 per the 1900 census. One family note says &ldquo;Austria&rdquo;. Died 17 Jul 1905; buried St. Augustine Cemetery, Kelso. <span class="anc-conf">(FAMILY FILE)</span></li>
+            <li>He came to America in <strong>1852</strong>, according to the 1880 census, and lived first in Ohio, &ldquo;supposedly near Dayton&rdquo;. By <strong>1858</strong> he was farming near New Hamburg, Missouri, where most of his 13 children were born.</li>
+            <li><strong>Civil War:</strong> the Missouri Home Guard muster roll for Scott County lists <strong>&ldquo;Syer, Joseph&rdquo;, private, Co. C (Capt. James Daniels), enlisted 1 May 1861 and mustered out 5 Aug 1861</strong> <span class="anc-conf">(RECORD)</span>. The family file adds later service in Co. F, 79th Enrolled Missouri Militia, and a pension application in 1890 <span class="anc-conf">(FAMILY FILE)</span>.</li>
+            <li><strong>St. Augustine, Kelso:</strong> his family was one of the first 31 families of the parish when it was founded in 1878. A 1940 Benton newspaper names &ldquo;Joseph Seyer&rdquo; among the men at the founding meeting. <span class="anc-conf">(RECORD)</span></li>
+            <li>He sang alto in the parish choir in 1897, and the 1900 census calls him a &ldquo;capitalist&rdquo;.</li>
+            <li><strong>The spelling:</strong> <strong>Seyer</strong> is probably the original European spelling. <strong>Syer</strong> looks like an American phonetic spelling used from about 1852 until 1906: it appears in the 1861 Home Guard roll, his pension papers and the St. Augustine parish registers, and the family returned to Seyer after 1906. <span class="anc-conf">(RECORD; FAMILY FILE; the &ldquo;original spelling&rdquo; is a reasoned inference)</span></li>
+            <li><strong>Family anecdote:</strong> in 1973 Larry took a bus tour of Alsace-Lorraine and, in a phone book in one town (he cannot recall which), remembers finding no Seyer listings but many Syer listings. This is an unverified memory. Geneanet&rsquo;s surname data points the other way: it shows <strong>Seyer</strong>, not Syer, concentrated in Lorraine (see below), while Syer is mostly an English name (Norfolk and Suffolk).</li>
+            <li>He had a sister Katherine and a brother John, whose whereabouts are unknown. This may be the origin of the family story of &ldquo;two brothers, one who stayed in Ohio&rdquo;.</li>
+            </ul>
+            <h4 id="wife-richardia-wanc-wantz-seyer-c-1834-1883">Wife: Richardia (Wanc / Wantz) Seyer (c. 1834–1883)</h4>
+            <ul class="anc-list">
+            <li>Born about 1834 in Alsace. Died 7 Feb 1883, Kelso. <span class="anc-conf">(FAMILY FILE; RECORD: named on Find a Grave)</span></li>
+            <li>Her sisters also came to America:<ul class="anc-list">
+            <li><strong>Magdalena</strong> (b. 1820, emigrated 1842) married Dennis Diebold of Kelso.</li>
+            <li><strong>Rosina</strong> (b. 1824) married Aloys (Elias) Ellinger, at Massillon, Ohio in 1848. <span class="anc-conf">(TREE)</span></li>
+            <li><strong>Catherine</strong> married Aloys Vonhatten. <span class="anc-conf">(TREE)</span></li>
+            </ul></li>
+            <li>Their mother may have been a widow, <strong>Mary A. Wantz</strong> (born about 1800), who was living in Stark County, Ohio in 1880. <span class="anc-conf">(TREE, unproven)</span></li>
+            <li>Children of Joseph and Richardia:<ul class="anc-list">
+            <li>Joseph L. (1855–1889)</li>
+            <li><strong>Lorenz</strong> (1856–1912)</li>
+            <li>Frank Xavier (1859–1943)</li>
+            <li>Catherine (b. 1860), who became a Franciscan sister</li>
+            <li>John (1861–1935)</li>
+            <li>Margaret Glueck (b. 1864)</li>
+            <li>Jacob (1865–1952)</li>
+            <li>Mary (1867–1868)</li>
+            <li>Leo (1868–1932)</li>
+            <li>Ferdinand John (b. 1870)</li>
+            <li>Mary Magdalene (1872–1874)</li>
+            <li>August Andrew (1874–1875)</li>
+            <li>Elisabeth Theresia (1876–1877)</li>
+            </ul></li>
+            </ul>
+            <blockquote class="anc-note"><p><strong>Unproven:</strong> Joseph Seyer&rsquo;s home village. The Schirrhein and Schirrhoffen church and civil registers, which are indexed online, contain no Seyer or Syer at all, so Schirrhein is probably not where the Seyers came from, though it may be where the Wantz family came from. Geneanet&rsquo;s surname map (read in a browser) shows <strong>Seyer</strong> clustering in <strong>Lorraine</strong>, with almost nothing in Alsace proper: Sarrebourg (Moselle), Moussey, Celles-sur-Plaine and Allarmont (Vosges), Saint-Sauveur, Val-et-Châtillon and Pierre-Percée (Meurthe-et-Moselle), Lay-Saint-Christophe, and Athesans (Haute-Saône). These are today&rsquo;s concentrations of the surname, so they are only <strong>candidate regions</strong>, not a proven origin. In 1825 the Sarrebourg area was in the Meurthe département. A free Geneanet search found no Syer born 1815–35 in Bas-Rhin, Haut-Rhin or Moselle. Joseph&rsquo;s parents are unknown.</p></blockquote>
+          </div>
+        </details>
+      </div>
+    </section>
+    <!-- LINE 2: DOHOGNE (Larry's father's mother) -->
+    <section class="section anc-line-section" id="dohogne">
+      <div class="container anc-doc">
+        <details class="anc-line">
+          <summary class="anc-line__summary"><h2>LINE 2: DOHOGNE (Larry&rsquo;s father&rsquo;s mother)</h2></summary>
+          <div class="anc-line__body">
+            <h3 id="alvina-christine-dohogne-1887-1975">Alvina Christine Dohogne (1887–1975)</h3>
+            <ul class="anc-list">
+            <li>Born 25 Jul 1887, Kelso, Missouri. Died 11 Mar 1975; buried at Oran. <span class="anc-conf">(FAMILY FILE; TREE: WikiTree)</span></li>
+            </ul>
+            <h3 id="constantine-constant-dohogne-1842-1927-the-immigrant">Constantine &ldquo;Constant&rdquo; Dohogne (1842–1927), the immigrant</h3>
+            <ul class="anc-list">
+            <li>Born 29 Jul 1842 in <strong>Francorchamps (Ster), province of Liège, Belgium</strong>. Died 8 Apr 1927, Kelso; buried at St. Augustine. <span class="anc-conf">(RECORD: Find a Grave dates; TREE: WikiTree)</span></li>
+            <li>In <strong>1854</strong>, when he was about 12, he came to America with his parents and siblings.</li>
+            <li><strong>The stow-away story:</strong> Lefty wrote that his mother&rsquo;s father &ldquo;had come over from the Old Country as a stow-away on the boat when he was 12 years old&rdquo;, and that Lefty later learned &ldquo;his parents arrived at the same time&rdquo;. That father was Constantine, and the dates fit. <span class="anc-conf">(LEFTY&rsquo;S BOOK)</span></li>
+            <li>He is listed among the Belgian-born soldiers from Missouri in the Civil War: the Scott County Home Guard of 1861 and later a cavalry unit. <span class="anc-conf">(TREE / lead)</span></li>
+            <li>Along with Joseph Seyer, he was one of the founders of St. Augustine parish, Kelso, in 1878. <span class="anc-conf">(RECORD)</span></li>
+            <li>His brothers and sisters:<ul class="anc-list">
+            <li>John B. (1845–1868)</li>
+            <li>Joseph (b. 1848)</li>
+            <li>M. Clementine (1853–1867)</li>
+            <li>Josephine (Mrs. Mueller)</li>
+            <li>Angeline (Mrs. Rassman)</li>
+            <li>Adolph</li>
+            <li class="anc-list-note"><span class="anc-conf">(RECORD: Goodspeed&rsquo;s History of Southeast Missouri, 1888)</span></li>
+            </ul></li>
+            </ul>
+            <h3 id="jean-joseph-john-joseph-dohogne-1813-1874-marie-anne-dechamps-1812-1874-the-immigrant-couple">Jean Joseph (&ldquo;John Joseph&rdquo;) Dohogne (1813–1874) &amp; Marie Anne Dechamps (1812–1874), the immigrant couple</h3>
+            <ul class="anc-list">
+            <li><strong>John Joseph</strong> was born 5 Jul 1813 at Ster, Belgium, and died 10 Sep 1874 at New Hamburg, Missouri.</li>
+            <li><strong>Marie Anne</strong> was born 28 Nov 1812 at Francorchamps or Ster, and died 25 Oct 1874 at New Hamburg, about six weeks after her husband. <span class="anc-conf">(RECORD: Find a Grave)</span></li>
+            <li><strong>Marriage:</strong> 14 Apr 1836 at Francorchamps. The civil record names his parents as Jean Joseph Dohogne and Anne Catherine Collin, and hers as Henri Martin Dechamps and Marie Catherine Jacob. <span class="anc-conf">(RECORD: Francorchamps marriage index)</span></li>
+            <li>They emigrated in 1854 with their children. John Joseph&rsquo;s older brother <strong>Henry Joseph Dohogne</strong> (1803–1878) and his wife Mary Ann Dumey also emigrated and settled at New Hamburg.</li>
+            </ul>
+            <h3 id="jean-joseph-dohogne-1773-1825-anne-catherine-collin-1773-1838">Jean Joseph Dohogne (1773–1825) &amp; Anne Catherine Collin (1773–1838)</h3>
+            <ul class="anc-list">
+            <li>Jean Joseph was born 20 Aug 1773 at Ster. He died 30 Nov 1825 at Francorchamps. <span class="anc-conf">(TREE)</span></li>
+            <li>Anne Catherine was born 9 Feb 1773 at Ster. She died 24 Aug 1838 at Ster. <span class="anc-conf">(TREE)</span></li>
+            <li>They married 16 Jan 1793 at Francorchamps. <span class="anc-conf">(TREE)</span> Their children who died young appear in the Francorchamps civil death records of 1802, 1807 and 1812. <span class="anc-conf">(RECORD: index)</span></li>
+            <li>Anne Catherine&rsquo;s parents: <strong>Pierre Colin</strong> and <strong>Anne-Marie Bertrand Sevrin</strong>. <span class="anc-conf">(TREE)</span></li>
+            </ul>
+            <h3 id="henri-martin-dechamps-marie-anne-catherine-jacob">Henri Martin Dechamps &amp; Marie (Anne) Catherine Jacob</h3>
+            <ul class="anc-list">
+            <li>Probably the couple married 9 Feb 1803 at Francorchamps. Henri was the son of Henri Dechamps and Marie Michel. Anne Catherine, of Hockay, was the daughter of George Jacob and Geniton Beaujean. <span class="anc-conf">(RECORD: index; the identification is probable)</span></li>
+            </ul>
+            <h3 id="hubert-dohogne-1740-1804">Hubert Dohogne (1740–1804)</h3>
+            <ul class="anc-list">
+            <li>Born 1 Feb 1740 at Ster. Died 7 Apr 1804. Married Marie Françoise Lebovette on 29 Jul 1764 at Francorchamps. <span class="anc-conf">(TREE)</span></li>
+            </ul>
+            <blockquote class="anc-note"><p>Note: an 1809 record names a &ldquo;Marie Françoise Leonard&rdquo; as the wife of a Hubert Dohogne, so his wife&rsquo;s identity needs checking.</p></blockquote>
+            <h3 id="nicolas-dohogne-marie-lemaire">Nicolas Dohogne &amp; Marie Lemaire</h3>
+            <ul class="anc-list">
+            <li>Married 18 Apr 1739 at Francorchamps. Marie was born 16 Feb 1711 at Francorchamps and died 17 May 1785. <span class="anc-conf">(TREE)</span></li>
+            <li>Marie&rsquo;s parents were <strong>Nicolas Colinet Lemaire</strong> and <strong>Jeanne Querin Dohogne</strong>. They are the earliest generation reached on any of Larry&rsquo;s lines, eight generations back. <span class="anc-conf">(TREE)</span></li>
+            </ul>
+            <details class="anc-sub" id="sub-line-2a-heisserer-hahn-constantine-s-wife">
+              <summary class="anc-sub__summary"><h3>Sub-line 2a: HEISSERER / HAHN (Constantine&rsquo;s wife)</h3></summary>
+              <div class="anc-sub__body">
+                <h4 id="rosena-heisserer-1849-1936">Rosena Heisserer (1849–1936)</h4>
+                <ul class="anc-list">
+                <li>Born 3 May 1849 at New Hamburg, Missouri. Died 30 Apr 1936. Wife of Constantine Dohogne. <span class="anc-conf">(TREE: WikiTree)</span></li>
+                </ul>
+                <h4 id="anton-antoine-heisserer-1810-1885-anna-katharina-hahn-1809-1871-immigrants-from-schirrhein-alsace">Anton (Antoine) Heisserer (1810–1885) &amp; Anna Katharina Hahn (1809–1871), immigrants from Schirrhein, Alsace</h4>
+                <ul class="anc-list">
+                <li>Anton was baptized 26 Apr 1810 at Schirrhein. Katharina was baptized 4 Nov 1809 at Schirrhein. <span class="anc-conf">(RECORD: Schirrhein index)</span></li>
+                <li>They married on 29 May 1833 at Schirrhein (civil), with the church wedding at St. Nicolas on 4 Jun 1833. <span class="anc-conf">(RECORD: index)</span></li>
+                <li>They had settled at New Hamburg by 1849. Anton died there 28 Jan 1885; Katharina died 14 Aug 1871. <span class="anc-conf">(TREE)</span></li>
+                </ul>
+                <h4 id="jean-georges-heisserer-b-1774-marie-anne-walter-1775-1833">Jean Georges Heisserer (b. 1774) &amp; Marie Anne Walter (1775–1833)</h4>
+                <ul class="anc-list">
+                <li>Married 6 Jan 1809 at Schirrhein. <span class="anc-conf">(RECORD: index; TREE)</span></li>
+                </ul>
+                <h4 id="ignace-hahn-1780-1862-barbara-schmitter-1780-1830">Ignace Hahn (1780–1862) &amp; Barbara Schmitter (1780–1830)</h4>
+                <ul class="anc-list">
+                <li>Married 1 May 1806 at Schirrhein. <span class="anc-conf">(RECORD: index; TREE)</span></li>
+                </ul>
+                <h4 id="jean-pierre-hahn-1745-1798-regina-halter-1742-1825">Jean-Pierre Hahn (1745–1798) &amp; Regina Halter (1742–1825)</h4>
+                <ul class="anc-list">
+                <li>Schirrhein. <span class="anc-conf">(TREE)</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
+    </section>
+    <!-- LINE 3: GLASSCOCK (Larry's mother's father) -->
+    <section class="section anc-line-section" id="glasscock">
+      <div class="container anc-doc">
+        <details class="anc-line">
+          <summary class="anc-line__summary"><h2>LINE 3: GLASSCOCK (Larry&rsquo;s mother&rsquo;s father)</h2></summary>
+          <div class="anc-line__body">
+            <h3 id="theodore-douglas-glasscock-1905-1981">Theodore Douglas Glasscock (1905–1981)</h3>
+            <ul class="anc-list">
+            <li>Born 15 May 1905, Oran, Missouri. Died 24 Jul 1981, Cape Girardeau. Buried at Guardian Angel Cemetery, Oran. <span class="anc-conf">(FAMILY FILE; RECORD: his son&rsquo;s obituary gives the middle name Douglas)</span></li>
+            <li>Married <strong>Irmina Catherine Glaus</strong> on 1 May 1928 at the Guardian Angel Parish House, Oran. <span class="anc-conf">(TREE: family forum post; not checked against a record)</span></li>
+            <li>Children: Ida Mae, Theodore Erwin, <strong>George Price Glasscock (1936–2025)</strong>, Margaret Mary.</li>
+            </ul>
+            <h3 id="william-price-glasscock-ii-1844-1928">William Price Glasscock II (1844–1928)</h3>
+            <ul class="anc-list">
+            <li>Born 18 Jan 1844. Died 21 Mar 1928 in Scott County, near Oran (the township may be Johnson). He was a farmer and a widower. <span class="anc-conf">(RECORD: Missouri death certificate no. 11902, 1928; handwriting uncertain in places)</span></li>
+            <li>The certificate lists his spouse as &ldquo;Martha Glasscock&rdquo;, which probably matches Mattie (Martha A.) Friend. <span class="anc-conf">(RECORD; the match is an inference)</span></li>
+            <li><strong>Birthplace conflict.</strong> His 1928 death certificate says he was born in <strong>Kentucky</strong>, but the 1850, 1870, 1880, 1900 and 1910 censuses all say <strong>Missouri</strong>. The conflict is unresolved. The birthplaces of his parents are also inconsistent: Virginia and Illinois in 1880, then South Carolina and South Carolina in 1900 and 1910. <span class="anc-conf">(RECORD: FamilySearch census records, see below)</span></li>
+            <li><strong>Earliest record.</strong> In the 1850 census of Scott City, Scott County, Missouri, a 5-year-old <strong>William P</strong> appears in the household of <strong>John Glascock</strong>, 52, born in North Carolina. Also in the house: John W, 22 (born Missouri); Merricah/Menicah E, 16; and Robert P, 2. No wife is listed. <span class="anc-conf">(RECORD: FamilySearch, <a href="https://www.familysearch.org/ark:/61903/1:1:V5PZ-48X" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:V5PZ-48X</a>; also indexed as MDZ5-S27)</span></li>
+            </ul>
+            <p><strong>Life in the census records</strong> <span class="anc-conf">(RECORD: FamilySearch)</span></p>
+            <ul class="anc-list">
+            <li><strong>1870</strong>, Tywappity Township, Scott County: William Glasscock, 25, and Mary M, 25. Also in the household: James Shefield, 19 (born Arkansas), and John Francis, 23 (born Kentucky). (<a href="https://www.familysearch.org/ark:/61903/1:1:M4XJ-6DZ" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:M4XJ-6DZ</a>)</li>
+            <li><strong>1880</strong>, Kelso, Scott County: William, 36, a farmer, in the household of Henry Diebold. Also Mary, 36, and children Elizabeth, 7; Edward, 5; and John, 3, all born in Missouri. (<a href="https://www.familysearch.org/ark:/61903/1:1:M6ND-LVK" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:M6ND-LVK</a>)</li>
+            <li><strong>1900</strong>, Morley Township: William P, born January 1844, widowed. (<a href="https://www.familysearch.org/ark:/61903/1:1:M3DN-CDY" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:M3DN-CDY</a>)</li>
+            <li><strong>1910</strong>, Oran, Ward 2: William, 66, and Ida, 48 (born West Virginia). Sons William, 8, and &ldquo;Teddy&rdquo;, 5 (Theodore). (<a href="https://www.familysearch.org/ark:/61903/1:1:MLMQ-8P2" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:MLMQ-8P2</a>)</li>
+            <li>No Confederate service record for a William P. Glasscock was found.</li>
+            <li><strong>His father and mother are both &ldquo;Don&rsquo;t Know&rdquo;</strong> on the certificate. The informant was &ldquo;Wm Glasscock of Oran&rdquo; (probably his son William Price Glasscock III; inference). So the names William Price Glasscock I and Maggie Elizabeth Price come only from Larry&rsquo;s family file.</li>
+            <li>Buried 21 Mar 1928 at <strong>Friend Cemetery</strong> (Friends Hill Cemetery), Oran. Find a Grave lists &ldquo;W P Glasscock, 18 Jan 1844 – 21 Mar 1928&rdquo;, Center Section. <span class="anc-conf">(RECORD: death certificate; Find a Grave)</span></li>
+            <li>Larry&rsquo;s family file lists <strong>three marriages</strong> for him, and family memory says there were more (five in all). <span class="anc-conf">(FAMILY FILE / FAMILY MEMORY)</span></li>
+            </ul>
+            <div class="anc-table-wrap">
+            <table class="anc-table">
+            <thead><tr>
+            <th scope="col">Wife</th>
+            <th scope="col">Marriage</th>
+            <th scope="col">Source</th>
+            </tr></thead>
+            <tbody>
+            <tr><td data-label="Wife"><strong>Mary Mildred Stone</strong></td><td data-label="Marriage">1 May 1869 (place not given)</td><td data-label="Source">FAMILY FILE. She is with him in the 1870 and 1880 censuses as &ldquo;Mary M&rdquo; and &ldquo;Mary&rdquo;. The Find a Grave index lists &ldquo;Mary M Glasscock, 20 Jan 1844 – 14 Dec 1898&rdquo;, Friends Hill Cemetery, Oran, and the FamilySearch tree links it to Mary Mildred Stone. Larry confirms there are Stones in his Glasscock history. <span class="anc-conf">(RECORD: census; Find a Grave index <a href="https://www.familysearch.org/ark:/61903/1:1:QVKL-HMMQ" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:QVKL-HMMQ</a>)</span></td></tr>
+            <tr><td data-label="Wife"><strong>Ida Mildred (W.) Jenkins</strong>, a widow, &ldquo;Mrs Ida W Terry&rdquo;</td><td data-label="Marriage">22 Nov 1900, Benton, Missouri</td><td data-label="Source">FAMILY FILE; marriage record <span class="anc-conf">(RECORD: FamilySearch <a href="https://www.familysearch.org/ark:/61903/1:1:WP3S-TSN2" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:WP3S-TSN2</a>, 7DBF-S4ZM)</span>. The record calls her &ldquo;Mrs Ida W Terry&rdquo;, so she had been married before, to a Mr. Terry.</td></tr>
+            <tr><td data-label="Wife"><strong>Mattie Friend</strong> (record: &ldquo;Mrs Martha A Friend&rdquo;)</td><td data-label="Marriage">29 Nov 1916, Scott County / Benton (FAMILY FILE anniversary: 26 Nov 1916)</td><td data-label="Source">Marriage record <span class="anc-conf">(RECORD: FamilySearch <a href="https://www.familysearch.org/ark:/61903/1:1:QPSF-BM4L" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:QPSF-BM4L</a>, WP33-TQ6Z)</span>; FAMILY FILE. His 1928 death certificate names his spouse as &ldquo;Martha Glasscock&rdquo;, which fits. Friend is an old Scott County family name, so a local bride is plausible.</td></tr>
+            </tbody></table></div>
+            <ul class="anc-list">
+            <li>Two further wives (to reach five) are not named anywhere found so far.</li>
+            <li><strong>&ldquo;Terry&rdquo; is solved.</strong> The 1900 marriage record (22 Nov 1900, Benton) names the bride as <strong>&ldquo;Mrs Ida W Terry&rdquo;</strong>. Ida W. Jenkins was a widow, and Terry was her married name from an earlier husband. That is the Terry in Larry&rsquo;s memory. <span class="anc-conf">(RECORD: FamilySearch)</span> Two Terry graves in Friend Cemetery, Oran, <strong>Alma Myrtle Jenkins Terry</strong> (21 Jan 1891 – 19 Dec 1918) and Susie Mable Terry (1892–1905), are <strong>very likely Ida&rsquo;s daughters by Mr. Terry</strong>, and so Theodore&rsquo;s maternal half-sisters. This is likely, not proven. <span class="anc-conf">(Find a Grave; the relationship is an inference)</span></li>
+            <li><strong>Other Glasscock graves at Friend Cemetery:</strong> a &ldquo;J. Glasscock&rdquo; with no dates (could be a child, half-sibling or other relative). <span class="anc-conf">(RECORD: Find a Grave listing)</span></li>
+            <li><strong>Children.</strong> Two sons from his marriage to Ida are known: <strong>William Price Glasscock III</strong> (born 18 Sep 1901) and <strong>Theodore</strong> (born 1905). <span class="anc-conf">(FAMILY FILE; RECORD: 1910 census)</span></li>
+            <li><strong>Theodore&rsquo;s half-siblings from the Stone marriage:</strong> <strong>Elizabeth</strong> (born about 1873), <strong>Edward</strong> (born about 1875) and <strong>John</strong> (born about 1877), all born in Missouri, are in the 1880 census. <span class="anc-conf">(RECORD)</span> A &ldquo;J. Glasscock&rdquo; grave with no dates in Friend Cemetery might be John (unproven).</li>
+            <li><strong>Theodore&rsquo;s likely maternal half-sisters:</strong> Alma Myrtle Jenkins Terry and Susie Mable Terry (see above; likely, not proven).</li>
+            </ul>
+            <h4 id="wife-ida-mildred-jenkins-1861-1915">Wife: Ida Mildred Jenkins (1861–1915)</h4>
+            <ul class="anc-list">
+            <li>Born 10 Jul 1861 in <strong>Virginia</strong>. Died 29 Jun 1915 at Oran. Housewife. <span class="anc-conf">(RECORD: Missouri death certificate no. 23756, 1915; handwriting uncertain in places)</span> Larry&rsquo;s family file says West Virginia. West Virginia was still part of Virginia in 1861, so the two do not conflict.</li>
+            <li>Buried at Friend Cemetery, Oran. Find a Grave lists &ldquo;Ida W Jenkins Glasscock&rdquo;, 10 Jul 1861 – 29 Jun 1915. The informant on the certificate was W. P. Glasscock. <span class="anc-conf">(RECORD)</span></li>
+            <li>Married William Price Glasscock 22 Nov 1900 at Benton, Missouri. The marriage record calls her <strong>&ldquo;Mrs Ida W Terry&rdquo;</strong>, so she was a widow. <span class="anc-conf">(FAMILY FILE; RECORD: FamilySearch)</span></li>
+            <li>The FamilySearch tree names her <strong>Ida Wise Jenkins</strong>. <span class="anc-conf">(TREE: FamilySearch tree PWCN-1FW)</span></li>
+            </ul>
+            <h5 id="her-parents-from-the-1915-death-certificate-spellings-uncertain">Her parents (from the 1915 death certificate; <strong>spellings uncertain</strong>)</h5>
+            <ul class="anc-list">
+            <li>Father: <strong>Warren Jenkins</strong> (read as &ldquo;Harren&rdquo; or &ldquo;Warren&rdquo;), born in Virginia.</li>
+            <li>Mother: <strong>Hannah Robert / Roberts</strong> (read as &ldquo;Robut&rdquo; or &ldquo;Robert&rdquo;), born in Virginia.</li>
+            <li>No other record of this couple has been found yet. The Jenkins family of Prince Edward County, Virginia who settled Kanawha County, West Virginia was an earlier guess; no Warren Jenkins was found in it, so that guess is <strong>dropped as unsupported</strong>.</li>
+            </ul>
+            <h3 id="william-s-parents-two-conflicting-accounts">William&rsquo;s parents: two conflicting accounts</h3>
+            <ul class="anc-list">
+            <li><strong>Larry&rsquo;s family file</strong> names his parents as <strong>William Price Glasscock I</strong> and <strong>Maggie Elizabeth Price</strong>. No dates or places are known. <span class="anc-conf">(FAMILY FILE)</span></li>
+            <li><strong>The 1850 census</strong> shows 5-year-old William P in the household of <strong>John Glascock</strong>, 52, born in North Carolina, at Scott City, Scott County, Missouri. This makes <strong>John Glascock</strong> the probable father. <span class="anc-conf">(RECORD: FamilySearch V5PZ-48X)</span></li>
+            <li><strong>These conflict and the question is unresolved.</strong> William&rsquo;s 1928 death certificate lists both parents as &ldquo;Don&rsquo;t Know&rdquo;.</li>
+            <li><strong>His mother is unknown.</strong> No wife is listed for John in 1850. She may have been a Price.</li>
+            <li>Others in John&rsquo;s 1850 household: John W (22), Merricah/Menicah E (16) and Robert P (2). They may be William&rsquo;s brothers or siblings.</li>
+            </ul>
+            <h4 id="the-sterling-price-connection-strong-family-tradition">The Sterling Price connection (strong family tradition)</h4>
+            <p>Larry&rsquo;s grandparents and mother told him several times that the family descends from, or is related to, the Confederate general and Missouri governor <strong>Sterling Price</strong> (1809–1867). The family file says Maggie Price was his <strong>twin</strong>. Larry is certain Sterling Price is in the family; only the exact relationship is unknown.</p>
+            <p><strong>What the records show about Sterling Price&rsquo;s family</strong> <span class="anc-conf">(RECORD: WikiTree, Missouri Encyclopedia; TREE)</span></p>
+            <ul class="anc-list">
+            <li>Born 1809 in Prince Edward County, Virginia, to Pugh Williamson Price (c. 1770–1848) and Elizabeth Williamson. The family moved to Missouri in 1830 and Sterling settled in Chariton County.</li>
+            <li>Known siblings: Edwin Waller Price (b. 1795, a physician; married Susan Scott in 1818 and died in 1858 at Brunswick, Chariton County; listed as a half-brother), Pamela Williamson Price Royall (1800–1891), Robert Pugh Price (married Anne Maria Booker in 1830 in Prince Edward County) and John Randolph Price. No sister named Margaret or Maggie, and no twin, is recorded.</li>
+            <li>Pugh Williamson Price was one of the many children of Pugh Price (d. 1775) and Jerusha Penick, so Sterling had a large Price clan of uncles, aunts and cousins in Prince Edward County and nearby.</li>
+            </ul>
+            <p><strong>Kentucky and the picture (Round 4 reasoning).</strong> William Price Glasscock II&rsquo;s 1928 death certificate says he was born in <strong>Kentucky</strong> (the censuses say Missouri; see above), so Maggie Price may have lived in Kentucky in the early 1840s. Sterling Price&rsquo;s relatives did have Kentucky branches:</p>
+            <ul class="anc-list">
+            <li><strong>Captain John Price</strong> (b. 1764, d. 1847, Clark County, Kentucky) was a brother of Sterling&rsquo;s father. His children were Daniel Branch Price (Nicholasville, Jessamine County), Elizabeth (Mrs. John Spencer), William, Louisa, James, Jefferson, Jacob Fishback and Samuel Davis. <span class="anc-conf">(TREE: 1910 family book &ldquo;John Price the emigrant&rdquo;; Reynolds family tree)</span></li>
+            <li><strong>Pugh Price Jr.</strong> (c. 1734–1814, Lexington, Fayette County), a half-brother of Sterling&rsquo;s father, had sons including John Byrd Price and Williamson Price. <span class="anc-conf">(TREE: WikiTree)</span></li>
+            </ul>
+            <p><strong>What the family book rules out:</strong> the 1910 book lists the children of Sterling&rsquo;s siblings and of Captain John Price&rsquo;s children. It has <strong>no Margaret or Maggie born about 1810–1829 who grew up</strong>. Edwin Waller Price&rsquo;s daughters named Margaret (b. 1829) and Camilla (b. 1827) both died in 1830 as small children; his other daughters were Angelina (d. 1821), Mariah Louise (married Allin 1844) and Anna Elizabeth (b. 1834). Pamela Royall&rsquo;s and Robert Pugh Price&rsquo;s children do not fit either. So Maggie was <strong>not</strong> a niece, and not a first cousin through those lines, as far as that book shows.</p>
+            <p><strong>Most plausible relationship now (low confidence, unproven):</strong> Maggie Price was a <strong>more distant cousin of Sterling Price</strong> (a first cousin once removed or a second cousin), descended from one of the many children of Pugh Price and Tabitha Barrow or Jerusha Penick. The Kentucky branches (Fayette, Clark, Jessamine and Woodford Counties) fit her son&rsquo;s Kentucky birth best. I put it at about 10–15% for any single specific line. The &ldquo;twin&rdquo; detail is probably a garbled family memory.</p>
+            <p><strong>Why this is not stronger:</strong> no record yet names Maggie&rsquo;s parents or her husband William Price Glasscock I. The 1928 certificate lists William&rsquo;s parents as unknown. I found no Glasscock–Price marriage in the Kentucky indexes reached. The Price surname is very common. What would settle it: a Kentucky marriage record or an 1850 census page naming William Price Glasscock I, Maggie and a son William aged about 6.</p>
+            <p><strong>New from the 1850 census.</strong> The household of John Glascock in 1850 lists <strong>William P, 5</strong>, and <strong>Robert P, 2</strong>, with no wife. So the Price name most likely came through <strong>William&rsquo;s unknown mother, the wife of John Glascock</strong>. The brother <strong>Robert P</strong> also carries a <strong>P</strong> middle initial, which fits a shared mother&rsquo;s maiden name. Maggie Price of the family file may be that mother, but this is unresolved. Because the censuses give William&rsquo;s birthplace as Missouri rather than Kentucky, the earlier Kentucky reasoning is weaker: the link could run through a Price family in Missouri or North Carolina as well as Kentucky. The tradition that Sterling Price is in the family remains strong, and the exact link is still unknown.</p>
+            <p><strong>Other things Larry may have heard.</strong> A different Glasscock family in Boone County, Missouri named a son &ldquo;Sterling Price Glasscock&rdquo; in 1863. That family is unrelated (father born in Tennessee). It shows how common the name was in Missouri in the 1860s.</p>
+            <h3 id="the-west-texas-counties">The West Texas counties</h3>
+            <p>Glasscock County, Texas is named for <strong>George Washington Glasscock</strong>, an early settler of the Austin area and namesake of Georgetown. It is a coincidence of surname. No documented link to Larry&rsquo;s Glasscock family has been found. There is <strong>no Price County in Texas</strong>. The county that sounds like it, <strong>Sterling County</strong>, is named for W. S. Sterling, an early settler, not for Sterling Price. The counties that touch Glasscock County, and who each was named for, are:</p>
+            <div class="anc-table-wrap">
+            <table class="anc-table">
+            <thead><tr>
+            <th scope="col">Direction</th>
+            <th scope="col">County</th>
+            <th scope="col">Named for</th>
+            </tr></thead>
+            <tbody>
+            <tr><td data-label="Direction">North</td><td data-label="County">Howard</td><td data-label="Named for">Volney E. Howard, U.S. Congressman from Texas</td></tr>
+            <tr><td data-label="Direction">Northwest</td><td data-label="County">Martin</td><td data-label="Named for">Wylie Martin, an early settler</td></tr>
+            <tr><td data-label="Direction">East</td><td data-label="County">Sterling</td><td data-label="Named for">W. S. Sterling, an early settler</td></tr>
+            <tr><td data-label="Direction">South</td><td data-label="County">Reagan</td><td data-label="Named for">John H. Reagan, Confederate Postmaster General and U.S. senator</td></tr>
+            <tr><td data-label="Direction">Southwest</td><td data-label="County">Upton</td><td data-label="Named for">Brothers John C. and William F. Upton, Confederate colonels</td></tr>
+            <tr><td data-label="Direction">West</td><td data-label="County">Midland</td><td data-label="Named for">Its position halfway between Fort Worth and El Paso on the railway</td></tr>
+            </tbody></table></div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <!-- LINE 4: GLAUS (Larry's mother's mother) -->
+    <section class="section anc-line-section" id="glaus">
+      <div class="container anc-doc">
+        <details class="anc-line">
+          <summary class="anc-line__summary"><h2>LINE 4: GLAUS (Larry&rsquo;s mother&rsquo;s mother)</h2></summary>
+          <div class="anc-line__body">
+            <h3 id="irmina-catherine-glaus">Irmina Catherine Glaus</h3>
+            <ul class="anc-list">
+            <li>Born 23 Jan 1907, New Hamburg, Missouri. <span class="anc-conf">(FAMILY FILE)</span> Died 22 Feb 1999; Find a Grave lists &ldquo;Irma C Glasscock&rdquo;, 23 Jan 1907 – 22 Feb 1999, in Guardian Angel Cemetery, Oran. <span class="anc-conf">(RECORD: Find a Grave)</span></li>
+            <li>Her sisters included Erlean Rosetta (1919–1991) and Margaret Celeste (1924–1998). <span class="anc-conf">(RECORD: Social Security)</span></li>
+            </ul>
+            <h3 id="george-glaus-1883-1956">George Glaus (1883–1956)</h3>
+            <ul class="anc-list">
+            <li>Born 15 Feb 1883. Died 4 Feb 1956 (14 Feb in the family file). Buried at St. Lawrence Cemetery, New Hamburg. <span class="anc-conf">(RECORD: Find a Grave; FAMILY FILE)</span></li>
+            <li>Married Theresa Schlosser 1 May 1907. <span class="anc-conf">(FAMILY FILE)</span></li>
+            </ul>
+            <h4 id="wife-theresa-thresia-schlosser-1886">Wife: Theresa (Thresia) Schlosser (1886–?)</h4>
+            <ul class="anc-list">
+            <li>Born 28 Dec 1886 at Charleston, Missouri, per her 1944 Social Security application. The family file says 1885. <span class="anc-conf">(RECORD; FAMILY FILE)</span></li>
+            <li>Her parents: <strong>Nicholas &ldquo;Nick&rdquo; Schlosser</strong> and <strong>Mary Blas</strong>. <span class="anc-conf">(RECORD: Social Security application; Scott County birth index)</span></li>
+            </ul>
+            <blockquote class="anc-note"><p><strong>Unproven:</strong> George Glaus&rsquo;s parents are not yet identified. The Glaus family was among the first four families from Schirrhein, Alsace, who landed at Price&rsquo;s Landing in the spring of 1840 and founded New Hamburg; St. Lawrence Church there is modelled on St. Nicolas Church in Schirrhein. A John Glaus married Louise Martin at Schirrhein in the 1830s. How George descends from these settlers is not yet proven.</p></blockquote>
+          </div>
+        </details>
+      </div>
+    </section>
+    <!-- Immigrant ancestors -->
+    <section class="section" id="immigrant-ancestors">
+      <div class="container anc-doc">
+        <h2>Immigrant ancestors</h2>
+        <div class="anc-table-wrap">
+        <table class="anc-table">
+        <thead><tr>
+        <th scope="col">Who</th>
+        <th scope="col">From</th>
+        <th scope="col">Arrived</th>
+        <th scope="col">Settled</th>
+        </tr></thead>
+        <tbody>
+        <tr><td data-label="Who">Joseph Seyer</td><td data-label="From">Alsace per family records; Lorraine is the leading candidate region for the surname (village unknown)</td><td data-label="Arrived">1852</td><td data-label="Settled">Ohio, then New Hamburg/Kelso, MO by 1858</td></tr>
+        <tr><td data-label="Who">Richardia Wantz</td><td data-label="From">Alsace (possibly the Schirrhein area)</td><td data-label="Arrived">by the mid-1850s</td><td data-label="Settled">Ohio, then Kelso, MO</td></tr>
+        <tr><td data-label="Who">Jean Joseph Dohogne &amp; Marie Anne Dechamps, with son Constantine (about 12)</td><td data-label="From">Ster/Francorchamps, Liège, Belgium</td><td data-label="Arrived">1854</td><td data-label="Settled">New Hamburg, MO</td></tr>
+        <tr><td data-label="Who">Anton Heisserer &amp; Katharina Hahn</td><td data-label="From">Schirrhein, Alsace</td><td data-label="Arrived">before 1849</td><td data-label="Settled">New Hamburg, MO</td></tr>
+        <tr><td data-label="Who">Glaus forebears (link unproven)</td><td data-label="From">Schirrhein, Alsace</td><td data-label="Arrived">spring 1840</td><td data-label="Settled">New Hamburg, MO</td></tr>
+        <tr><td data-label="Who">Peter Urhahn &amp; Elisabeth Kunz</td><td data-label="From">unknown (German name)</td><td data-label="Arrived">before 1864</td><td data-label="Settled">Fort Wayne, IN</td></tr>
+        <tr><td data-label="Who">Nick Schlosser &amp; Mary Blas</td><td data-label="From">unknown, possibly Alsace</td><td data-label="Arrived">unknown</td><td data-label="Settled">Scott County, MO</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+    <!-- Notes on unproven links -->
+    <section class="section" id="notes-on-unproven-links">
+      <div class="container anc-doc">
+        <h2>Notes on unproven links</h2>
+        <ul class="anc-list">
+        <li><strong>Joseph Seyer&rsquo;s village.</strong> No Seyer or Syer appears in the Schirrhein or Schirrhoffen registers, or in the free passenger and emigration indexes checked. Seyer clusters in Lorraine today (Sarrebourg area, the Vosges villages around Moussey, and the Meurthe-et-Moselle communes of Saint-Sauveur and Val-et-Châtillon), so Lorraine is the leading candidate region. His parents are unknown. The Syer spelling is confirmed for him in Scott County in 1861. A Geneanet search of Lorraine trees found Seyer families (also written Sayer and Seyeur) at Saint-Sauveur, Val-et-Châtillon and Cirey (Meurthe-et-Moselle), Moussey (Vosges), Hoff, Hermelange, Nitting and Saint-Quirin (Moselle), but <strong>no Joseph born on 14 Jun 1825 or in Aug 1824</strong>; the trees are incomplete, so this does not rule out any of those places.</li>
+        <li><strong>&ldquo;Dayton, Ohio.&rdquo;</strong> The Wantz sisters&rsquo; records point to Stark County (Massillon), Ohio. Which Ohio town the Seyers lived in is not proven.</li>
+        <li><strong>Richardia&rsquo;s mother.</strong> She may have been Mary A. Wantz of Stark County, Ohio (1880), but this rests on family trees only.</li>
+        <li><strong>Constantine&rsquo;s mother.</strong> An 1888 county history calls her &ldquo;Mary Ann Dumey&rdquo;. The 1836 marriage record and the grave records show she was <strong>Marie Anne Dechamps</strong>. Mary Ann Dumey was the wife of John Joseph&rsquo;s brother Henry Joseph.</li>
+        <li><strong>Dohogne generations before 1793.</strong> These come from online trees and have not been checked against the Belgian parish registers. Hubert Dohogne&rsquo;s wife is either Lebovette or Leonard.</li>
+        <li><strong>The Sterling Price connection.</strong> This is a strong, repeated family tradition. The twin detail is not supported by any record. The best-supported guess is that Maggie Price was a niece or first cousin of Sterling Price; nothing proves it.</li>
+        <li><strong>William Price Glasscock II&rsquo;s other wives</strong> (if five). Not identified. <strong>&ldquo;Terry&rdquo;</strong> is now explained: Ida&rsquo;s married name as a widow. <strong>William&rsquo;s father</strong> is in conflict: John Glascock (1850 census) or William Price Glasscock I (family file). Ida Jenkins&rsquo;s parents are now named on her death certificate (uncertain spellings), but nothing else is known about them.</li>
+        <li><strong>George Glaus&rsquo;s parents.</strong> They are unknown; the link to the 1840 Schirrhein settlers is unproven.</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Sources -->
+    <section class="section" id="sources">
+      <div class="container anc-doc">
+        <h2>Sources</h2>
+        <p><strong>RECORD</strong></p>
+        <ul class="anc-list">
+        <li>Geneanet free record search, SEYER in Moselle, Vosges and Meurthe-et-Moselle, 1815–1835 (family trees): <a href="https://www.geneanet.org/fonds/individus/?go=1&amp;nom=SEYER&amp;place__0__=Vosges&amp;type_periode=between&amp;from=1820&amp;to=1830" target="_blank" rel="noopener noreferrer">https://www.geneanet.org/fonds/individus/?go=1&amp;nom=SEYER&amp;place__0__=Vosges&amp;type_periode=between&amp;from=1820&amp;to=1830</a></li>
+        <li>Saint-Sauveur (Meurthe-et-Moselle) family reconstruction, Seyer/Sayer/Seyeur families: <a href="http://badonpierre.free.fr/stsauveur/f0068.htm" target="_blank" rel="noopener noreferrer">http://badonpierre.free.fr/stsauveur/f0068.htm</a></li>
+        <li>Missouri Home Guard muster roll, Scott County (Syer, Joseph): <a href="https://www.genealogytrails.com/mo/scott/civilwar.html" target="_blank" rel="noopener noreferrer">https://www.genealogytrails.com/mo/scott/civilwar.html</a></li>
+        <li>Find a Grave, Lawrence Seyer: <a href="https://www.findagrave.com/memorial/105683771/lawrence-seyer" target="_blank" rel="noopener noreferrer">https://www.findagrave.com/memorial/105683771/lawrence-seyer</a></li>
+        <li>Find a Grave, Frank Xavier Seyer: <a href="https://es.findagrave.com/memorial/154976604/frank_xavier-seyer" target="_blank" rel="noopener noreferrer">https://es.findagrave.com/memorial/154976604/frank_xavier-seyer</a></li>
+        <li>Find a Grave, St. Lawrence Cemetery, New Hamburg (Glaus, Dohogne): <a href="https://www.findagrave.com/cemetery/1596962/saint-lawrence-cemetery" target="_blank" rel="noopener noreferrer">https://www.findagrave.com/cemetery/1596962/saint-lawrence-cemetery</a></li>
+        <li><em>Benton Scott County Democrat</em>, 22 Aug 1940 (St. Augustine founders): <a href="https://newspaperarchive.com/benton-scott-county-democrat-aug-22-1940-p-1/" target="_blank" rel="noopener noreferrer">https://newspaperarchive.com/benton-scott-county-democrat-aug-22-1940-p-1/</a></li>
+        <li>Schirrhein &amp; Schirrhoffen parish and civil register index: <a href="https://genealogie.schirrhein-schirrhoffen.fr/actes/" target="_blank" rel="noopener noreferrer">https://genealogie.schirrhein-schirrhoffen.fr/actes/</a></li>
+        <li>Geneanet collaborative index, Francorchamps marriages 1800–1920: <a href="https://www.geneanet.org/releves-collaboratifs/view/96242" target="_blank" rel="noopener noreferrer">https://www.geneanet.org/releves-collaboratifs/view/96242</a></li>
+        <li>Geneanet collaborative index, Francorchamps deaths 1799–1920: <a href="https://www.geneanet.org/releves-collaboratifs/view/96243" target="_blank" rel="noopener noreferrer">https://www.geneanet.org/releves-collaboratifs/view/96243</a></li>
+        <li>Social Security (SS-5 / NUMIDENT) index, Glaus family: <a href="https://sortedbyname.com/letter_g/glaus/index_3.html" target="_blank" rel="noopener noreferrer">https://sortedbyname.com/letter_g/glaus/index_3.html</a></li>
+        <li>Scott County, MO births before 1910 (Missouri State Archives transcription): <a href="https://usgenealogyresearch.atwebpages.com/Missouri/Scott/births_Scott%20County%20MO%20Births%20Pre-1910%20SOS%20Archives.pdf" target="_blank" rel="noopener noreferrer">https://usgenealogyresearch.atwebpages.com/Missouri/Scott/births_Scott%20County%20MO%20Births%20Pre-1910%20SOS%20Archives.pdf</a></li>
+        <li>History of St. Lawrence Church, New Hamburg: <a href="https://www.capegenealogy.org/resources/resource22_hamburgchurch.html" target="_blank" rel="noopener noreferrer">https://www.capegenealogy.org/resources/resource22_hamburgchurch.html</a></li>
+        <li>Goodspeed, <em>History of Southeast Missouri</em> (1888), Joseph Dohogne sketch, as quoted at <a href="https://freepages.rootsweb.com/~lzrslong/genealogy/b1386.htm" target="_blank" rel="noopener noreferrer">https://freepages.rootsweb.com/~lzrslong/genealogy/b1386.htm</a></li>
+        <li>Obituary, George P. Glasscock (2025): <a href="https://www.amick-burnettfuneralchapels.com/obituaries/george-glasscock" target="_blank" rel="noopener noreferrer">https://www.amick-burnettfuneralchapels.com/obituaries/george-glasscock</a></li>
+        <li>Obituary, Ray Seyer: <a href="https://www.fordandsonsfuneralhome.com/obituaries/Raymond-Seyer/" target="_blank" rel="noopener noreferrer">https://www.fordandsonsfuneralhome.com/obituaries/Raymond-Seyer/</a></li>
+        <li>Obituary, Elmer Seyer: <a href="https://www.standard-democrat.com/obituaries/elmer-seyer-2650733" target="_blank" rel="noopener noreferrer">https://www.standard-democrat.com/obituaries/elmer-seyer-2650733</a></li>
+        <li>FamilySearch census and marriage records for the Glasscock family (record pages; not opened this turn):<ul class="anc-list">
+        <li>1850 census, Scott City, Scott Co., MO, John Glascock household (V5PZ-48X; also MDZ5-S27): <a href="https://www.familysearch.org/ark:/61903/1:1:V5PZ-48X" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:V5PZ-48X</a></li>
+        <li>1870 census, Tywappity Twp (M4XJ-6DZ): <a href="https://www.familysearch.org/ark:/61903/1:1:M4XJ-6DZ" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:M4XJ-6DZ</a></li>
+        <li>1880 census, Kelso (M6ND-LVK): <a href="https://www.familysearch.org/ark:/61903/1:1:M6ND-LVK" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:M6ND-LVK</a></li>
+        <li>1900 census, Morley Twp (M3DN-CDY): <a href="https://www.familysearch.org/ark:/61903/1:1:M3DN-CDY" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:M3DN-CDY</a></li>
+        <li>1910 census, Oran Ward 2 (MLMQ-8P2): <a href="https://www.familysearch.org/ark:/61903/1:1:MLMQ-8P2" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:MLMQ-8P2</a></li>
+        <li>Marriage, 22 Nov 1900, William P Glasscock and Mrs Ida W Terry (WP3S-TSN2, 7DBF-S4ZM): <a href="https://www.familysearch.org/ark:/61903/1:1:WP3S-TSN2" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:WP3S-TSN2</a></li>
+        <li>Marriage, 29 Nov 1916, W P Glasscock and Mrs Martha A Friend (QPSF-BM4L, WP33-TQ6Z): <a href="https://www.familysearch.org/ark:/61903/1:1:QPSF-BM4L" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:QPSF-BM4L</a></li>
+        <li>Find a Grave index, Mary M Glasscock, Friends Hill Cemetery (QVKL-HMMQ): <a href="https://www.familysearch.org/ark:/61903/1:1:QVKL-HMMQ" target="_blank" rel="noopener noreferrer">https://www.familysearch.org/ark:/61903/1:1:QVKL-HMMQ</a></li>
+        </ul></li>
+        </ul>
+        <p><strong>FAMILY FILE / LEFTY&rsquo;S BOOK</strong></p>
+        <ul class="anc-list">
+        <li>Larry Seyer&rsquo;s 1995 Cumberland Family Tree database (unpublished).</li>
+        <li>Lawrence L. &ldquo;Lefty&rdquo; Seyer, <em>Lefty&rsquo;s Story Combined with Addendum</em> (unpublished memoir).</li>
+        </ul>
+        <p><strong>TREE</strong></p>
+        <ul class="anc-list">
+        <li>WikiTree, Constantine Dohogne: <a href="https://www.wikitree.com/wiki/Dohogne-3" target="_blank" rel="noopener noreferrer">https://www.wikitree.com/wiki/Dohogne-3</a></li>
+        <li>WikiTree, Heisserer family: <a href="https://www.wikitree.com/genealogy/HEISSERER" target="_blank" rel="noopener noreferrer">https://www.wikitree.com/genealogy/HEISSERER</a></li>
+        <li>&ldquo;Ancestors of Lazurus Long&rdquo; (Dohogne, Dechamp, Colin, Lemaire): <a href="https://freepages.rootsweb.com/~lzrslong/genealogy/b1325.htm" target="_blank" rel="noopener noreferrer">https://freepages.rootsweb.com/~lzrslong/genealogy/b1325.htm</a></li>
+        <li>Genealogy.com Wantz forum: <a href="https://www.genealogy.com/forum/surnames/topics/wantz/29/" target="_blank" rel="noopener noreferrer">https://www.genealogy.com/forum/surnames/topics/wantz/29/</a> and <a href="https://www.genealogy.com/forum/surnames/topics/wantz/36/" target="_blank" rel="noopener noreferrer">https://www.genealogy.com/forum/surnames/topics/wantz/36/</a></li>
+        <li>Genealogy.com Glasscock forum: <a href="https://www.genealogy.com/forum/surnames/topics/glasscock/pg-208/" target="_blank" rel="noopener noreferrer">https://www.genealogy.com/forum/surnames/topics/glasscock/pg-208/</a></li>
+        <li>WikiTree, Sterling Price (parents and siblings): <a href="https://www.wikitree.com/wiki/Price-7645" target="_blank" rel="noopener noreferrer">https://www.wikitree.com/wiki/Price-7645</a></li>
+        <li>WikiTree, Edwin Waller Price: <a href="https://www.wikitree.com/wiki/Price-32655" target="_blank" rel="noopener noreferrer">https://www.wikitree.com/wiki/Price-32655</a></li>
+        <li>Missouri death certificate, William Price Glasscock, 1928 (cert. 11902): <a href="https://www.sos.mo.gov/images/archives/deathcerts/1928/1928_00012280.PDF" target="_blank" rel="noopener noreferrer">https://www.sos.mo.gov/images/archives/deathcerts/1928/1928_00012280.PDF</a></li>
+        <li>Missouri death certificate, Ida Glasscock, 1915 (cert. 23756): <a href="https://www.sos.mo.gov/images/archives/deathcerts/1915/1915_00024032.PDF" target="_blank" rel="noopener noreferrer">https://www.sos.mo.gov/images/archives/deathcerts/1915/1915_00024032.PDF</a></li>
+        <li>Find a Grave, Friends Hill Cemetery, Oran (Glasscock listings): <a href="https://www.findagrave.com/cemetery/28810/memorial-search?firstname=&amp;lastname=Glasscock" target="_blank" rel="noopener noreferrer">https://www.findagrave.com/cemetery/28810/memorial-search?firstname=&amp;lastname=Glasscock</a></li>
+        <li>&ldquo;John Price the emigrant, Jamestown colony 1620, with some of his descendants&rdquo; (1910): <a href="https://archive.org/stream/johnpriceemigran00pric/johnpriceemigran00pric_djvu.txt" target="_blank" rel="noopener noreferrer">https://archive.org/stream/johnpriceemigran00pric/johnpriceemigran00pric_djvu.txt</a></li>
+        <li>WikiTree, Pugh Price (c. 1734–1814): <a href="https://www.wikitree.com/wiki/Price-29383" target="_blank" rel="noopener noreferrer">https://www.wikitree.com/wiki/Price-29383</a></li>
+        <li>Missouri Encyclopedia, Sterling Price: <a href="https://missouriencyclopedia.org/people/price-sterling-1809-1867" target="_blank" rel="noopener noreferrer">https://missouriencyclopedia.org/people/price-sterling-1809-1867</a></li>
+        <li>&ldquo;The Price Family&rdquo;, compiled by Kathleen Neal Dawson (Pugh Price and Jerusha Penick children): <a href="https://reynoldspatova.org/histories/thepricefamily.pdf" target="_blank" rel="noopener noreferrer">https://reynoldspatova.org/histories/thepricefamily.pdf</a></li>
+        <li>Wikipedia, Glasscock County, Texas and its neighbouring counties: <a href="https://en.wikipedia.org/wiki/Glasscock_County,_Texas" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glasscock_County,_Texas</a></li>
+        <li>Find a Grave search, Glasscock burials with death year 1915: <a href="https://www.findagrave.com/memorial/search?firstname=&amp;lastname=Glasscock&amp;deathyear=1915&amp;deathyearfilter=exact&amp;location=Missouri" target="_blank" rel="noopener noreferrer">https://www.findagrave.com/memorial/search?firstname=&amp;lastname=Glasscock&amp;deathyear=1915&amp;deathyearfilter=exact&amp;location=Missouri</a></li>
+        <li>Belgians in the American Civil War, Missouri: <a href="https://sites.rootsweb.com/~belgintheamcivwar/CivilWar/Missouri.htm" target="_blank" rel="noopener noreferrer">https://sites.rootsweb.com/~belgintheamcivwar/CivilWar/Missouri.htm</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
+      <div class="social-links">
+        <a href="/pages/press.html">Press kit</a>
+        <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.facebook.com/LarrySeyerOfficialPage" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://rumble.com/c/larryseyer" target="_blank" rel="noopener noreferrer">Rumble</a>
+        <a href="https://open.spotify.com/artist/43rLqZlw7co7eyccfN9zRj" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://music.apple.com/us/artist/larry-seyer/20363332" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        <a href="https://music.amazon.com/artists/B00137FA36/larry-seyer" target="_blank" rel="noopener noreferrer">Amazon Music</a>
+        <a href="https://music.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube Music</a>
+        <a href="https://suno.com/@larryseyer?page=songs" target="_blank" rel="noopener noreferrer">Suno</a>
+        <a href="https://www.linkedin.com/in/larryseyer" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Open a collapsed line when a link or the URL points inside it.
+    (function () {
+      function openChain(el) {
+        while (el) {
+          if (el.tagName === 'DETAILS') el.open = true;
+          el = el.parentElement;
+        }
+      }
+      function openTarget() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        openChain(document.getElementById(id));
+      }
+      window.addEventListener('hashchange', openTarget);
+      openTarget();
+      // Family tree: open the target line first, then jump to it.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a.t-node') : null;
+        if (!a) return;
+        var id = decodeURIComponent(a.getAttribute('href').slice(1));
+        var el = document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        openChain(el);
+        if (history.pushState) history.pushState(null, '', '#' + id);
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+</body>
+</html>
