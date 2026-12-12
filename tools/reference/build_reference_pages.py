@@ -6,7 +6,7 @@
     python3 tools/reference/build_reference_pages.py --ref <git ref of the app>
 
 The pages are built from the committed code of the app repo (read-only: only
-`git archive` and `git rev-parse` are run against it, and a Quick Pick or other
+`git archive` and `git rev-parse` are run against it, and a QuickPick or other
 uncommitted work in its working tree is never read). The default ref is HEAD.
 
   * Key bindings and the GM, EX and E-Kit note maps are read by compiling two
@@ -170,6 +170,8 @@ def read_facts(app):
     f['qp_slots'] = int(num(qc, 'kSlots'))
     f['qp_beat_note'] = int(num(qc, 'kBeatNote'))
     f['qp_preset_note'] = int(num(qc, 'kPresetNote'))
+    f['qp_fill_note'] = int(num(qc, 'kFillNote'))
+    f['qp_sidestick_note'] = int(num(qc, 'kSideStickNote'))
     f['qp_bank'] = int(num(app.read('src/seyer-core/include/seyer/quickpick/QuickPickPairs.h'), 'kQuickPickBank'))
     f['bank_count'] = int(num(app.read('src/seyer-core/include/seyer/midi/MidiBank.h'), 'kMidiBankCount'))
     te = app.read('src/seyer-core/include/seyer/midi/TriggerCcEdge.h')
@@ -360,7 +362,7 @@ def build_keys(app, keys, problems):
           <li><strong>iPad and iPhone need a keyboard</strong>On an iPhone or iPad the shortcuts work with a USB or wireless keyboard. Menu rows show their key only while a keyboard is connected. Held keys, such as Solo In Front, work too.</li>
           <li><strong>Number row</strong>Chords that use Shift with a number key are matched through the US number row. On a keyboard laid out differently they may not fire.</li>
           <li><strong>Function keys</strong>F-key chords (F2, F3, F5, F6, F9, F10, F12) need a keyboard that sends function keys. Many iPad and iPhone keyboards have no function row. The number pad keys likewise need a keyboard with a number pad.</li>
-          <li><strong>In a plug-in</strong>In a host, the plug-in window needs keyboard focus before keys reach it. In a host on an iPhone or iPad the plug-in window is Quick Pick and the host normally keeps the keyboard, so use shortcuts in the full app.</li>
+          <li><strong>In a plug-in</strong>In a host, the plug-in window needs keyboard focus before keys reach it. In a host on an iPhone or iPad the plug-in window is QuickPick and the host normally keeps the keyboard, so use shortcuts in the full app.</li>
         </ul>
 ''')
     body.append('''        <h2 id="rebinding">Changing a key</h2>
@@ -385,7 +387,7 @@ def build_keys(app, keys, problems):
             trs.append([esc(a['name']), esc(desc.get(a['id'], '')), esc(CONTEXT_TEXT[a['context']])]
                        + [cell(a, s) for s in schemes])
             for g in fixed_after.get(a['id'], []):
-                trs.append([esc(g['name']), esc('Fixed gesture, the same in every scheme and not rebindable.'), esc('Block editor open' if g['id'].startswith('pattern.') else 'During Quick Pick MIDI Learn' if g['id'].startswith('app.quick_pick_learn') else 'Anywhere'),
+                trs.append([esc(g['name']), esc('Fixed gesture, the same in every scheme and not rebindable.'), esc('Block editor open' if g['id'].startswith('pattern.') else 'During QuickPick MIDI Learn' if g['id'].startswith('app.quick_pick_learn') else 'Anywhere'),
                             '<td colspan="7">%s</td>' % esc(g['text'])])
         # Fixed gestures anchored to an action that sits in another category are kept with that action.
         body.append('        <h2 id="%s">%s</h2>\n%s' % (cid, esc(CATEGORY_TITLE.get(c, c)), table(
@@ -479,10 +481,10 @@ def build_midi(app, facts, maps, problems):
     if facts['input_layout_default'] != 'GeneralMidi':
         problems.append('INPUT LAYOUT default changed to %s; the wording assumes GM' % facts['input_layout_default'])
     if facts['bank_count'] != 127 or bank != facts['bank_count'] - 1:
-        problems.append('Quick Pick bank is no longer the last bank')
+        problems.append('QuickPick bank is no longer the last bank')
 
     toc = [('basics', 'Basics'), ('channels', 'Channels'), ('notes', 'Notes: GM, EX and E-Kit'),
-           ('quickpick-notes', 'Quick Pick notes'), ('cc', 'Control changes (CCs)'),
+           ('quickpick-notes', 'QuickPick notes'), ('cc', 'Control changes (CCs)'),
            ('program-change', 'Program Change and Bank Select'), ('learn', 'MIDI Learn for mixer faders'),
            ('clock', 'MIDI Clock and Song Position'), ('midi-out', 'MIDI out'), ('export', 'MIDI file export')]
     B = []
@@ -503,8 +505,8 @@ def build_midi(app, facts, maps, problems):
          esc("The global CCs arrive here: tempo, swing, master velocity, Lift, Fill, Crash After Fill, and any mixer fader you have learned. It is no player's channel and notes on it never play a drum.")],
         ['Program Change channel', '%d%s' % (pch, esc(' (by default)')), '1 to 16, or Omni',
          esc('Program Change, Bank Select and the block-jump CCs are read here. Omni accepts them on any channel. Notes on this channel never play a drum (unless it is Omni).')],
-        ['Quick Pick channel', '%d (by default)' % qch, '1 to 16, or Off',
-         esc("Quick Pick's note triggers are read here only. Notes on this channel never play a drum. Off turns Quick Pick note control off.")],
+        ['QuickPick channel', '%d (by default)' % qch, '1 to 16, or Off',
+         esc("QuickPick's note triggers are read here only. Notes on this channel never play a drum. Off turns QuickPick note control off.")],
         ['Record From', 'All channels' if facts['record_from'] == 0 else str(facts['record_from']), 'All, or 1 to 16',
          esc('The channel a recorded take listens to. While a take records a channel, its notes play the armed block through that block\'s sound.')],
     ]
@@ -582,11 +584,13 @@ def build_midi(app, facts, maps, problems):
     N.append(table(['Note', 'Pitch', 'E-Kit plays', 'GM layout plays'], ek_rows))
     B.append('\n'.join(N))
     # ---- quick pick notes
-    B.append('''        <h2 id="quickpick-notes">Quick Pick notes</h2>
-        <p>On the Quick Pick channel (channel %d by default), a note-on can pick a Quick Pick beat or a player preset at any time. These notes never reach the drum engine.</p>
+    B.append('''        <h2 id="quickpick-notes">QuickPick notes</h2>
+        <p>On the QuickPick channel (channel %d by default), a note-on can pick a QuickPick beat or a player preset, press Fill, or switch between Snare and Side Stick at any time. These notes never reach the drum engine.</p>
 %s''' % (qch, table(['Notes', 'Pitches', 'What they do'], [
-        ['%d to %d' % (qb, qb + qs - 1), '%s to %s' % (pitch(qb), pitch(qb + qs - 1)), 'Choose Quick Pick beat 1 to %d.' % qs],
-        ['%d to %d' % (qp, qp + qs - 1), '%s to %s' % (pitch(qp), pitch(qp + qs - 1)), 'Choose player preset 1 to %d.' % qs]])))
+        ['%d to %d' % (qb, qb + qs - 1), '%s to %s' % (pitch(qb), pitch(qb + qs - 1)), 'Choose QuickPick beat 1 to %d.' % qs],
+        ['%d to %d' % (qp, qp + qs - 1), '%s to %s' % (pitch(qp), pitch(qp + qs - 1)), 'Choose player preset 1 to %d.' % qs],
+        ['%d' % facts['qp_fill_note'], pitch(facts['qp_fill_note']), 'Press QuickPick&rsquo;s Fill: a fill now on every player that plays the beat, never a drum solo.'],
+        ['%d' % facts['qp_sidestick_note'], pitch(facts['qp_sidestick_note']), 'Switch QuickPick between Snare and Side Stick, as its Snare / Side Stick button does.']])))
     # ---- CCs
     def cc_rows(table_name):
         rows = []
@@ -626,9 +630,9 @@ def build_midi(app, facts, maps, problems):
           <li><strong>Which channel</strong>Program Change and Bank Select are read on the Program Change channel (channel %d by default, or Omni for any channel). A Program Change on any other channel is ignored.</li>
           <li><strong>What it does</strong>A Program Change recalls the song in that slot, 0 to 99, in the current bank. The song is loaded in the background and applied at the next bar line (the default recall mode).</li>
           <li><strong>Bank Select</strong>Send Bank Select before the Program Change to name a bank (0 to %d). A Bank Select is used by the next Program Change and then forgotten. A bank number out of range is ignored rather than clamped, so the app stays where it is.</li>
-          <li><strong>Without a Bank Select</strong>A Program Change with no Bank Select uses the <em>MIDI bank</em>: the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with Full App does not move the MIDI bank.</li>
+          <li><strong>Without a Bank Select</strong>A Program Change with no Bank Select uses the <em>MIDI bank</em>: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick song with Full App does not move the MIDI bank.</li>
           <li><strong>Bank Select format</strong>Two formats, set in App Settings. <strong>Looper</strong> (the default) matches looper pedals: CC 0 carries the bank number, or CC 0 = 127 with the bank in CC 32, or CC 32 alone. <strong>Standard</strong> reads the MIDI standard's 14-bit bank: CC 0 as the high 7 bits and CC 32 as the low 7 bits. Block-jump CCs %d to %d work only in the Looper format, because the MIDI standard keeps CC %d for RPN.</li>
-          <li><strong>Quick Pick songs</strong>Bank Select %d is Quick Pick&rsquo;s own bank. Send it before a Program Change to call up a Quick Pick song; the program number is (beat &minus; 1) &times; %d + (sound &minus; 1), counting beat and sound from 1.</li>
+          <li><strong>QuickPick songs</strong>Bank Select %d is QuickPick&rsquo;s own bank. Send it before a Program Change to call up a QuickPick song; the program number is (beat &minus; 1) &times; %d + (sound &minus; 1), counting beat and sound from 1.</li>
           <li><strong>Settings</strong>Accepting Program Changes is on by default. &ldquo;Ignore Program Changes while playing&rdquo; is %s by default, which drops every Program Change (and the OSC song-change addresses) while the transport plays, so a stray message cannot swap the song mid-set. The recall mode defaults to the next bar line.</li>
           <li><strong>What the app shows</strong>App Settings shows the last Program Change the app heard, with its channel, program and bank, and whether it was used.</li>
         </ul>
@@ -642,7 +646,7 @@ def build_midi(app, facts, maps, problems):
           <li><strong>Which channel</strong>Learned faders listen on the control channel (channel %d by default).</li>
           <li><strong>Numbers Learn refuses</strong>The control channel already uses %s, so Learn will not assign them. Every other number is free.</li>
           <li><strong>Player faders</strong>You do not need Learn for a player's own fader: CC %d on a player's channel moves it.</li>
-          <li><strong>Quick Pick</strong>Quick Pick has its own MIDI Learn mode for its buttons (press <kbd class="kb">&#8984;</kbd><kbd class="kb">&#8679;</kbd><kbd class="kb">M</kbd> in Song view). Delete clears the selected button's control and Esc ends Learn.</li>
+          <li><strong>QuickPick</strong>QuickPick has its own MIDI Learn mode for its buttons (press <kbd class="kb">&#8984;</kbd><kbd class="kb">&#8679;</kbd><kbd class="kb">M</kbd> in Song view). Delete clears the selected button's control and Esc ends Learn.</li>
         </ul>
 ''' % (cch, esc(reserved_text), cc['VOLUME']))
     # ---- clock
@@ -678,7 +682,7 @@ def build_midi(app, facts, maps, problems):
         </ul>
 ''')
     intro = ('        <p class="mb-md">The complete MIDI implementation of Larry Seyer Drums, The Drum DAW: channels, the control channel, Program Change and Bank Select, '
-             'Quick Pick notes, the GM, EX and E-Kit note maps, every control change, mixer MIDI Learn, MIDI Clock and Song Position Pointer, MIDI out and MIDI file export. '
+             'QuickPick notes, the GM, EX and E-Kit note maps, every control change, mixer MIDI Learn, MIDI Clock and Song Position Pointer, MIDI out and MIDI file export. '
              '<a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>, or see the <a href="larry-seyer-drums-keyboard-shortcuts.html">keyboard shortcuts reference</a> and the <a href="larry-seyer-drums-osc.html">OSC reference</a>.</p>')
     comment = ('  This page is generated from the MIDI code of the Larry Seyer Drums app source at app commit %s (%s):\n'
                '  midi/MidiCCMap.h, state/SystemSettings.h, record/LiveNote.h, library/GmToEx.h, library/ExToGm.h,\n'

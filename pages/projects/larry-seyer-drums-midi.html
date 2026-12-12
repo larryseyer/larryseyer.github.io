@@ -2,7 +2,7 @@
 <html lang="en">
 <!--
   GENERATED FILE. Do not edit by hand.
-  This page is generated from the MIDI code of the Larry Seyer Drums app source at app commit 17e7c3cff835 (2026-12-10):
+  This page is generated from the MIDI code of the Larry Seyer Drums app source at app commit 14dc7e62c342 (2026-12-11):
   midi/MidiCCMap.h, state/SystemSettings.h, record/LiveNote.h, library/GmToEx.h, library/ExToGm.h,
   library/EXMIDIRowMap.h, quickpick/QuickPickCatalog.h, quickpick/QuickPickPairs.h and PluginProcessor.cpp.
   Regenerate both reference pages with:
@@ -76,14 +76,14 @@
     <section class="section" id="reference">
       <div class="container">
         <h1>Larry Seyer Drums MIDI Reference</h1>
-        <p class="mb-md">The complete MIDI implementation of Larry Seyer Drums, The Drum DAW: channels, the control channel, Program Change and Bank Select, Quick Pick notes, the GM, EX and E-Kit note maps, every control change, mixer MIDI Learn, MIDI Clock and Song Position Pointer, MIDI out and MIDI file export. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>, or see the <a href="larry-seyer-drums-keyboard-shortcuts.html">keyboard shortcuts reference</a> and the <a href="larry-seyer-drums-osc.html">OSC reference</a>.</p>
+        <p class="mb-md">The complete MIDI implementation of Larry Seyer Drums, The Drum DAW: channels, the control channel, Program Change and Bank Select, QuickPick notes, the GM, EX and E-Kit note maps, every control change, mixer MIDI Learn, MIDI Clock and Song Position Pointer, MIDI out and MIDI file export. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>, or see the <a href="larry-seyer-drums-keyboard-shortcuts.html">keyboard shortcuts reference</a> and the <a href="larry-seyer-drums-osc.html">OSC reference</a>.</p>
 
         <h2 id="contents">Contents</h2>
         <ul class="ref-toc">
           <li><a href="#basics">Basics</a></li>
           <li><a href="#channels">Channels</a></li>
           <li><a href="#notes">Notes: GM, EX and E-Kit</a></li>
-          <li><a href="#quickpick-notes">Quick Pick notes</a></li>
+          <li><a href="#quickpick-notes">QuickPick notes</a></li>
           <li><a href="#cc">Control changes (CCs)</a></li>
           <li><a href="#program-change">Program Change and Bank Select</a></li>
           <li><a href="#learn">MIDI Learn for mixer faders</a></li>
@@ -108,7 +108,7 @@
             <tr><td>Player channels</td><td>Player 1 on channel 1, Player 2 on channel 2, Player 3 on channel 3, Player 4 on channel 4 (by default)</td><td>1 to 16 each</td><td>Each player listens on its own channel and sends on it. Notes and controls on a player&rsquo;s channel reach that player; two players on one channel both hear it. Set in App Settings, MIDI Output, Player Channels.</td></tr>
             <tr><td>Control channel</td><td>16</td><td>1 to 16</td><td>The global CCs arrive here: tempo, swing, master velocity, Lift, Fill, Crash After Fill, and any mixer fader you have learned. It is no player&rsquo;s channel and notes on it never play a drum.</td></tr>
             <tr><td>Program Change channel</td><td>16 (by default)</td><td>1 to 16, or Omni</td><td>Program Change, Bank Select and the block-jump CCs are read here. Omni accepts them on any channel. Notes on this channel never play a drum (unless it is Omni).</td></tr>
-            <tr><td>Quick Pick channel</td><td>9 (by default)</td><td>1 to 16, or Off</td><td>Quick Pick&rsquo;s note triggers are read here only. Notes on this channel never play a drum. Off turns Quick Pick note control off.</td></tr>
+            <tr><td>QuickPick channel</td><td>9 (by default)</td><td>1 to 16, or Off</td><td>QuickPick&rsquo;s note triggers are read here only. Notes on this channel never play a drum. Off turns QuickPick note control off.</td></tr>
             <tr><td>Record From</td><td>All channels</td><td>All, or 1 to 16</td><td>The channel a recorded take listens to. While a take records a channel, its notes play the armed block through that block&rsquo;s sound.</td></tr>
           </tbody>
         </table></div>
@@ -287,13 +287,15 @@
           </tbody>
         </table></div>
 
-        <h2 id="quickpick-notes">Quick Pick notes</h2>
-        <p>On the Quick Pick channel (channel 9 by default), a note-on can pick a Quick Pick beat or a player preset at any time. These notes never reach the drum engine.</p>
+        <h2 id="quickpick-notes">QuickPick notes</h2>
+        <p>On the QuickPick channel (channel 9 by default), a note-on can pick a QuickPick beat or a player preset, press Fill, or switch between Snare and Side Stick at any time. These notes never reach the drum engine.</p>
         <div class="ref-table-wrap"><table class="ref-table">
           <thead><tr><th scope="col">Notes</th><th scope="col">Pitches</th><th scope="col">What they do</th></tr></thead>
           <tbody>
-            <tr><td>36 to 45</td><td>C2 to A2</td><td>Choose Quick Pick beat 1 to 10.</td></tr>
+            <tr><td>36 to 45</td><td>C2 to A2</td><td>Choose QuickPick beat 1 to 10.</td></tr>
             <tr><td>46 to 55</td><td>A#2 to G3</td><td>Choose player preset 1 to 10.</td></tr>
+            <tr><td>56</td><td>G#3</td><td>Press QuickPick&rsquo;s Fill: a fill now on every player that plays the beat, never a drum solo.</td></tr>
+            <tr><td>57</td><td>A3</td><td>Switch QuickPick between Snare and Side Stick, as its Snare / Side Stick button does.</td></tr>
           </tbody>
         </table></div>
 
@@ -350,9 +352,9 @@
           <li><strong>Which channel</strong>Program Change and Bank Select are read on the Program Change channel (channel 16 by default, or Omni for any channel). A Program Change on any other channel is ignored.</li>
           <li><strong>What it does</strong>A Program Change recalls the song in that slot, 0 to 99, in the current bank. The song is loaded in the background and applied at the next bar line (the default recall mode).</li>
           <li><strong>Bank Select</strong>Send Bank Select before the Program Change to name a bank (0 to 126). A Bank Select is used by the next Program Change and then forgotten. A bank number out of range is ignored rather than clamped, so the app stays where it is.</li>
-          <li><strong>Without a Bank Select</strong>A Program Change with no Bank Select uses the <em>MIDI bank</em>: the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with Full App does not move the MIDI bank.</li>
+          <li><strong>Without a Bank Select</strong>A Program Change with no Bank Select uses the <em>MIDI bank</em>: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick song with Full App does not move the MIDI bank.</li>
           <li><strong>Bank Select format</strong>Two formats, set in App Settings. <strong>Looper</strong> (the default) matches looper pedals: CC 0 carries the bank number, or CC 0 = 127 with the bank in CC 32, or CC 32 alone. <strong>Standard</strong> reads the MIDI standard&rsquo;s 14-bit bank: CC 0 as the high 7 bits and CC 32 as the low 7 bits. Block-jump CCs 101 to 104 work only in the Looper format, because the MIDI standard keeps CC 101 for RPN.</li>
-          <li><strong>Quick Pick songs</strong>Bank Select 126 is Quick Pick&rsquo;s own bank. Send it before a Program Change to call up a Quick Pick song; the program number is (beat &minus; 1) &times; 10 + (sound &minus; 1), counting beat and sound from 1.</li>
+          <li><strong>QuickPick songs</strong>Bank Select 126 is QuickPick&rsquo;s own bank. Send it before a Program Change to call up a QuickPick song; the program number is (beat &minus; 1) &times; 10 + (sound &minus; 1), counting beat and sound from 1.</li>
           <li><strong>Settings</strong>Accepting Program Changes is on by default. &ldquo;Ignore Program Changes while playing&rdquo; is on by default, which drops every Program Change (and the OSC song-change addresses) while the transport plays, so a stray message cannot swap the song mid-set. The recall mode defaults to the next bar line.</li>
           <li><strong>What the app shows</strong>App Settings shows the last Program Change the app heard, with its channel, program and bank, and whether it was used.</li>
         </ul>
@@ -364,7 +366,7 @@
           <li><strong>Which channel</strong>Learned faders listen on the control channel (channel 16 by default).</li>
           <li><strong>Numbers Learn refuses</strong>The control channel already uses 0, 7, 14, 18, 20 to 21, 23, 32, 101 to 104, so Learn will not assign them. Every other number is free.</li>
           <li><strong>Player faders</strong>You do not need Learn for a player&rsquo;s own fader: CC 7 on a player&rsquo;s channel moves it.</li>
-          <li><strong>Quick Pick</strong>Quick Pick has its own MIDI Learn mode for its buttons (press <kbd class="kb">&#8984;</kbd><kbd class="kb">&#8679;</kbd><kbd class="kb">M</kbd> in Song view). Delete clears the selected button&rsquo;s control and Esc ends Learn.</li>
+          <li><strong>QuickPick</strong>QuickPick has its own MIDI Learn mode for its buttons (press <kbd class="kb">&#8984;</kbd><kbd class="kb">&#8679;</kbd><kbd class="kb">M</kbd> in Song view). Delete clears the selected button&rsquo;s control and Esc ends Learn.</li>
         </ul>
 
         <h2 id="clock">MIDI Clock and Song Position</h2>

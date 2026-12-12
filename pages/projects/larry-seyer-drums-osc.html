@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1815 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1823 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -112,7 +112,7 @@
           <li><a href="#osc-tape">Tape machine</a></li>
           <li><a href="#osc-reverb">Reverb (player 1 shortcuts)</a></li>
           <li><a href="#osc-effects">Effect availability and defaults</a></li>
-          <li><a href="#osc-presets">Presets, Quick Pick and app setups</a></li>
+          <li><a href="#osc-presets">Presets, QuickPick and app setups</a></li>
           <li><a href="#osc-settings">App settings</a></li>
           <li><a href="#osc-importexport">Import and export</a></li>
           <li><a href="#osc-shortcuts">Keyboard shortcuts</a></li>
@@ -214,8 +214,8 @@
             <tr><td><code>/drums/midi/controlchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) whose own channel is the control channel, or 0 when it is no player&rsquo;s channel.</td></tr>
             <tr><td><code>/drums/midi/cc&lt;cc&gt;/held</code></td><td>int</td><td>Read</td><td>Which MIDI channels are holding this trigger CC&rsquo;s press latch (one bit per channel).</td></tr>
             <tr><td><code>/drums/midi/triggerlatches/release</code></td><td>&mdash;</td><td>Send</td><td>Release every trigger CC&rsquo;s press latch on every channel.</td></tr>
-            <tr><td><code>/drums/midi/quickpickchannel</code></td><td>int</td><td>Set / read</td><td>Quick Pick channel: 0 = Off (the default) or 1-16. Notes 36-45 on it choose a beat and 46-55 a sound preset; they play no drums.</td></tr>
-            <tr><td><code>/drums/midi/quickpickchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) set to the Quick Pick channel, which then stops hearing notes from it, or 0 when none is or the channel is Off.</td></tr>
+            <tr><td><code>/drums/midi/quickpickchannel</code></td><td>int</td><td>Set / read</td><td>QuickPick channel: 0 = Off (the default) or 1-16. Notes 36-45 on it choose a beat and 46-55 a sound preset; they play no drums.</td></tr>
+            <tr><td><code>/drums/midi/quickpickchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) set to the QuickPick channel, which then stops hearing notes from it, or 0 when none is or the channel is Off.</td></tr>
           </tbody>
         </table>
         </div>
@@ -421,7 +421,7 @@
             <tr><td><code>/drums/song/program</code></td><td>int</td><td>Set / read</td><td>Recall song 0-99 in the current bank (as a Program Change).</td></tr>
             <tr><td><code>/drums/song/program/bank</code></td><td>string</td><td>Set / read</td><td>Recall a song by "bank|slot".</td></tr>
             <tr><td><code>/drums/song/bank</code></td><td>int</td><td>Set / read</td><td>Current bank.</td></tr>
-            <tr><td><code>/drums/song/midibank</code></td><td>int</td><td>Read</td><td>The MIDI bank: the bank a Program Change with no Bank Select loads from. It differs from /drums/song/bank only while Edit in Full App shows the Quick Pick bank.</td></tr>
+            <tr><td><code>/drums/song/midibank</code></td><td>int</td><td>Read</td><td>The MIDI bank: the bank a Program Change with no Bank Select loads from. It differs from /drums/song/bank only while Edit in Full App shows the QuickPick bank.</td></tr>
             <tr><td><code>/drums/song/bank/add</code></td><td>string</td><td>Set / read</td><td>Add a bank: "index|name".</td></tr>
             <tr><td><code>/drums/song/bank/rename</code></td><td>string</td><td>Set / read</td><td>Rename a bank: "index|name".</td></tr>
             <tr><td><code>/drums/song/bank/delete</code></td><td>int</td><td>Set / read</td><td>Delete a bank.</td></tr>
@@ -451,7 +451,7 @@
             <tr><td><code>/drums/song/track/&lt;1-4&gt;/loopanchor</code></td><td>string</td><td>Read</td><td>Where the lane&rsquo;s loop is anchored.</td></tr>
             <tr><td><code>/drums/song/editcursorbar</code></td><td>int</td><td>Set / read</td><td>Edit cursor bar.</td></tr>
             <tr><td><code>/drums/song/armedblock</code></td><td>string</td><td>Read</td><td>The block armed to play next, as "lane,block", or empty when none is armed.</td></tr>
-            <tr><td><code>/drums/song/grid/cells</code></td><td>string</td><td>Read</td><td>How the open song grid lays out its tiles: a list, or the Quick Pick grid of kits and beats.</td></tr>
+            <tr><td><code>/drums/song/grid/cells</code></td><td>string</td><td>Read</td><td>How the open song grid lays out its tiles: a list, or the QuickPick grid of kits and beats.</td></tr>
             <tr><td><code>/drums/song/audition</code></td><td>string</td><td>Read</td><td>Section audition status: state, lane, section, style and bar.</td></tr>
             <tr><td><code>/drums/song/audition/tap</code></td><td>string</td><td>Set / read</td><td>Tap a Pattern Pool section block to play or stop it: "column,section".</td></tr>
             <tr><td><code>/drums/song/audition/stop</code></td><td>&mdash;</td><td>Send</td><td>Stop the section that is playing on its own.</td></tr>
@@ -1014,8 +1014,8 @@
           </tbody>
         </table>
         </div>
-        <h2 id="osc-presets">Presets, Quick Pick and app setups</h2>
-        <p>Sound presets, Quick Pick and saved audio/MIDI setups.</p>
+        <h2 id="osc-presets">Presets, QuickPick and app setups</h2>
+        <p>Sound presets, QuickPick and saved audio/MIDI setups.</p>
         <div class="osc-table-wrap">
         <table class="osc-table">
           <thead><tr><th>Address</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
@@ -1028,46 +1028,53 @@
             <tr><td><code>/drums/presets/player/generate/output</code></td><td>string</td><td>Set / read</td><td>Folder for generated presets.</td></tr>
             <tr><td><code>/drums/presets/player/generate/source</code></td><td>string</td><td>Set / read</td><td>Sound preset whose mixer settings every generated preset takes (empty = the selected player).</td></tr>
             <tr><td><code>/drums/presets/player/generate/state</code></td><td>string</td><td>Read</td><td>Result of the last generate run.</td></tr>
-            <tr><td><code>/drums/quickpick/beat</code></td><td>int</td><td>Set / read</td><td>Pick Quick Pick beat 1-10.</td></tr>
-            <tr><td><code>/drums/quickpick/preset</code></td><td>int</td><td>Set / read</td><td>Pick Quick Pick preset 1-10.</td></tr>
-            <tr><td><code>/drums/quickpick/note</code></td><td>int</td><td>Set / read</td><td>Pick a Quick Pick beat or preset by its MIDI note number.</td></tr>
-            <tr><td><code>/drums/quickpick/state</code></td><td>string</td><td>Read</td><td>Quick Pick status.</td></tr>
-            <tr><td><code>/drums/quickpick/show</code></td><td>int</td><td>Set / read</td><td>Hide (0) or show (1) the Quick Pick panel.</td></tr>
-            <tr><td><code>/drums/quickpick/layout</code></td><td>string</td><td>Read</td><td>Quick Pick layout.</td></tr>
-            <tr><td><code>/drums/quickpick/startup</code></td><td>int</td><td>Set / read</td><td>Show Quick Pick at startup: 1 on, 0 off.</td></tr>
+            <tr><td><code>/drums/quickpick/beat</code></td><td>int</td><td>Set / read</td><td>Pick QuickPick beat 1-10.</td></tr>
+            <tr><td><code>/drums/quickpick/preset</code></td><td>int</td><td>Set / read</td><td>Pick QuickPick preset 1-10.</td></tr>
+            <tr><td><code>/drums/quickpick/note</code></td><td>int</td><td>Set / read</td><td>Pick a QuickPick beat or preset by its MIDI note number.</td></tr>
+            <tr><td><code>/drums/quickpick/state</code></td><td>string</td><td>Read</td><td>QuickPick status.</td></tr>
+            <tr><td><code>/drums/quickpick/show</code></td><td>int</td><td>Set / read</td><td>Hide (0) or show (1) the QuickPick panel.</td></tr>
+            <tr><td><code>/drums/quickpick/layout</code></td><td>string</td><td>Read</td><td>QuickPick layout.</td></tr>
+            <tr><td><code>/drums/quickpick/startup</code></td><td>int</td><td>Set / read</td><td>Show QuickPick at startup: 1 on, 0 off.</td></tr>
             <tr><td><code>/drums/appsettings/presets</code></td><td>string</td><td>Read</td><td>Saved app setups, and the last save or load result.</td></tr>
             <tr><td><code>/drums/appsettings/save</code></td><td>string</td><td>Set / read</td><td>Save the current app setup under a name.</td></tr>
             <tr><td><code>/drums/appsettings/load</code></td><td>string</td><td>Set / read</td><td>Load a saved app setup.</td></tr>
             <tr><td><code>/drums/appsettings/current</code></td><td>string</td><td>Read</td><td>App setup in use, and whether it has changed.</td></tr>
-            <tr><td><code>/drums/quickpick/beat/save</code></td><td>int</td><td>Send</td><td>Save the current beat into Quick Pick beat slot 1-10.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/save</code></td><td>int</td><td>Send</td><td>Save the current sound preset into Quick Pick preset slot 1-10.</td></tr>
-            <tr><td><code>/drums/quickpick/beat/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick beat slot 1-10 to its factory beat.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return Quick Pick preset slot 1-10 to its factory preset.</td></tr>
-            <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each Quick Pick slot holds, factory or yours.</td></tr>
-            <tr><td><code>/drums/quickpick/beat/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on Quick Pick beat button 1-10; the next note or Control Change heard becomes its control.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on Quick Pick preset button 1-10; the next note or Control Change heard becomes its control.</td></tr>
-            <tr><td><code>/drums/quickpick/beat/reset</code></td><td>int</td><td>Send</td><td>Give Quick Pick beat button 1-10 its factory note back.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/reset</code></td><td>int</td><td>Send</td><td>Give Quick Pick preset button 1-10 its factory note back.</td></tr>
-            <tr><td><code>/drums/quickpick/beat/clear</code></td><td>int</td><td>Send</td><td>Leave Quick Pick beat button 1-10 with no MIDI control.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/clear</code></td><td>int</td><td>Send</td><td>Leave Quick Pick preset button 1-10 with no MIDI control.</td></tr>
-            <tr><td><code>/drums/quickpick/learn/cancel</code></td><td>int</td><td>Send</td><td>Cancel a waiting Quick Pick MIDI Learn; nothing changes.</td></tr>
-            <tr><td><code>/drums/quickpick/learnmode/toggle</code></td><td>int</td><td>Send</td><td>Turn Quick Pick’s MIDI Learn mode on or off, as its key does; turning it on opens Quick Pick.</td></tr>
-            <tr><td><code>/drums/quickpick/learnmode/clear</code></td><td>int</td><td>Send</td><td>In MIDI Learn mode, clear the selected Quick Pick button’s control, as Delete does.</td></tr>
-            <tr><td><code>/drums/quickpick/learnmode</code></td><td>int</td><td>Read</td><td>1 while Quick Pick’s MIDI Learn mode is on, else 0.</td></tr>
-            <tr><td><code>/drums/quickpick/control</code></td><td>string</td><td>Send</td><td>Set one Quick Pick button’s control without MIDI, e.g. "beat 3 note 41", "preset 2 cc 20" or "beat 3 none".</td></tr>
-            <tr><td><code>/drums/quickpick/cc</code></td><td>int</td><td>Set / read</td><td>Send a Control Change number (0-127) to Quick Pick as a controller would, at value 127; it also feeds a waiting MIDI Learn.</td></tr>
-            <tr><td><code>/drums/quickpick/controls</code></td><td>string</td><td>Read</td><td>The note or Control Change each Quick Pick button answers to.</td></tr>
-            <tr><td><code>/drums/quickpick/learn</code></td><td>string</td><td>Read</td><td>Which Quick Pick button MIDI Learn is waiting on, if any.</td></tr>
-            <tr><td><code>/drums/persona</code></td><td>string</td><td>Set / read</td><td>Which view is open, quickpick or fullapp. Write fullapp to press Full App, or quickpick to go back to Quick Pick.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/save</code></td><td>int</td><td>Send</td><td>Save the current beat into QuickPick beat slot 1-10.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/save</code></td><td>int</td><td>Send</td><td>Save the current sound preset into QuickPick preset slot 1-10.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/restore</code></td><td>int</td><td>Send</td><td>Return QuickPick beat slot 1-10 to its factory beat.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return QuickPick preset slot 1-10 to its factory preset.</td></tr>
+            <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each QuickPick slot holds, factory or yours.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on QuickPick beat button 1-10; the next note or Control Change heard becomes its control.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on QuickPick preset button 1-10; the next note or Control Change heard becomes its control.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/reset</code></td><td>int</td><td>Send</td><td>Give QuickPick beat button 1-10 its factory note back.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/reset</code></td><td>int</td><td>Send</td><td>Give QuickPick preset button 1-10 its factory note back.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/clear</code></td><td>int</td><td>Send</td><td>Leave QuickPick beat button 1-10 with no MIDI control.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/clear</code></td><td>int</td><td>Send</td><td>Leave QuickPick preset button 1-10 with no MIDI control.</td></tr>
+            <tr><td><code>/drums/quickpick/fill/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on the QuickPick Fill button; the next note or Control Change heard becomes its control.</td></tr>
+            <tr><td><code>/drums/quickpick/fill/reset</code></td><td>int</td><td>Send</td><td>Give the QuickPick Fill button its factory note back.</td></tr>
+            <tr><td><code>/drums/quickpick/fill/clear</code></td><td>int</td><td>Send</td><td>Leave the QuickPick Fill button with no MIDI control.</td></tr>
+            <tr><td><code>/drums/quickpick/sidestick/learn</code></td><td>int</td><td>Send</td><td>Start MIDI Learn on the QuickPick Snare / Side Stick button; the next note or Control Change heard becomes its control.</td></tr>
+            <tr><td><code>/drums/quickpick/sidestick/reset</code></td><td>int</td><td>Send</td><td>Give the QuickPick Snare / Side Stick button its factory note back.</td></tr>
+            <tr><td><code>/drums/quickpick/sidestick/clear</code></td><td>int</td><td>Send</td><td>Leave the QuickPick Snare / Side Stick button with no MIDI control.</td></tr>
+            <tr><td><code>/drums/quickpick/sidestick</code></td><td>int</td><td>Set / read</td><td>QuickPick snare sound: 1 for Side Stick, 0 for Snare. Write 1 or 0 to set it, QuickPick open or not.</td></tr>
+            <tr><td><code>/drums/quickpick/learn/cancel</code></td><td>int</td><td>Send</td><td>Cancel a waiting QuickPick MIDI Learn; nothing changes.</td></tr>
+            <tr><td><code>/drums/quickpick/learnmode/toggle</code></td><td>int</td><td>Send</td><td>Turn QuickPick’s MIDI Learn mode on or off, as its key does; turning it on opens QuickPick.</td></tr>
+            <tr><td><code>/drums/quickpick/learnmode/clear</code></td><td>int</td><td>Send</td><td>In MIDI Learn mode, clear the selected QuickPick button’s control, as Delete does.</td></tr>
+            <tr><td><code>/drums/quickpick/learnmode</code></td><td>int</td><td>Read</td><td>1 while QuickPick’s MIDI Learn mode is on, else 0.</td></tr>
+            <tr><td><code>/drums/quickpick/control</code></td><td>string</td><td>Send</td><td>Set one QuickPick button’s control without MIDI, e.g. "beat 3 note 41", "preset 2 cc 20" or "beat 3 none".</td></tr>
+            <tr><td><code>/drums/quickpick/cc</code></td><td>int</td><td>Set / read</td><td>Send a Control Change number (0-127) to QuickPick as a controller would, at value 127; it also feeds a waiting MIDI Learn.</td></tr>
+            <tr><td><code>/drums/quickpick/controls</code></td><td>string</td><td>Read</td><td>The note or Control Change each QuickPick button answers to.</td></tr>
+            <tr><td><code>/drums/quickpick/learn</code></td><td>string</td><td>Read</td><td>Which QuickPick button MIDI Learn is waiting on, if any.</td></tr>
+            <tr><td><code>/drums/persona</code></td><td>string</td><td>Set / read</td><td>Which view is open, quickpick or fullapp. Write fullapp to press Full App, or quickpick to go back to QuickPick.</td></tr>
             <tr><td><code>/drums/access/state</code></td><td>string</td><td>Read</td><td>Full app access status.</td></tr>
             <tr><td><code>/drums/access/notice</code></td><td>string</td><td>Read</td><td>The last notice shown when a trial, purchase or restore opened the full app, with a running count.</td></tr>
             <tr><td><code>/drums/access/handoff</code></td><td>string</td><td>Read</td><td>Status of trial, offer and store requests passed from a plug-in to its app.</td></tr>
             <tr><td><code>/drums/access/kept</code></td><td>string</td><td>Read</td><td>How many songs, kits, presets and patterns you have made and kept.</td></tr>
-            <tr><td><code>/drums/quickpick/place/factory</code></td><td>int</td><td>Set / read</td><td>Write a Quick Pick place (0-99); reads that place’s factory song without loading it.</td></tr>
-            <tr><td><code>/drums/quickpick/place</code></td><td>int</td><td>Set / read</td><td>Write a Quick Pick place (0-99), or -1 for the one playing; reads its song as stored, and whether live changes have made the playing song differ.</td></tr>
-            <tr><td><code>/drums/quickpick/beat/rename</code></td><td>string</td><td>Send</td><td>Rename Quick Pick beat button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/rename</code></td><td>string</td><td>Send</td><td>Rename Quick Pick sound preset button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
-            <tr><td><code>/drums/quickpick/notice/undo</code></td><td>int</td><td>Send</td><td>Press Undo on the notice shown after a Quick Pick save.</td></tr>
+            <tr><td><code>/drums/quickpick/place/factory</code></td><td>int</td><td>Set / read</td><td>Write a QuickPick place (0-99); reads that place’s factory song without loading it.</td></tr>
+            <tr><td><code>/drums/quickpick/place</code></td><td>int</td><td>Set / read</td><td>Write a QuickPick place (0-99), or -1 for the one playing; reads its song as stored, and whether live changes have made the playing song differ.</td></tr>
+            <tr><td><code>/drums/quickpick/beat/rename</code></td><td>string</td><td>Send</td><td>Rename QuickPick beat button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/rename</code></td><td>string</td><td>Send</td><td>Rename QuickPick sound preset button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
+            <tr><td><code>/drums/quickpick/notice/undo</code></td><td>int</td><td>Send</td><td>Press Undo on the notice shown after a QuickPick save.</td></tr>
           </tbody>
         </table>
         </div>
@@ -1182,10 +1189,10 @@
             <tr><td><code>/drums/action/app.about</code></td><td>App</td><td>About Larry Seyer Drums.</td></tr>
             <tr><td><code>/drums/action/app.audio_devices</code></td><td>App</td><td>Audio Devices.</td></tr>
             <tr><td><code>/drums/action/app.keyboard_shortcuts</code></td><td>App</td><td>Keyboard Shortcuts.</td></tr>
-            <tr><td><code>/drums/action/app.quick_pick</code></td><td>App</td><td>Quick Pick.</td></tr>
-            <tr><td><code>/drums/action/app.quick_pick_learn_mode</code></td><td>App</td><td>Quick Pick MIDI Learn Mode.</td></tr>
+            <tr><td><code>/drums/action/app.quick_pick</code></td><td>App</td><td>QuickPick.</td></tr>
+            <tr><td><code>/drums/action/app.quick_pick_learn_mode</code></td><td>App</td><td>QuickPick MIDI Learn Mode.</td></tr>
             <tr><td><code>/drums/action/app.settings</code></td><td>App</td><td>App Settings.</td></tr>
-            <tr><td><code>/drums/action/app.toggle_persona</code></td><td>App</td><td>Quick Pick / Full App.</td></tr>
+            <tr><td><code>/drums/action/app.toggle_persona</code></td><td>App</td><td>QuickPick / Full App.</td></tr>
             <tr><td><code>/drums/action/edit.redo</code></td><td>Edit</td><td>Redo.</td></tr>
             <tr><td><code>/drums/action/edit.undo</code></td><td>Edit</td><td>Undo.</td></tr>
             <tr><td><code>/drums/action/midi.all_notes_off</code></td><td>MIDI</td><td>Send All Notes Off.</td></tr>
@@ -1491,20 +1498,21 @@
             <tr><td><code>/drums/ui/song/rename/commit</code></td><td>&mdash;</td><td>Send</td><td>Finish renaming the song (Return).</td></tr>
             <tr><td><code>/drums/ui/song/rename/cancel</code></td><td>&mdash;</td><td>Send</td><td>Cancel renaming the song (Esc).</td></tr>
             <tr><td><code>/drums/ui/song/readout/hold</code></td><td>&mdash;</td><td>Send</td><td>Hold the tab row&rsquo;s song name to rename it in place.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/beat</code></td><td>int</td><td>Send</td><td>Tap beat slot 1-10 on the full Quick Pick screen, as a finger does (only while that screen is open).</td></tr>
-            <tr><td><code>/drums/ui/quickpick/preset</code></td><td>int</td><td>Send</td><td>Tap sound preset slot 1-10 on the full Quick Pick screen, as a finger does, so the kit shows it is loading before it loads (only while that screen is open).</td></tr>
-            <tr><td><code>/drums/ui/quickpick/fullapp</code></td><td>int</td><td>Send</td><td>Press Edit in Full App on the open full Quick Pick screen.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/fill</code></td><td>int</td><td>Send</td><td>Press the Fill button on the open Quick Pick screen, as a tap does: a fill on every player that plays the beat.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/fill/solo</code></td><td>int</td><td>Send</td><td>Double-tap the Quick Pick Fill button: lock Fill on as a drum solo. A Fill press during the solo ends it.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/beat</code></td><td>int</td><td>Send</td><td>Tap beat slot 1-10 on the full QuickPick screen, as a finger does (only while that screen is open).</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset</code></td><td>int</td><td>Send</td><td>Tap sound preset slot 1-10 on the full QuickPick screen, as a finger does, so the kit shows it is loading before it loads (only while that screen is open).</td></tr>
+            <tr><td><code>/drums/ui/quickpick/fullapp</code></td><td>int</td><td>Send</td><td>Press Edit in Full App on the open full QuickPick screen.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/fill</code></td><td>int</td><td>Send</td><td>Press the Fill button on the open QuickPick screen, as a tap does: a fill on every player that plays the beat.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/fill/solo</code></td><td>int</td><td>Send</td><td>Double-tap the QuickPick Fill button: lock Fill on as a drum solo. A Fill press during the solo ends it.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/sidestick</code></td><td>int</td><td>Send</td><td>Tap the Snare / Side Stick button on the open QuickPick screen, as a finger does.</td></tr>
             <tr><td><code>/drums/ui/loadoverlay/frames</code></td><td>int</td><td>Read</td><td>Diagnostic: screen refreshes between the loading screen appearing and the last load starting (-1 before the first load).</td></tr>
             <tr><td><code>/drums/ui/menu/chip/hold</code></td><td>int</td><td>Send</td><td>Hold a menu bar by number; on a song menu bank bar this opens its name for renaming.</td></tr>
             <tr><td><code>/drums/ui/menu/press</code></td><td>string</td><td>Send</td><td>Automation: press and release at a point "x,y" (points) in the open menu.</td></tr>
             <tr><td><code>/drums/ui/sync/geom</code></td><td>string</td><td>Read</td><td>Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/beat/hold</code></td><td>int</td><td>Send</td><td>Press and hold beat slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold sound preset slot 1-10 on the full Quick Pick screen to open its save and restore menu.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/menu</code></td><td>int</td><td>Set / read</td><td>Open (1) or close (0) Quick Pick’s three-dot menu; reads its rows while it is open.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/beat/hold</code></td><td>int</td><td>Send</td><td>Press and hold beat slot 1-10 on the full QuickPick screen to open its save and restore menu.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold sound preset slot 1-10 on the full QuickPick screen to open its save and restore menu.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/menu</code></td><td>int</td><td>Set / read</td><td>Open (1) or close (0) QuickPick’s three-dot menu; reads its rows while it is open.</td></tr>
             <tr><td><code>/drums/ui/preferences/store</code></td><td>string</td><td>Send</td><td>Press a button in App Settings’ Store section (purchase, restore or visit); reads the section’s status.</td></tr>
-            <tr><td><code>/drums/ui/song/step</code></td><td>int</td><td>Send</td><td>Press the top bar’s song arrow: -1 previous, +1 next (in Quick Pick, the previous or next beat).</td></tr>
+            <tr><td><code>/drums/ui/song/step</code></td><td>int</td><td>Send</td><td>Press the top bar’s song arrow: -1 previous, +1 next (in QuickPick, the previous or next beat).</td></tr>
             <tr><td><code>/drums/ui/sounds/layer</code></td><td>string</td><td>Set / read</td><td>Sounds tab view: presets (Sound Presets list), kit (Sound Kit page) or element (Drum Element editor).</td></tr>
             <tr><td><code>/drums/ui/sounds/presets/state</code></td><td>string</td><td>Read</td><td>Sound Presets header and tools status.</td></tr>
             <tr><td><code>/drums/ui/sounds/presets/rows</code></td><td>string</td><td>Read</td><td>Sound Presets list rows as drawn.</td></tr>
