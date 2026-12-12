@@ -37,6 +37,23 @@
     .pricing__tier { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; }
     .pricing__tier--featured { border-width: 2px; border-color: currentColor; }
     .pricing__tier h3 { margin-top: 0; }
+    /* QuickPick glyph, always beside the word "QuickPick". The official
+       2000x2000 PNG is a wide mark (bars plus side triangles) with large
+       transparent padding above and below: visible content spans about
+       y 419-1580 and x 2-1992, centered in the canvas. The box is sized so
+       the mark itself is about text height, and negative vertical margins
+       keep the padding from stretching the line. */
+    .quickpick-glyph {
+      display: inline-block;
+      height: 1.7em;
+      width: auto;
+      margin: -0.36em 0;
+      margin-right: 0.38em;
+      vertical-align: middle;
+      position: relative;
+      top: -0.05em;
+    }
+    .quickpick-glyph--heading { height: 1.55em; margin-right: 0.36em; }
     .pricing__price { font-size: 2rem; font-weight: 700; margin: .25rem 0 1rem; }
     .pricing__price small { font-size: .95rem; font-weight: 400; opacity: .7; }
     .pricing__tier .features { flex: 1 1 auto; }
@@ -168,7 +185,7 @@
         </p>
 
         <p class="project-hero__free">Plus the complete Larry Seyer Acoustic Drums library inside.</p>
-        <p class="project-hero__platforms">QuickPick is free forever &middot; Coming December 18, 2026, on the App Store and the Mac App Store</p>
+        <p class="project-hero__platforms"><img class="quickpick-glyph" src="../../images/projects/quickpick-glyph-color.png" alt="" aria-hidden="true" width="2000" height="2000">QuickPick is free forever &middot; Coming December 18, 2026, on the App Store and the Mac App Store</p>
 
         <!-- PRE-LAUNCH: notify-me capture. EmailOctopus embedded form, the same
              list the drum-kit page feeds. Renders in place of this script tag.
@@ -537,7 +554,7 @@
 
           <!-- Free tier -->
           <div class="pricing__tier">
-            <h3>QuickPick</h3>
+            <h3><img class="quickpick-glyph quickpick-glyph--heading" src="../../images/projects/quickpick-glyph-color.png" alt="" aria-hidden="true" width="2000" height="2000">QuickPick</h3>
             <p class="pricing__price">Free <small>forever</small></p>
             <ul class="features">
               <li>QuickPick on Mac, iPhone, and iPad at launch. Windows and Linux versions are planned for later (Linux coming later, licensed separately)</li>
