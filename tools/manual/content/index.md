@@ -11,7 +11,7 @@ I recorded the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played
 
 ## How to use this guide
 
-Read [Welcome](01-welcome.md) and [Getting Started](02-getting-started.md) first, then try [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md). After that you can jump to any chapter. Each chapter is written so you can try the feature the same day you open it.
+Read [Welcome](01-welcome.md) and [Getting Started](02-getting-started.md) first, then try [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md). After that you can jump to any chapter. Each chapter is written so you can try the feature the same day you open it.
 
 Use the search box and the sidebar, or the Previous / Index / Next links at the end of each chapter.
 
@@ -21,7 +21,7 @@ The tutorial videos have started. Watch them in [Welcome: Tutorial videos](01-we
 
 1. [Welcome](01-welcome.md) — what Larry Seyer Drums is, and what this beta includes
 2. [Getting Started and Getting Sound](02-getting-started.md) — first launch, what you see, the top bar, and a “No sound?” checklist
-3. [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md) — play in seconds, open the full app, then build your own song
+3. [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md) — play in seconds, open the full app, then build your own song
 4. [Players](04-players.md) — the four player cards, presets, Fill, Solo and Lock
 5. [Energy and Feel](05-energy.md) — the seven energy levels, and how a pattern changes without changing the notes
 6. [Songs: Arranging](06-songs.md) — Pattern Blocks, the Pattern Pool, fills, lifts, banks and playing live

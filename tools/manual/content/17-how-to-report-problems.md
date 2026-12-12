@@ -11,7 +11,7 @@ Please send feedback by Tuesday, December 15.
 
 ## How to send a report
 
-Please send bug reports with **Submit Bug Report** in the app's three-dot menu. It's in Quick Pick's three-dot menu too.
+Please send bug reports with **Submit Bug Report** in the app's three-dot menu. It's in QuickPick's three-dot menu too.
 
 ::: mac
 ![Three-dot menu open on a Mac, with Submit Bug Report under Online Manual](images/s44-three-dot-menu-mac.png "The three-dot menu at the right end of the page tabs. Submit Bug Report is just under Online Manual.")
@@ -36,7 +36,7 @@ The more of this you can give me, the faster I can reproduce it:
 3. **Where you were:** standalone app, or a plug-in inside a host. If it was a host, the host's name and version, and the plug-in format (in this beta that's AUv3).
 4. **The device and system:** for example “iPhone 15, iOS 18.x” or “Mac, macOS 15.x, this processor.”
 5. **Larry Seyer Drums version** (this TestFlight build, as shown in About -- 0.98.25 or later, with the last number going up on each bug-fix build).
-6. **Steps to reproduce**, starting from Quick Pick when you can. Pretty Shuffle with Dry is a helpful starting point because I'll try it the same way.
+6. **Steps to reproduce**, starting from QuickPick when you can. Pretty Shuffle with Dry is a helpful starting point because I'll try it the same way.
 7. **A screenshot or a short screen recording** if the problem is visual or musical. If there was a message on screen, include the exact wording (“Not enough power,” “Simple Comp is running…,” and so on).
 8. **Whether it happens every time**, or only once in a while.
 9. Anything you already tried (Rescan Outputs, reloading the plug-in, a different buffer size, another output device).

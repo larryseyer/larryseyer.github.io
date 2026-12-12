@@ -18,7 +18,7 @@ Hosts list the plug-in as an instrument. Some hosts file Audio Units under the m
 
 ## What changes inside a host
 
-On a Mac, a new plug-in opens on **Quick Pick** while **Show Quick Pick at startup** is on, the same as the app. Press **Full App** for the full app: the top bar, all four pages, and the transport. Each plug-in remembers whether it was in Quick Pick or the full app, and a saved project reopens that way. A fresh plug-in with no song saved in the project plays the Quick Pick pair you last chose, so it makes sound right away.
+On a Mac, a new plug-in opens on **QuickPick** while **Show QuickPick at startup** is on, the same as the app. Press **Full App** for the full app: the top bar, all four pages, and the transport. Each plug-in remembers whether it was in QuickPick or the full app, and a saved project reopens that way. A fresh plug-in with no song saved in the project plays the QuickPick pair you last chose, so it makes sound right away.
 
 A trial or purchase asked for in a plug-in opens in the app. (In this beta a TestFlight copy already counts as the full version, so you shouldn't need either.)
 
@@ -98,19 +98,19 @@ The compact window below is what you get on iPhone and iPad.
 
 Load Larry Seyer Drums as an instrument in your host, such as a music-making app, a mixing app or a looper. After an install, reload the host slot: switch away, let it load, then switch back.
 
-The plug-in window itself is **Quick Pick** — the twenty buttons under the headings **Beats** and **Drum Kits**, sized to the host's window, with more of them fitting when the device is held sideways — plus a **Fill** button and **Open full Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
+The plug-in window itself is **QuickPick** — the twenty buttons under the headings **Beats** and **Drum Kits**, sized to the host's window, with more of them fitting when the device is held sideways — plus a **Fill** button and **Open full Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
 
-The **Fill** button works like the one in Quick Pick: tap it for a fill on every player that is on; double-tap it or press and hold it for a drum solo; tap again to end the solo. It stays free.
+The **Fill** button works like the one in QuickPick: tap it for a fill on every player that is on; double-tap it or press and hold it for a drum solo; tap again to end the solo. It stays free.
 
 There are no **Playing** words, because the host runs the transport. **Loading**, **Editing** and any warning show only while they apply, then go away. In a short, wide window the headings, the Fill button and **Open full Larry Seyer Drums** share one header row, with Fill at the right end of the Beats area, clear of the iPhone camera.
 
 **Open full Larry Seyer Drums** attaches the app to the playing AUv3, and the app shows “Editing in host” with the bank and slot. If that doesn't appear, there's a “Tap to edit in Larry Seyer Drums” notification, or you can open the app by hand when notifications are off. Show yourself the way back to the host before you're in the middle of a session. If the plug-in holds only a beat or only a kit choice, the app fills in the other half with its own remembered choice.
 
-Saving: the host's Save also writes the current Song into its bank slot, with three exceptions. After a Quick Pick choice it writes nothing until a slot is loaded or saved again; a **locked** slot is left alone; and a song that never came from a slot (unslotted) writes nothing.
+Saving: the host's Save also writes the current Song into its bank slot, with three exceptions. After a QuickPick choice it writes nothing until a slot is loaded or saved again; a **locked** slot is left alone; and a song that never came from a slot (unslotted) writes nothing.
 
 The AUv3 can't present file pickers, so import and export of files happen in the standalone app.
 
-The AUv3 shares the device with the host and any other plug-ins, and it makes the same power check as the app. Extra SeyerComps may fall back to Simple Comp, and tape and extra reverbs may be held back. Keep effects light on iPhone. The Quick Pick plug-in window has no load meter, so use the host's CPU display if it has one, or open the full app and watch the meter there.
+The AUv3 shares the device with the host and any other plug-ins, and it makes the same power check as the app. Extra SeyerComps may fall back to Simple Comp, and tape and extra reverbs may be held back. Keep effects light on iPhone. The QuickPick plug-in window has no load meter, so use the host's CPU display if it has one, or open the full app and watch the meter there.
 
 Attached editing and recording on iOS are still being retested. If “Open full Larry Seyer Drums” or recording into a Block while attached misbehaves, that's a high-value report.
 

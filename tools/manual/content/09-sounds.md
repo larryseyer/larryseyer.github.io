@@ -31,7 +31,7 @@ The list is grouped Stick, Mallet, Rod, Combo, Synths and Yours, with A to Z let
 
 - **Tap a row** to load that preset onto the selected player. Loading a preset is one Undo step, and it brings back that preset's own saved mix.
 - **If the player's preset has unsaved edits**, a pick that would replace it asks first, with **Save Changes to …?** and the buttons **Don't Save**, **Cancel** and **Save** (or **Save As…** on a factory preset).
-- **Unsaved Edits:** when a song, Program Change, Quick Pick, MIDI or OSC replaces a preset with unsaved changes, those changes are set aside as that player's **Unsaved Edits** row, at the top of **Yours**. Tap it to get the changes back, or use its own **Save As…**. Each copy of Larry Seyer Drums keeps its own Unsaved Edits, so two plug-ins in one host never share them. If they can't be written, the save capsule turns red and says *Not saved: the Unsaved Edits could not be written*.
+- **Unsaved Edits:** when a song, Program Change, QuickPick, MIDI or OSC replaces a preset with unsaved changes, those changes are set aside as that player's **Unsaved Edits** row, at the top of **Yours**. Tap it to get the changes back, or use its own **Save As…**. Each copy of Larry Seyer Drums keeps its own Unsaved Edits, so two plug-ins in one host never share them. If they can't be written, the save capsule turns red and says *Not saved: the Unsaved Edits could not be written*.
 - **Press and hold** one of your own rows (right-click on a Mac) for **Rename…** and **Delete…**.
 - The strip at the foot holds **Also Load Master Fader, Effects and Trim**, the same switch as in the Player Card's menu.
 

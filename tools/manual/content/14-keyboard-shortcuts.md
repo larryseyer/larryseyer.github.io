@@ -13,7 +13,7 @@ You can choose a scheme (the Larry Seyer Drums scheme, or DAW 1 through DAW 6), 
 
 The same keys work on a Mac, in a plug-in (once the plug-in window has keyboard focus), and on an iPhone or iPad with a hardware keyboard. Menu rows show their shortcut only while a keyboard is connected.
 
-In an iOS host, the AUv3 window is Quick Pick and the host normally keeps the keyboard, so learn and use shortcuts in the full app.
+In an iOS host, the AUv3 window is QuickPick and the host normally keeps the keyboard, so learn and use shortcuts in the full app.
 
 ::: mac
 ![Keyboard Shortcuts window open on the Larry Seyer Drums scheme, with the search field and transport and song keys visible](images/s20-keyboard-shortcuts.png "The Keyboard Shortcuts window on the Larry Seyer Drums scheme, with Search and the transport and song keys visible.")
@@ -37,15 +37,15 @@ These are from the default **Larry Seyer Drums** scheme:
 | Command+I | Insert Measures |
 | 1–7 | Set the selected Block's energy |
 | L, P, F | Loop, Pre-Fill, Post-Fill |
-| Tab | Switch between Quick Pick and the full app (while the Block Editor is closed) |
+| Tab | Switch between QuickPick and the full app (while the Block Editor is closed) |
 | Tab | Hide or show the Block Editor (while it is open) |
 | M | Mixer |
-| Q | Quick Pick |
+| Q | QuickPick |
 | Home / End | Jump in the timeline |
 | Command+P | Block Editor |
 | Command+F | Find Song (Mac and iPad) |
 
-Tab in a name or search box does what that field does. The DAW schemes move the Quick Pick / Full App key off bare Tab.
+Tab in a name or search box does what that field does. The DAW schemes move the QuickPick / Full App key off bare Tab.
 
 Command+Shift+S is Save As in the default scheme. If you've switched to DAW 1, that scheme moves Save As to Command+Option+S, because S on its own is Split.
 

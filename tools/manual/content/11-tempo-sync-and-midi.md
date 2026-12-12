@@ -45,7 +45,7 @@ You don't need a pattern at all. Incoming notes can play the selected kit direct
 1. Switch on the MIDI input (per-port switches on iOS; Audio settings on a computer).
 2. Set **MIDI Input Channels** so the right channels can trigger drums, and set the control channel.
 3. Set **MIDI Input Layout** to **GM**, **EX** or **E-Kit**. A fresh install starts on GM. If your settings are older, you may open on EX — check it.
-4. Notes play every player assigned to that channel. By default that's Player 1 on channel 1 through Player 4 on channel 4. Notes on the control channel, the Program Change channel or the Quick Pick channel never play drums.
+4. Notes play every player assigned to that channel. By default that's Player 1 on channel 1 through Player 4 on channel 4. Notes on the control channel, the Program Change channel or the QuickPick channel never play drums.
 
 The hi-hat pedal is control change 64. The mod wheel (control change 1) is special: the first time a player hears it, it takes over that player's hi-hat openness for the rest of the song. It isn't passed through to the sampler as a generic modulation.
 
@@ -55,7 +55,7 @@ Watch the inbound MIDI light in the top bar. If it doesn't flash, the notes aren
 
 ## Controlling the app from MIDI
 
-Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a Quick Pick song with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a Quick Pick song, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter.
+Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick song with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a QuickPick song, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter.
 
 Every channel, note map and control change is in the [MIDI reference](/pages/projects/larry-seyer-drums-midi.html), including the Program Change and Bank Select rules, mixer MIDI Learn, and MIDI Clock with Song Position Pointer. Use it when you are wiring a show.
 
