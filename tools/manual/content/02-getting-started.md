@@ -7,24 +7,24 @@ summary: "First launch, the top bar, and a No sound? checklist."
 
 ## First launch
 
-On a fresh launch of the **standalone** app you'll see a short splash, then **Quick Pick**. That's the first screen on purpose: you can be hearing drums in a few seconds, before you learn the rest of the app.
+On a fresh launch of the **standalone** app you'll see a short splash, then **QuickPick**. That's the first screen on purpose: you can be hearing drums in a few seconds, before you learn the rest of the app.
 
-You'll see **Beats** on one side and **Drum Kits** on the other (those are sound presets). A fresh installation highlights **Pretty Shuffle** and **Dry**. Tap a beat and a kit to hear that pairing. **Pretty Shuffle** with **Dry** is the example I'll use in later chapters. Quick Pick is always free, and next time it reopens on the beat and kit you last chose.
+You'll see **Beats** on one side and **Drum Kits** on the other (those are sound presets). A fresh installation highlights **Pretty Shuffle** and **Dry**. Tap a beat and a kit to hear that pairing. **Pretty Shuffle** with **Dry** is the example I'll use in later chapters. QuickPick is always free, and next time it reopens on the beat and kit you last chose.
 
-When you're ready for the full app, press the **Full App** button at the top right of Quick Pick. In this beta it reads **Full version** underneath, because a TestFlight copy counts as the full version. You'll land on the **Players** page, and you can edit whatever you choose from there -- players, the song, kits, the mixer, or a new song of your own. If you chose the default pairing, the song is named **Pretty Shuffle**. You are not limited to the Quick Pick list.
+When you're ready for the full app, press the **Full App** button at the top right of QuickPick. In this beta it reads **Full version** underneath, because a TestFlight copy counts as the full version. You'll land on the **Players** page, and you can edit whatever you choose from there -- players, the song, kits, the mixer, or a new song of your own. If you chose the default pairing, the song is named **Pretty Shuffle**. You are not limited to the QuickPick list.
 
-Next time you open the standalone app, Quick Pick appears again as long as **Show Quick Pick at startup** is on -- that's the default. Testers can turn it off. Open the three-dot menu, choose **App Settings**, and in the **Quick Pick** section switch off **Show Quick Pick at startup**. After that, the app opens on the last song instead of Quick Pick. Quick Pick stays in the three-dot menu, and you can turn the switch back on at any time.
+Next time you open the standalone app, QuickPick appears again as long as **Show QuickPick at startup** is on -- that's the default. Testers can turn it off. Open the three-dot menu, choose **App Settings**, and in the **QuickPick** section switch off **Show QuickPick at startup**. After that, the app opens on the last song instead of QuickPick. QuickPick stays in the three-dot menu, and you can turn the switch back on at any time.
 
-You can also reopen Quick Pick from the three-dot menu, or with the Q key if you have a keyboard and you're using the default Larry Seyer Drums key scheme. **Tab** switches between Quick Pick and the full app.
+You can also reopen QuickPick from the three-dot menu, or with the Q key if you have a keyboard and you're using the default Larry Seyer Drums key scheme. **Tab** switches between QuickPick and the full app.
 
-A new plug-in in a Mac host opens on Quick Pick too, while **Show Quick Pick at startup** is on, and a saved project reopens in Quick Pick or the full app, the way it was saved. The compact AUv3 window on iPhone and iPad *is* a Quick Pick view, with **Open full Larry Seyer Drums** to attach the app -- that's covered in [Using the Plug-in in a Host](12-using-the-plugin.md).
+A new plug-in in a Mac host opens on QuickPick too, while **Show QuickPick at startup** is on, and a saved project reopens in QuickPick or the full app, the way it was saved. The compact AUv3 window on iPhone and iPad *is* a QuickPick view, with **Open full Larry Seyer Drums** to attach the app -- that's covered in [Using the Plug-in in a Host](12-using-the-plugin.md).
 
 ::: mac
-![Quick Pick with Pretty Shuffle and Dry selected, and the Full App button at the top right](images/s02-quick-pick.png "Quick Pick with Pretty Shuffle and Dry selected. The Full App button at the top right reads Full version in this beta.")
+![QuickPick with Pretty Shuffle and Dry selected, and the Full App button at the top right](images/s02-quick-pick.png "QuickPick with Pretty Shuffle and Dry selected. The Full App button at the top right reads Full version in this beta.")
 :::
 
 ::: iphone
-![Quick Pick on an iPhone in portrait, with Pretty Shuffle and Dry selected side by side](images/s23-iphone-quick-pick.png "iPhone portrait Quick Pick: beats on the left, kits on the right, Pretty Shuffle and Dry selected, and the Full App button at the top right.")
+![QuickPick on an iPhone in portrait, with Pretty Shuffle and Dry selected side by side](images/s23-iphone-quick-pick.png "iPhone portrait QuickPick: beats on the left, kits on the right, Pretty Shuffle and Dry selected, and the Full App button at the top right.")
 :::
 
 
@@ -60,9 +60,9 @@ The iPad top bar matches that Mac screenshot.
 
 ## The three-dot menu
 
-The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, Quick Pick, App Settings, Keyboard Shortcuts, Online Manual, Video Tutorials and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **Quick Pick** bank is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
+The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, QuickPick, App Settings, Keyboard Shortcuts, Online Manual, Video Tutorials and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **QuickPick** bank is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
 
-Quick Pick has its own shorter three-dot menu, described in [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md#quick-picks-three-dot-menu).
+QuickPick has its own shorter three-dot menu, described in [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md#quick-picks-three-dot-menu).
 
 The menu opens on the group for the page you're on. A command that doesn't apply is left out, not greyed off. **Save** appears only on items you created yourself. **Save As** is how you make your own copy.
 
@@ -83,7 +83,7 @@ If you're inside a host, the host owns the audio device. There is no audio-devic
 Work down this list, in order. It solves almost every silent first launch.
 
 1. **Is the transport playing?** Press Play. If you're in a host, press Play in the host — the plug-in follows the host by default.
-2. **Is there something to play?** On the Songs page, a player only makes sound from the arrangement when a Pattern Block covers the playhead. An empty New Song is silent until you place a Block or send it notes from outside. Quick Pick always has a beat ready.
+2. **Is there something to play?** On the Songs page, a player only makes sound from the arrangement when a Pattern Block covers the playhead. An empty New Song is silent until you place a Block or send it notes from outside. QuickPick always has a beat ready.
 3. **Is the player switched on?** On the card, tap the player number to turn it on if it's off. A slash on the badge means that player is off.
 4. **Are the MIDI channel and Input Layout right?** If you're sending notes from pads, an e-kit or a host, the player has to be listening on that channel, and **MIDI Input Layout** (in App Settings, and next to Record in the Block Editor) has to match what you're sending: GM, EX or E-Kit. A fresh install starts on GM. If nothing is arriving, check the inbound MIDI light in the top bar.
 5. **Is something muted or soloed?** Check Mute and Solo on the player card, mute on a Block, and Mute or Solo on mixer strips. If any strip is soloed, the others are dimmed.
@@ -93,4 +93,4 @@ If it's still silent after that, send me a report with your device, system versi
 
 ---
 
-[Previous: Welcome](01-welcome.md) · [Index](index.md) · [Next: Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md)
+[Previous: Welcome](01-welcome.md) · [Index](index.md) · [Next: QuickPick and Your First Groove](03-quick-pick-and-first-groove.md)

@@ -27,19 +27,19 @@ The tutorial videos have started. There is one series for Mac and iPad, and one 
 
 Version 0.98.25 has a lot of new features and fixes. The builds numbered 0.98.19 through 0.98.24 were my own test builds and never went to TestFlight, so everything from them is in 0.98.25. The chapters in this guide already describe the new behaviour. The highlights:
 
-- **Quick Pick has a Fill button.** Tap it for a fill on every player. Double-tap it, or press and hold it, for a drum solo. It's in the iPhone and iPad plug-in window too. See [Quick Pick](03-quick-pick-and-first-groove.md#the-fill-button).
-- **New names.** Quick Pick's kit list is headed **Drum Kits**. The footer shows the beat's name in sand and the kit's name in teal. Song sections on the timeline are **Pattern Blocks** (**Blocks** for short), the Songs page has a **Pattern Pool** title, the player card's read-out says **Pattern**, presets are **Sound Presets**, and the kit page header reads **Sound Kit**.
-- **Tab** switches between Quick Pick and the full app. While the Block Editor is open, Tab still hides and shows it. See [Keyboard Shortcuts](14-keyboard-shortcuts.md).
+- **QuickPick has a Fill button.** Tap it for a fill on every player. Double-tap it, or press and hold it, for a drum solo. It's in the iPhone and iPad plug-in window too. See [QuickPick](03-quick-pick-and-first-groove.md#the-fill-button).
+- **New names.** QuickPick's kit list is headed **Drum Kits**. The footer shows the beat's name in sand and the kit's name in teal. Song sections on the timeline are **Pattern Blocks** (**Blocks** for short), the Songs page has a **Pattern Pool** title, the player card's read-out says **Pattern**, presets are **Sound Presets**, and the kit page header reads **Sound Kit**.
+- **Tab** switches between QuickPick and the full app. While the Block Editor is open, Tab still hides and shows it. See [Keyboard Shortcuts](14-keyboard-shortcuts.md).
 - **Video Tutorials** is a new row under **Online Manual** in both three-dot menus.
-- **Choosing a kit in Quick Pick is one Undo step.** One Undo puts everything back the way it was.
+- **Choosing a kit in QuickPick is one Undo step.** One Undo puts everything back the way it was.
 - **The Mixer shows which player you're working on**: a heading in the player's colour, such as **Player 2 Mixer**, with a large player number. The banner is shorter, and a return you put on the main pair yourself stays there. See [Mixer and Effects](10-mixer-and-effects.md).
 - **SeyerComp:** moving Input moves Output the other way by the same amount, so the level stays steady.
 - **On a Mac, each plug-in remembers its own Routing Mode** with the host project, and a new plug-in starts in **Auto**. See [Using the Plug-in in a Host](12-using-the-plugin.md#stereo-and-multi-out).
 - **MIDI import keeps your played timing.** With Quantize off, no note moves. MIDI recordings also line up more closely with what you played. See [Bringing in Grooves](08-bringing-in-grooves.md).
-- **Program Change after Full App** still loads from the bank you were on, not the Quick Pick bank. See [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md#controlling-the-app-from-midi).
+- **Program Change after Full App** still loads from the bank you were on, not the QuickPick bank. See [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md#controlling-the-app-from-midi).
 - **Unsaved Edits** belong to each copy of the app or plug-in. If they can't be written, the save capsule turns red and tells you.
 - **A failed backup now says so** in the Export window.
-- **iPhone layouts:** the Sound Kit pads get more room, the Drum Element sample editor pages its controls and keeps **Output Bus** in view, and a sideways Quick Pick keeps clear of the camera and never cuts a name short.
+- **iPhone layouts:** the Sound Kit pads get more room, the Drum Element sample editor pages its controls and keeps **Output Bus** in view, and a sideways QuickPick keeps clear of the camera and never cuts a name short.
 - **Fixes**, among many others: Player 2 named or played the wrong kit; the Keyboard Shortcuts window didn't always close with Esc; an idle window kept redrawing and using the processor; older EQ files loaded no bands.
 
 ## What Larry Seyer Drums is
@@ -86,13 +86,13 @@ A short list, so you don't go looking for something that isn't here yet:
 
 ## How the app is organized
 
-Larry Seyer Drums has two views: **Quick Pick** and the **full app**.
+Larry Seyer Drums has two views: **QuickPick** and the **full app**.
 
-When you open the standalone app, a short splash is followed by **Quick Pick**. That is the first screen on purpose, and it is always free. You see a list of **Beats**, a list of **Drum Kits** (those are sound presets), and the header: **Quick Pick**, **FREE TO PLAY** under it, the **Full App** button at the top right and Quick Pick's own three-dot menu. The line at the bottom shows the beat and kit you have selected, joined with a plus sign, with a **Fill** button at its right end.
+When you open the standalone app, a short splash is followed by **QuickPick**. That is the first screen on purpose, and it is always free. You see a list of **Beats**, a list of **Drum Kits** (those are sound presets), and the header: **QuickPick**, **FREE TO PLAY** under it, the **Full App** button at the top right and QuickPick's own three-dot menu. The line at the bottom shows the beat and kit you have selected, joined with a plus sign, with a **Fill** button at its right end.
 
-A fresh installation highlights **Pretty Shuffle** and **Dry** (the dry sound preset). Beats and Drum Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. Quick Pick remembers the last pair you chose and the tempo you played it at.
+A fresh installation highlights **Pretty Shuffle** and **Dry** (the dry sound preset). Beats and Drum Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. QuickPick remembers the last pair you chose and the tempo you played it at.
 
-Quick Pick's beats and kits are fixed choices. **Full App** leaves Quick Pick and takes you to the **Players** page, where you can edit whatever you want. In the full app you assign patterns and sound presets yourself, and you build songs by dragging Pattern Blocks onto the timeline. You are not limited to the ten Quick Pick beats. See [Quick Pick and Your First Groove](03-quick-pick-and-first-groove.md).
+QuickPick's beats and kits are fixed choices. **Full App** leaves QuickPick and takes you to the **Players** page, where you can edit whatever you want. In the full app you assign patterns and sound presets yourself, and you build songs by dragging Pattern Blocks onto the timeline. You are not limited to the ten QuickPick beats. See [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md).
 
 Four main pages sit along the top of the full app: **Players**, **Songs**, **Sounds** and **Mixer**.
 
@@ -103,16 +103,16 @@ Four main pages sit along the top of the full app: **Players**, **Songs**, **Sou
 
 The Block Editor opens from a song's Pattern Block when you want to change the notes themselves.
 
-A new plug-in in a host opens on Quick Pick too, as long as **Show Quick Pick at startup** is on, and a saved host project reopens the way it was saved. The compact AUv3 window on iPhone and iPad is a Quick Pick view of its own, described in [Using the Plug-in in a Host](12-using-the-plugin.md).
+A new plug-in in a host opens on QuickPick too, as long as **Show QuickPick at startup** is on, and a saved host project reopens the way it was saved. The compact AUv3 window on iPhone and iPad is a QuickPick view of its own, described in [Using the Plug-in in a Host](12-using-the-plugin.md).
 
-App Settings, keyboard shortcuts, import and export, and a way back to Quick Pick, all live in the full app's **three-dot menu**. It sits at the right end of the row of page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs.
+App Settings, keyboard shortcuts, import and export, and a way back to QuickPick, all live in the full app's **three-dot menu**. It sits at the right end of the row of page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs.
 
 ## If you only have a few minutes
 
-1. Open the standalone app. After the splash, Quick Pick appears with **Pretty Shuffle** and **Dry** already highlighted. Listen to that pairing, or tap another beat and kit if you want.
+1. Open the standalone app. After the splash, QuickPick appears with **Pretty Shuffle** and **Dry** already highlighted. Listen to that pairing, or tap another beat and kit if you want.
 2. Press **Full App** at the top right. You'll land on the Players page, with that groove as a song you can already edit (named **Pretty Shuffle** if you chose the default pair).
 3. If you hear nothing, use the [“No sound?” checklist](02-getting-started.md#no-sound-checklist).
-4. When you're ready to build something of your own, go to [Your first groove](03-quick-pick-and-first-groove.md#build-your-own-song) and drag Pattern Blocks onto the timeline. You are not limited to what Quick Pick offers.
+4. When you're ready to build something of your own, go to [Your first groove](03-quick-pick-and-first-groove.md#build-your-own-song) and drag Pattern Blocks onto the timeline. You are not limited to what QuickPick offers.
 
 Then come back and read whatever chapter matches what you want to try next.
 

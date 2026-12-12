@@ -583,7 +583,7 @@ def build_midi(app, facts, maps, problems):
     N.append('        <h3 id="notes-ekit">E-Kit layout</h3>\n        <p class="ref-section-note">E-Kit reads every note as GM does, apart from the notes below. %d notes read exactly as they do in the GM layout. The hi-hat key switches in the table above also apply.</p>\n' % same)
     N.append(table(['Note', 'Pitch', 'E-Kit plays', 'GM layout plays'], ek_rows))
     B.append('\n'.join(N))
-    # ---- quick pick notes
+    # ---- QuickPick notes
     B.append('''        <h2 id="quickpick-notes">QuickPick notes</h2>
         <p>On the QuickPick channel (channel %d by default), a note-on can pick a QuickPick beat or a player preset, press Fill, or switch between Snare and Side Stick at any time. These notes never reach the drum engine.</p>
 %s''' % (qch, table(['Notes', 'Pitches', 'What they do'], [

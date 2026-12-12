@@ -21,7 +21,7 @@ The header stays live, so you can hop between sections from inside the editor. T
 
 If the transport is stopped, you hear an audition of what you just did. If it's playing, the loop plays your edit.
 
-You can zoom with pinch, Command+wheel, or the − / + buttons, and fit the pattern to the width. Follow keeps the view with the playhead. While the editor is open, the Tab key hides and shows it. (With the editor closed, Tab switches between Quick Pick and the full app.)
+You can zoom with pinch, Command+wheel, or the − / + buttons, and fit the pattern to the width. Follow keeps the view with the playhead. While the editor is open, the Tab key hides and shows it. (With the editor closed, Tab switches between QuickPick and the full app.)
 
 A good first edit: add a few ghost notes to the snare on Pretty Shuffle's Verse.
 
