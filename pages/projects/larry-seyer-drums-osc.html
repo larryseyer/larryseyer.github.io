@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1823 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1828 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -1352,6 +1352,7 @@
             <tr><td><code>/drums/ui/save/dismiss</code></td><td>int</td><td>Send</td><td>Close a red Not Saved notice, as a tap does.</td></tr>
             <tr><td><code>/drums/ui/keyboard/focus</code></td><td>string</td><td>Read</td><td>Automation: what holds the keyboard: none, editor, inside or elsewhere.</td></tr>
             <tr><td><code>/drums/ui/keyboard/tabsclick</code></td><td>int</td><td>Send</td><td>Automation: take the keyboard away as a host does, then click the page tabs once.</td></tr>
+            <tr><td><code>/drums/ui/tabs/tap</code></td><td>string</td><td>Set / read</td><td>Automation: tap a page tab (Players, Songs, Sounds or Mixer) 1 to 3 times, as a mouse would; reads running, done with what each tap hit, or an error.</td></tr>
             <tr><td><code>/drums/ui/key</code></td><td>string</td><td>Set / read</td><td>Automation: send a key by name (such as escape, return, tab, up, space or one character, with shift+, cmd+, ctrl+ or alt+ in front) to whatever has the keyboard. Reads back whether it was used.</td></tr>
             <tr><td><code>/drums/ui/mixer/subtab</code></td><td>string</td><td>Set / read</td><td>Mixer sub-tab: panwid, sends, eq, cmp or level.</td></tr>
             <tr><td><code>/drums/ui/mixer/selection</code></td><td>string</td><td>Read</td><td>Mixer selection.</td></tr>
@@ -1553,6 +1554,10 @@
             <tr><td><code>/drums/perf/cpu/peak/alltime</code></td><td>float</td><td>Read</td><td>Peak processing load since launch.</td></tr>
             <tr><td><code>/drums/perf/xruns</code></td><td>int</td><td>Read</td><td>Audio dropouts counted.</td></tr>
             <tr><td><code>/drums/perf/near80</code></td><td>int</td><td>Read</td><td>Times the load came close to the limit.</td></tr>
+            <tr><td><code>/drums/perf/gate/count</code></td><td>int</td><td>Read</td><td>Times a song load or player preset recall briefly silenced the mix since launch.</td></tr>
+            <tr><td><code>/drums/perf/linekit/installed</code></td><td>int</td><td>Read</td><td>QuickPick kit switches made on a bar line since launch.</td></tr>
+            <tr><td><code>/drums/perf/linekit/fallback</code></td><td>int</td><td>Read</td><td>QuickPick kit switches while playing that fell back to a brief silence instead of the bar line.</td></tr>
+            <tr><td><code>/drums/perf/linekit/armed</code></td><td>int</td><td>Read</td><td>Players with a new QuickPick kit waiting for the next bar line.</td></tr>
             <tr><td><code>/drums/perf/block/prepared</code></td><td>int</td><td>Read</td><td>Audio block size prepared.</td></tr>
             <tr><td><code>/drums/perf/block/delivered/max</code></td><td>int</td><td>Read</td><td>Largest audio block delivered.</td></tr>
             <tr><td><code>/drums/perf/deadline/prepared/ms</code></td><td>float</td><td>Read</td><td>Time available per block (ms).</td></tr>
