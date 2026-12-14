@@ -22,7 +22,7 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 - **Nothing is deleted when a trial ends.** Your songs, kits, presets, patterns, edited QuickPick songs and button names stay on the device, and open again the moment you buy or restore. Until then, only QuickPick plays.
 - A plug-in never starts the trial or takes a purchase itself. It brings the app forward to do it.
 
-## Things that can look like problems, but are how it works
+## Things that can look like problems, but are how it works {#things-that-can-look-like-bugs-but-are-how-it-works}
 
 - **Save is what makes an edit permanent**, except in the QuickPick bank, where edits save themselves. Done in an editor is not the same as Save.
 - **Gaps on a Block row are legal** and play silence for that player.

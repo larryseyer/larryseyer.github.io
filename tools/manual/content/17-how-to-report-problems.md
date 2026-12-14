@@ -5,7 +5,7 @@ summary: "How to reach me from Submit Bug Report in the three-dot menu, and what
 
 If something is wrong, confusing, or different from this manual, I want to hear about it.
 
-## How to reach me
+## How to reach me {#how-to-send-a-report}
 
 Use **Submit Bug Report** in the app's three-dot menu. It's in QuickPick's three-dot menu too. It opens the contact form on my website, which goes straight to my inbox:
 

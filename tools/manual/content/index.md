@@ -5,7 +5,7 @@ summary: "The official manual for Larry Seyer Drums on iPhone, iPad and Mac."
 
 Larry Seyer Drums is a complete drum instrument built on the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played the drums, and I recorded them. This manual covers version 1.0, released on the App Store and the Mac App Store on December 18, 2026.
 
-## How to use this manual
+## How to use this manual {#how-to-use-this-guide}
 
 Start with [Welcome](01-welcome.md) and [Getting Started](02-getting-started.md), then try [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md). After that, jump to whatever you want to do next.
 
