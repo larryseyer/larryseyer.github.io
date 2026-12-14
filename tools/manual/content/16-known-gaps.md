@@ -24,7 +24,7 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 
 ## Things that can look like problems, but are how it works {#things-that-can-look-like-bugs-but-are-how-it-works}
 
-- **Save is what makes an edit permanent**, except in the QuickPick bank, where edits save themselves. Done in an editor is not the same as Save.
+- **Save is what makes an edit permanent**, except in QuickPick, where edits save themselves. Done in an editor is not the same as Save.
 - **Gaps on a lane are legal** and play silence for that player.
 - **Factory Asleep** is silent, so it plays no fill. The name itself is not a mute; an edited level can change that.
 - **Lock** freezes Sound Preset, kit, energy, pattern and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
@@ -33,14 +33,14 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 - **A QuickPick choice while playing waits for the bar line** (with Recall Mode on Next Bar, the default). The button flashes until then.
 - **A `*` in the QuickPick footer** means the pattern playing differs from what is saved for that combination, for example after a kit change from MIDI. Choose the combination again to clear it.
 - **QuickPick notes on the wrong channel do nothing.** QuickPick listens only on the QuickPick Channel, 9 by default, and so do learned controls.
-- **A Program Change after Full App** loads from the bank you were on, not the QuickPick bank. Send Bank Select 126 first to call up a QuickPick pattern.
+- **A Program Change after Full App** loads from the bank you were on, not from QuickPick. Bank Select 126 with a Program Change chooses that QuickPick pattern.
 - **Ableton Link** shares tempo and phase. Start/stop sync is a separate option.
 - **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns go to their own separate outputs.
 - **Auto routing in the iPhone and iPad AUv3** keeps the mix on the main stereo pair. Use **Force Multi-Out**, then reload the plug-in. On a Mac, each plug-in instance keeps its own Routing Mode and a new one starts in **Auto**. See [Using the Plug-in in a Host](12-using-the-plugin.md#stereo-and-multi-out).
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.
 - **Summed stems need not equal the master mix**, because the master has its own processing. The click is never exported.
 - **The player MODE button** shows DRUMS and does nothing when tapped. Drums is the only mode in version 1.0.
-- **3-D Morph** (three-dimensional morph) is controlled in App Settings, not from the MORPH chip. The chip only reports On, Off or Building. The kick does not morph.
+- **3D Morph** (three-dimensional morph) is controlled in App Settings, not from the 3D MORPH chip. The chip only reports its state, such as ON, OFF or BUILDING. The kick does not morph.
 - **Device power messages** on iPhone and iPad (“Not enough power,” “Simple Comp is running…”) are the device's effect budget, not a fault. See [iPhone and iPad](13-iphone-and-ipad.md).
 
 ---

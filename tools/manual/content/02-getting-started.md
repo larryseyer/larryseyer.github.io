@@ -33,32 +33,32 @@ The top bar is the same idea on every device, with a slightly tighter layout on 
 Here's what you'll use all the time:
 
 - **Play / Stop** and the **DSP load meter** beside it. The meter climbs from green toward red as the device works harder, and it flashes red after a dropout. On iPhone and iPad, watch this when you add effects. See [iPhone and iPad](13-iphone-and-ipad.md).
-- The **MORPH** chip. It only reports the state of 3-D Morph (three-dimensional morph): On, Off or Building. It isn't the place you turn 3-D Morph on and off. That lives in App Settings, and in the [Sounds](09-sounds.md) chapter.
+- The **3D MORPH** chip. It only reports the state of 3D Morph (three-dimensional morph), such as ON, OFF or BUILDING. It isn't the place you turn 3D Morph on and off. That lives in App Settings, and in the [Sounds](09-sounds.md) chapter.
 - **Tempo**, from 30 to 300 BPM, with a lock and a source tag such as INT. A closed lock means the app is following a clock (for example Ableton Link or a host). An open lock means you own the tempo.
 - The play position as **bar.beat**, and the beat progress bar for the selected player's pattern.
 - The **master meter**. Tap it to switch between dB and LUFS. Tap the spectrum to open the full-screen master.
 - The inbound **MIDI** light, which flashes when notes or controls are arriving.
-- The **current song** readout, shown as bank:slot and name, with the song stepper. Over QuickPick it shows the QuickPick place and pair instead, for example **00 · Basic + Dry 1**, and its arrows step through the ten beats.
+- The **current song** readout, shown as bank:slot and name, with the song stepper. Over QuickPick it shows the QuickPick place and pattern instead, for example **00 · Basic + Dry 1**, and its arrows step through the ten beats.
 
 The four **page tabs** — Players, Songs, Sounds, Mixer — sit in this area, along with the **phrase tabs** (five song sections at a time). Tap a phrase tab to jump. A beat arc on the playing tab shows you where you are.
 
 The **energy row** sits with the players: Asleep, Chilled, Relaxed, Normal, Alert, Excited, Energetic. That's a later chapter. You can already tap it and hear the groove change.
 
 ::: iphone
-On an upright iPhone the top bar is tighter. You still get Play, the DSP meter with the MIDI light, tempo plus the lock, the song block and the spectrum. There is no MORPH chip or master meter in that compact bar, and you'll see a compact position and clock line instead. In landscape it becomes a slim bar.
+On an upright iPhone the top bar is tighter. You still get Play, the DSP meter with the MIDI light, tempo plus the lock, the song block and the spectrum. There is no 3D MORPH chip or master meter in that compact bar, and you'll see a compact position and clock line instead. In landscape it becomes a slim bar.
 
-![Upright iPhone top bar showing Play, the DSP meter, tempo with the lock, a compact position and clock line, the song readout and the four page tabs](images/s05-iphone-top-bar.png "Upright iPhone top bar: Play, DSP meter, tempo locked to INT, a compact position and clock line, the song readout, and page tabs. There is no MORPH chip or master meter.")
+![Upright iPhone top bar showing Play, the DSP meter, tempo with the lock, a compact position and clock line, the song readout and the four page tabs](images/s05-iphone-top-bar.png "Upright iPhone top bar: Play, DSP meter, tempo locked to INT, a compact position and clock line, the song readout, and page tabs. There is no 3D MORPH chip or master meter.")
 :::
 
 ::: mac
-![Mac top bar showing Play, the MORPH chip, tempo with the lock, the DSP load meter, the song readout and the four page tabs](images/s03-top-bar-mac.png "Mac top bar in portrait: Play, MORPH, tempo locked to INT, DSP load, the song readout, and page tabs")
+![Mac top bar showing Play, the 3D MORPH chip, tempo with the lock, the DSP load meter, the song readout and the four page tabs](images/s03-top-bar-mac.png "Mac top bar in portrait: Play, 3D MORPH, tempo locked to INT, DSP load, the song readout, and page tabs")
 
 The iPad top bar matches that Mac screenshot.
 :::
 
 ## The three-dot menu
 
-The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, QuickPick, App Settings, Keyboard Shortcuts, Online Manual, Video Tutorials and Submit Bug Report, then Import / Export, the **Song** group with your banks (the **QuickPick** bank is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
+The full app's three-dot menu sits at the right end of the page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs. It is the front door for almost everything that isn't on the page in front of you: About Larry Seyer Drums, QuickPick, App Settings, Keyboard Shortcuts, Online Manual, Video Tutorials and Submit Bug Report, then Import / Export, the **Song** group with your banks (**QuickPick** is last), and the preset groups: Pattern, Sound Presets, Sound Kits, Mixer Presets, Channel Presets and App Settings Presets. A search box at the top finds any row.
 
 QuickPick has its own shorter three-dot menu, described in [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md#quick-picks-three-dot-menu).
 

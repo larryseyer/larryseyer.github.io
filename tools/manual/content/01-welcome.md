@@ -23,7 +23,7 @@ Larry Seyer Drums is a complete drum instrument — I call it The Drum DAW — b
 
 You can run up to four players at once. Each player has its own kit, its own part and its own mix, and they all share one transport. You can write and arrange a song inside the app, play the sounds live from pads or an e-kit, or load the app as a plug-in inside a host and let that host run the session.
 
-The sounds come from the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played the drums, and I recorded them. 3-D Morph (three-dimensional morph) blends neighboring recordings so no two hits sound exactly alike.
+The sounds come from the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played the drums, and I recorded them. 3D Morph (three-dimensional morph) blends neighboring recordings so no two hits sound exactly alike.
 
 “Seyer” is pronounced *Sire*.
 

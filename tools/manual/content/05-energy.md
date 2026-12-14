@@ -56,7 +56,7 @@ Energy definitions **belong to the Song**. Editing them changes this song, not a
 ![Energy Profile editor on an iPhone, open on Excited with the Drums section visible](images/s30-iphone-energy-editor.png "The Energy Profile editor on Excited for all players, with the Drums section open.")
 :::
 
-There's more depth here — kick, snare, hat, toms and cymbals each have their own shaping, including a feature called Morph on the toms, and a way to send a cymbal to Bells. The tutorial videos go drum by drum. To start, the row plus the editor is all you need.
+There's more depth here — kick, snare, hat, toms and cymbals each have their own shaping, including the **TOM 3D MORPH** control on the toms, and a way to send a cymbal to Bells. The tutorial videos go drum by drum. To start, the row plus the editor is all you need.
 
 ---
 
