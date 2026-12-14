@@ -39,4 +39,4 @@ Try this: import a groove you actually play, listen to the generated Chorus and 
 
 ---
 
-[Previous: The Block Editor](07-pattern-editor.md) · [Index](index.md) · [Next: Sounds and 3-D Morph](09-sounds.md)
+[Previous: The Block Editor](07-pattern-editor.md) · [Index](index.md) · [Next: Sounds and 3D Morph](09-sounds.md)

@@ -5,7 +5,7 @@ summary: "Save versus Save As, banks, import and export."
 
 ## Save is what makes an edit permanent
 
-This is the rule to remember. You can do a lot of work in a Song, in the Block Editor, or on a kit, and still lose it if you never save. The one exception is the QuickPick bank: edits to a QuickPick pattern save themselves (see [Every combination is its own pattern](03-quick-pick-and-first-groove.md#every-combination-is-its-own-pattern)).
+This is the rule to remember. You can do a lot of work in a Song, in the Block Editor, or on a kit, and still lose it if you never save. The one exception is QuickPick: edits to a QuickPick pattern save themselves (see [Every combination is its own pattern](03-quick-pick-and-first-groove.md#every-combination-is-its-own-pattern)).
 
 - **Save** writes the current item, and only appears on things you created.
 - **Save As…** makes a new named copy and is how you put a song into a bank slot.
@@ -46,7 +46,7 @@ What actually travels:
 - A shared preset or backup carries **settings, never sample recordings**. The library itself is already in the app.
 - Imported **UserPatterns** travel only with the export that includes them. A Song file does not automatically bring every dependency with it.
 - Missing content shows a labelled placeholder. Re-import the missing piece to recover it.
-- A **Backup (Everything)** includes QuickPick's settings and its edited patterns in the QuickPick bank. Edited patterns and your own button names come back during the trial or with the Full Unlock; without it, QuickPick stays factory and keeps them for when you unlock.
+- A **Backup (Everything)** includes QuickPick's settings and its edited QuickPick patterns. Edited patterns and your own button names come back during the trial or with the Full Unlock; without it, QuickPick stays factory and keeps them for when you unlock.
 
 The AUv3 can't present file pickers, so do file import and export from the standalone app. On iOS, you'll use Files and the share sheet. You can move a backup to another device with AirDrop or Files.
 

@@ -35,7 +35,7 @@ A few iOS niceties:
 
 ## Device power and the load meter
 
-Most iPhones have limited processing power, and Larry Seyer Drums can use a lot of it. Multiple compressors, tape, reverbs and 3-D Morph all cost processing. **The app still works.** How many effects you can run at once depends on the device, not on a missing feature.
+Most iPhones have limited processing power, and Larry Seyer Drums can use a lot of it. Multiple compressors, tape, reverbs and 3D Morph (three-dimensional morph) all cost processing. **The app still works.** How many effects you can run at once depends on the device, not on a missing feature.
 
 When audio starts, and again when the sample rate or buffer size changes, the app measures what this device can afford. There is no model list. On iPhone and iPad it grants effects in this order:
 
@@ -64,7 +64,7 @@ If your iPhone or iPad seems held back more than it should be, or drops out, [le
 :::
 
 ::: mac
-![iPad and Mac top bar with Play, the MORPH chip and the DSP load meter](images/s03-top-bar-mac.png "On iPad and Mac the DSP load meter is the slim bar after Play and the MORPH chip, just before the tempo.")
+![iPad and Mac top bar with Play, the 3D MORPH chip and the DSP load meter](images/s03-top-bar-mac.png "On iPad and Mac the DSP load meter is the slim bar after Play and the 3D MORPH chip, just before the tempo.")
 :::
 
 ## External keyboards

@@ -90,7 +90,7 @@ It is one setting for QuickPick, not one per beat: the beats and kits you choose
 
 ## Every combination is its own pattern {#every-combination-is-a-song}
 
-QuickPick is an index into the **QuickPick bank**, bank 126, the last bank. It holds 100 patterns, one for each combination of a beat and a kit. The place of a combination is its Program Change number, from 00 to 99: the beat's number sets the tens and the kit's number the ones, counting from 0. **Basic + Dry 1** is place 00, **Push + Vintage** is place 23 and **Latin + Synth 9** is place 99. Over QuickPick, the top bar's current-song readout shows the place and the combination, for example **23 · Push + Vintage**.
+QuickPick holds 100 patterns, one for each combination of a beat and a kit. The place of a combination is its Program Change number, from 00 to 99: the beat's number sets the tens and the kit's number the ones, counting from 0. **Basic + Dry 1** is place 00, **Push + Vintage** is place 23 and **Latin + Synth 9** is place 99. Over QuickPick, the top bar's current-song readout shows the place and the combination, for example **23 · Push + Vintage**.
 
 - **A factory combination** plays the beat's Verse on Player 1 as one looping Pattern Block, with the kit. Players 2, 3 and 4 have no Block.
 - **An edited combination** can be a whole song: an intro, verses, choruses and bridges, on all four players. QuickPick plays it exactly as you left it, and an update never changes it.
@@ -127,7 +127,7 @@ Where the full app opens:
 
 Either way, you land on the page you last used in the full app during this session -- Players, Songs, Sounds or Mixer -- with the player you last selected. The first time in a session, that is the Players page with Player 1.
 
-Opening a QuickPick pattern with **Full App** doesn't change the bank a MIDI Program Change uses. A Program Change with no Bank Select still loads from the bank you were on. To call up a QuickPick pattern from MIDI, send Bank Select 126 first; for example, Bank Select 126 with Program Change 23 loads **Push + Vintage**. See [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md#controlling-the-app-from-midi).
+Opening a QuickPick pattern with **Full App** doesn't change the bank a MIDI Program Change uses. A Program Change with no Bank Select still loads from the bank you were on. To call up a QuickPick pattern from MIDI, send Bank Select 126 first; for example, Bank Select 126 with Program Change 23 chooses the **Push + Vintage** pattern. See [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md#controlling-the-app-from-midi).
 
 ## Back to QuickPick
 
