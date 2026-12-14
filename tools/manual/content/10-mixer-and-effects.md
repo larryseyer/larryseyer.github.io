@@ -42,7 +42,7 @@ Each channel can have **SeyerEQ** — up to 32 bands, with shape, slope, frequen
 
 On SeyerComp, moving or typing **Input**, or resetting it to 0, moves **Output** the opposite way by the same number of dB, so the level stays steady. Resetting Output sets it straight to 0, and Makeup is separate.
 
-SeyerComp has a Morph dial across eight voices (Clean, FET, Opto1, Opto2, VarMu1, VarMu2, VarMu3, Combo). That's the compressor's own Morph, not the drum-sample feature called Morph.
+SeyerComp has a Morph dial across eight voices (Clean, FET, Opto1, Opto2, VarMu1, VarMu2, VarMu3, Combo). That's the compressor's own Morph, not the drum-sample feature, 3-D Morph.
 
 **Reverb and delay** live on the returns. They have their own Morph, Time/Tone and Output groups, and you can save a default with the song. Extra reverb returns the device can't afford show **“Not enough power.”** One player's reverbs always run.
 
@@ -70,4 +70,4 @@ On a computer you choose a stems folder. On iOS, a multi-file share sheet is use
 
 ---
 
-[Previous: Sounds and a Feature Called Morph](09-sounds.md) · [Index](index.md) · [Next: Tempo, Sync and MIDI](11-tempo-sync-and-midi.md)
+[Previous: Sounds and 3-D Morph](09-sounds.md) · [Index](index.md) · [Next: Tempo, Sync and MIDI](11-tempo-sync-and-midi.md)

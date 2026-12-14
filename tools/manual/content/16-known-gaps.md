@@ -40,7 +40,7 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.
 - **Summed stems need not equal the master mix**, because the master has its own processing. The click is never exported.
 - **The player MODE button** shows DRUMS and does nothing when tapped. Drums is the only mode in version 1.0.
-- A feature called **Morph** is controlled in App Settings, not from the MORPH chip. The chip only reports On, Off or Building. The kick does not morph.
+- **3-D Morph** (three-dimensional morph) is controlled in App Settings, not from the MORPH chip. The chip only reports On, Off or Building. The kick does not morph.
 - **Device power messages** on iPhone and iPad (“Not enough power,” “Simple Comp is running…”) are the device's effect budget, not a fault. See [iPhone and iPad](13-iphone-and-ipad.md).
 
 ---

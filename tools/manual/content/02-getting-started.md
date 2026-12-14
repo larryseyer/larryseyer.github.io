@@ -33,7 +33,7 @@ The top bar is the same idea on every device, with a slightly tighter layout on 
 Here's what you'll use all the time:
 
 - **Play / Stop** and the **DSP load meter** beside it. The meter climbs from green toward red as the device works harder, and it flashes red after a dropout. On iPhone and iPad, watch this when you add effects. See [iPhone and iPad](13-iphone-and-ipad.md).
-- The **MORPH** chip. It only reports the state of a feature called Morph: On, Off or Building. It isn't the place you turn Morph on and off. That lives in App Settings, and in the [Sounds](09-sounds.md) chapter.
+- The **MORPH** chip. It only reports the state of 3-D Morph (three-dimensional morph): On, Off or Building. It isn't the place you turn 3-D Morph on and off. That lives in App Settings, and in the [Sounds](09-sounds.md) chapter.
 - **Tempo**, from 30 to 300 BPM, with a lock and a source tag such as INT. A closed lock means the app is following a clock (for example Ableton Link or a host). An open lock means you own the tempo.
 - The play position as **bar.beat**, and the beat progress bar for the selected player's pattern.
 - The **master meter**. Tap it to switch between dB and LUFS. Tap the spectrum to open the full-screen master.

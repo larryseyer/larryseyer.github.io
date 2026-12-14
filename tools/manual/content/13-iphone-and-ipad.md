@@ -35,7 +35,7 @@ A few iOS niceties:
 
 ## Device power and the load meter
 
-Most iPhones have limited processing power, and Larry Seyer Drums can use a lot of it. Multiple compressors, tape, reverbs and Morph all cost processing. **The app still works.** How many effects you can run at once depends on the device, not on a missing feature.
+Most iPhones have limited processing power, and Larry Seyer Drums can use a lot of it. Multiple compressors, tape, reverbs and 3-D Morph all cost processing. **The app still works.** How many effects you can run at once depends on the device, not on a missing feature.
 
 When audio starts, and again when the sample rate or buffer size changes, the app measures what this device can afford. There is no model list. On iPhone and iPad it grants effects in this order:
 
