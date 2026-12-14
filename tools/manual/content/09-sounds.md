@@ -1,6 +1,6 @@
 ---
-title: "Sounds and a Feature Called Morph"
-summary: "Sound Presets, Sound Kit, the Drum Element editor, and Morph."
+title: "Sounds and 3-D Morph"
+summary: "Sound Presets, Sound Kit, the Drum Element editor, and 3-D Morph."
 ---
 
 ## Three layers
@@ -97,11 +97,11 @@ The kit is still saved with **Save Kit** on the Sound Kit page.
 ![Drum Element editor on an iPhone in portrait, on the kick](images/s34-iphone-kit-editor.png "The Drum Element editor on iPhone: ‹ Kit, Kick, Save Element… and Load Element…, then the waveform and the controls.")
 :::
 
-## A feature called Morph
+## 3-D Morph {#a-feature-called-morph}
 
-A feature called Morph blends neighboring recordings so no two hits sound exactly alike. It works in two directions at once: across velocities, from soft to hard, and, on the snare, across its eight playing zones, from a rimshot on one side through the center to a rimshot on the other side.
+3-D Morph (three-dimensional morph) blends neighboring recordings so no two hits sound exactly alike. It works in two directions at once: across velocities, from soft to hard, and, on the snare, across its eight playing zones, from a rimshot on one side through the center to a rimshot on the other side.
 
-The **MORPH** chip in the top bar only reports the state: On, Off or Building. Tap it to see which drums are morphing. You don't switch Morph from the chip.
+The **MORPH** chip in the top bar only reports the state: On, Off or Building. Tap it to see which drums are morphing. You don't switch 3-D Morph from the chip.
 
 The controls live in **App Settings → Morph**, with four modes:
 
@@ -114,9 +114,9 @@ There's a drums checklist by group: Snare and toms, Hi-hat, Cymbals. The kick al
 
 After you change kits you may see “Building the morph for the new kit.”
 
-What actually morphs depends on the device. Computers morph snare, side-stick, toms, hi-hat and cymbals. iPhone and iPad morph snare, side-stick and toms. An upright iPhone hides the MORPH chip; Morph still runs from App Settings.
+What actually morphs depends on the device. Computers morph snare, side-stick, toms, hi-hat and cymbals. iPhone and iPad morph snare, side-stick and toms. An upright iPhone hides the MORPH chip; 3-D Morph still runs from App Settings.
 
-A clear demonstration: a snare roll with Morph off, then on.
+A clear demonstration: a snare roll with 3-D Morph off, then on.
 
 ::: mac
 ![App Settings Morph section with Automatic selected and the drums checklist visible](images/s17-app-settings-morph.png "Morph Mode is Automatic (recommended). The kick always plays its plain samples.")

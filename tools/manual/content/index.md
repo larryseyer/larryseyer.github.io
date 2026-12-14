@@ -21,7 +21,7 @@ Use the search box and the sidebar, or the Previous / Index / Next links at the 
 6. [Songs: Arranging](06-songs.md) — Pattern Blocks, the Pattern Pool, fills, lifts, banks and playing live
 7. [The Block Editor](07-pattern-editor.md) — edit notes, velocity and feel, and record into a Block
 8. [Bringing in Grooves](08-bringing-in-grooves.md) — import a MIDI file and generate a style
-9. [Sounds and a Feature Called Morph](09-sounds.md) — Sound Presets, Sound Kit, the Drum Element editor, and Morph
+9. [Sounds and 3-D Morph](09-sounds.md) — Sound Presets, Sound Kit, the Drum Element editor, and 3-D Morph
 10. [Mixer and Effects](10-mixer-and-effects.md) — the mixer, EQ, compression, reverb, delay, tape and export
 11. [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md) — the clock, Ableton Link, and playing and controlling the app from MIDI
 12. [Using the Plug-in in a Host](12-using-the-plugin.md) — the AUv3 plug-in, stereo versus multi-out, and working in a host
