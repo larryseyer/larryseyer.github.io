@@ -1,53 +1,48 @@
 ---
-title: "Known Gaps in This Beta"
-summary: "What is unfinished, provisional, or not in this build."
+title: "Good to Know"
+summary: "What is in version 1.0, how the trial works, and things that can look like problems but are how it works."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
+## What's in version 1.0
 
-This is the honest list of things I don't want you to treat as surprises or as bugs you have to rediscover. If you hit something that isn't on this list, please [report it](17-how-to-report-problems.md).
+- The standalone app on Mac, iPad and iPhone, from the App Store and the Mac App Store.
+- The **AUv3** plug-in inside the app. On the Apple stores there are no VST3 or CLAP plug-ins.
+- **QuickPick**, free forever, and the full app through the 14-day trial and the Full Unlock.
+- **Kit Packs** are sold only to Full Unlock owners, and none are on sale at launch.
+- **Marked section** in audio export needs export-region markers, which come in a later update.
+- **MIDI Learn** works on mixer faders and on QuickPick's buttons. There is no global MIDI bindings pane.
 
-## Not in this TestFlight build
+## The trial and the Full Unlock
 
-- **VST3 and CLAP** versions are not included; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac. This beta is the standalone app on Mac, iPad and iPhone, plus the AUv3 plug-in.
-- **Windows and Linux** come later.
-- **Kit Packs** are planned for summer 2027 and are not available yet.
-- There is **no trial or purchase** to test. The app has those screens, but a TestFlight copy counts as the full version, so the **Full App** button reads **Full version** and nothing asks you to pay. That's on purpose.
-- **Sync Folder** (a shared-folder sync in App Settings → Storage) is hidden in this build.
-- **“Marked section”** in audio export is not ready.
-- **Sharing one song from the bank grid** is planned, not in this build.
-- A fuller multi-select (Command-click toggling and keyboard cut of Blocks) is planned, not in this build.
-- **MIDI Learn** is on mixer faders only. There is no global bindings pane, and you can't learn arbitrary controls yet.
-- Some bigger sync ideas (a companion plug-in, bidirectional folder sync) are parked and not in this beta.
+- The **14-day trial** starts the first time you press **Full App**, not when you install the app. The 14 days keep counting whether or not the app is open.
+- The trial is once per Apple ID. It is the same trial on every device signed in to that Apple ID, and reinstalling the app doesn't start it over.
+- The **Full Unlock** is one purchase. It covers iPhone, iPad and Mac on the same Apple ID. On another device, or after a reinstall, use **Restore Purchases** (in QuickPick's three-dot menu, or App Settings → **About** → **Store**).
+- A Mac that has never been online since the app was installed shows **Checking purchase** on the Full App button. Connect to the internet once, then tap **Retry**. QuickPick plays as usual while you wait.
+- If a trial ends while the app is open, nothing closes; the change applies the next time it opens.
+- **Nothing is deleted when a trial ends.** Your songs, kits, presets, patterns, edited QuickPick songs and button names stay on the device, and open again the moment you buy or restore. Until then, only QuickPick plays.
+- A plug-in never starts the trial or takes a purchase itself. It brings the app forward to do it.
 
-## In the build, but provisional or unfinished
+## Things that can look like problems, but are how it works
 
-- **The Sounds page is new and may change.** Sound Presets, the Sound Kit page and the Drum Element editor work, but the page is not frozen, and the synth kits are still waiting on my listening pass.
-- **Auto routing in the AUv3.** The AUv3 doesn't learn the host's stereo or multi-output choice, so Auto keeps the mix on the main stereo pair. Use **Force Multi-Out** for separate outputs. On a Mac, each plug-in instance keeps its own Routing Mode and a new one starts in Auto, so choose Force Multi-Out again in each new instance that needs it. See [Using the Plug-in in a Host](12-using-the-plugin.md#stereo-and-multi-out).
-- **Quantize** has new tools I'm still A/B'ing. If it feels wrong, tell me.
-- **Device power budgets** on iPhone and iPad are calibrated and still marked provisional in the code. The messages and the load meter are real; the exact limits may still move.
-- **Recording into a Block** from the iOS app while it is attached to an AUv3, and some attached-editing paths, are still being retested.
-- **Dragging MIDI files** onto a Block row or Pattern Pool column is still being retested. Use Import → MIDI File if a drag doesn't take.
-- Host-specific steps have not all been demonstrated end-to-end in every host for the finished tutorials. If a host behaves unexpectedly, that report is especially useful — please include the host name, version and plug-in format.
-
-## Things that can look like bugs, but are how it works
-
-- **Save is what makes an edit permanent.** Done in an editor is not the same as Save.
+- **Save is what makes an edit permanent**, except in the QuickPick bank, where edits save themselves. Done in an editor is not the same as Save.
 - **Gaps on a Block row are legal** and play silence for that player.
 - **Factory Asleep** is silent, so it plays no fill. The name itself is not a mute; an edited level can change that.
 - **Lock** freezes Sound Preset, kit, energy, pattern and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
 - **A Sound Preset leaves Energy alone.** It restores sound and mix only.
+- **QuickPick never changes the tempo** when you choose a beat or kit. Every combination plays at the QuickPick tempo; **Full App** plays the song's own tempo.
+- **A QuickPick choice while playing waits for the bar line** (with Recall Mode on Next Bar, the default). The button flashes until then.
+- **A `*` in the QuickPick footer** means the song playing differs from what is saved for that combination, for example after a kit change from MIDI. Choose the combination again to clear it.
+- **QuickPick notes on the wrong channel do nothing.** QuickPick listens only on the QuickPick Channel, 9 by default, and so do learned controls.
+- **A Program Change after Full App** loads from the bank you were on, not the QuickPick bank. Send Bank Select 126 first to call up a QuickPick song.
 - **Ableton Link** shares tempo and phase. Start/stop sync is a separate option.
 - **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns go to their own separate outputs.
+- **Auto routing in the iPhone and iPad AUv3** keeps the mix on the main stereo pair. Use **Force Multi-Out**, then reload the plug-in. On a Mac, each plug-in instance keeps its own Routing Mode and a new one starts in **Auto**. See [Using the Plug-in in a Host](12-using-the-plugin.md#stereo-and-multi-out).
 - **Per-drum multi-out** sums all four players' kicks on one pair, and it bypasses player-bus and master processing.
 - **Summed stems need not equal the master mix**, because the master has its own processing. The click is never exported.
-- **QuickPick's remembered pair** is not the same thing as a Song you saved.
-- **A Program Change after Full App** loads from the bank you were on, not the QuickPick bank. Send Bank Select 126 first to call up a QuickPick song.
-- **A TestFlight copy stays the full version offline for 14 days.** The 14 days start when the App Store last confirmed that this build is a TestFlight copy. Opening the app while you're offline does not start the 14 days over on a Mac. After those 14 days, QuickPick is still yours and still free, but the app no longer treats the copy as TestFlight. The **Full App** button no longer reads **Full version**, and tapping it asks you to start the 14-day trial, as a store copy would. To put the full version back, connect to the internet and open the standalone app — opening only the plug-in on a Mac is not enough. Once the App Store confirms the TestFlight build, the button reads **Full version** again and the 14 days start over. On iPhone and iPad, opening the standalone app can confirm the TestFlight receipt even while you're offline.
 - **The player MODE button** shows DRUMS and does nothing when tapped. Drums is the only mode in version 1.0.
 - A feature called **Morph** is controlled in App Settings, not from the MORPH chip. The chip only reports On, Off or Building. The kick does not morph.
-- On the Sounds page, a pad labelled in a way that looks like “Chime” may not be the same thing as the Chime row. If a chime or bell comes out somewhere unexpected, tell me, and mention whether you struck a pad, played a pattern, or used Energy's Bells choice.
+- **Device power messages** on iPhone and iPad (“Not enough power,” “Simple Comp is running…”) are the device's effect budget, not a fault. See [iPhone and iPad](13-iphone-and-ipad.md).
 
 ---
 
-[Previous: Saving and Backups](15-saving-and-backups.md) · [Index](index.md) · [Next: How to Report Problems](17-how-to-report-problems.md)
+[Previous: Saving and Backups](15-saving-and-backups.md) · [Index](index.md) · [Next: Getting Help](17-how-to-report-problems.md)

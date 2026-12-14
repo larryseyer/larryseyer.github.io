@@ -3,8 +3,6 @@ title: "Bringing in Grooves"
 summary: "Import a MIDI file and generate a style."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## Import a MIDI file and generate a style
 
 You can turn a drum MIDI file into a playable Larry Seyer Drums style.
@@ -26,7 +24,7 @@ You can turn a drum MIDI file into a playable Larry Seyer Drums style.
 7. Watch **Generation Progress**. The app writes an Intro, Chorus, Bridge and fills from your Verse, on this device — nothing is sent off the machine.
 8. If you don't like the generated parts, use **Generate Again**.
 
-You can also drag a MIDI file straight onto a Block row or a Pattern Pool column on a Mac. On iPhone and iPad, import from the Files app. Dragging is still being retested, so if a drag doesn't take, use the Import window and tell me.
+You can also drag a MIDI file straight onto a Block row or a Pattern Pool column on a Mac. On iPhone and iPad, import from the Files app. If a drag doesn't take, use the Import window.
 
 ## Rules worth knowing
 
@@ -37,7 +35,7 @@ You can also drag a MIDI file straight onto a Block row or a Pattern Pool column
 - Repeated names are numbered. A failed import leaves the source file alone.
 - The app will show you how many fills it generated. I don't quote a library-wide fill count here, because the number you should trust is the one on screen.
 
-A good test: import a groove you actually play, listen to the generated Chorus and fills, then generate again and compare.
+Try this: import a groove you actually play, listen to the generated Chorus and fills, then generate again and compare.
 
 ---
 

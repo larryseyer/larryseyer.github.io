@@ -1,4 +1,4 @@
-# Larry Seyer Drums beta tester manual
+# Larry Seyer Drums Online Manual
 
 The pages under `pages/projects/larry-seyer-drums-manual/` are generated
 from Markdown in this folder. Do not edit the HTML by hand.
@@ -20,9 +20,6 @@ From the repository root:
     python3 -m http.server 8000
 
 Then open http://localhost:8000/pages/projects/larry-seyer-drums-manual/
-
-To preview the device-switch work before it is on `main`, check out the
-`device-toggle` branch first, then run that server command.
 
 ## Markdown conventions (for chapter authors)
 
@@ -151,7 +148,7 @@ retired product name; the build script warns if it appears. Do not include
 prices (the script also warns on a currency sign followed by a number). Do not
 imply that the app is sold or downloaded from this website.
 
-This beta manual has an approved exception to the site-wide trademark rule:
+This manual has an approved exception to the site-wide trademark rule:
 third-party host, format, and product names (for example AUv3 and Ableton Link)
 are allowed here. Do not apply that exception to the rest of larryseyer.com.
 

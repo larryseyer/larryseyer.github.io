@@ -3,17 +3,15 @@ title: "iPhone and iPad"
 summary: "Layouts, device power, and the load meter."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 On iPhone and iPad, Larry Seyer Drums is one app that is both the standalone instrument and the AUv3 plug-in. This chapter is about using the app itself on those devices. Using it inside a host is in [Using the Plug-in in a Host](12-using-the-plugin.md).
 
-iPad layouts match the Mac screenshots in the rest of this guide. Use the **iPhone / Mac & iPad** switch at the top of any chapter to see the matching pictures. On this page, **iPhone** shows the iPhone layouts, and **Mac & iPad** shows the iPad layouts, which are the same as the Mac.
+iPad layouts match the Mac screenshots in the rest of this manual. Use the **iPhone / Mac & iPad** switch at the top of any chapter to see the matching pictures. On this page, **iPhone** shows the iPhone layouts, and **Mac & iPad** shows the iPad layouts, which are the same as the Mac.
 
 ## Layouts and everyday gestures
 
 The app rotates with the device. The Players, Songs, Sounds and Mixer pages each have a tighter layout in portrait and a wider one in landscape. On an iPhone in compact landscape, player cards can fold down to a strip, and the Songs page can use a P1–P4 launcher instead of four full timelines.
 
-A few iOS niceties that testers should try:
+A few iOS niceties:
 
 - **Shake to undo**, and haptics. Shake-to-undo during playback is an Accessibility option.
 - **Lock Screen** play and stop controls.
@@ -21,10 +19,8 @@ A few iOS niceties that testers should try:
 - **Bluetooth MIDI** and wired MIDI both work from the standalone app.
 - Buffer size on the iOS Audio page is 128 to 1024.
 
-Folding-phone layouts are supported in the code, but I have not presented them as verified on real hardware. If you're on a folding phone and something looks wrong, that's useful to know.
-
 ::: iphone
-![Players page in iPhone portrait, with Pretty Shuffle on Player 1](images/s24-iphone-players-portrait.png "iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pattern Verse.")
+![Players page in iPhone portrait, with Player 1 playing](images/s24-iphone-players-portrait.png "iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid.")
 
 ![Players page in iPhone landscape, with four compact player cards in a strip](images/s25-iphone-players-landscape.png "iPhone landscape layout: a slim top bar, the energy row, and four compact player cards in a strip.")
 
@@ -32,9 +28,9 @@ Folding-phone layouts are supported in the code, but I have not presented them a
 :::
 
 ::: mac
-![Players page in the iPad and Mac layout, with Pretty Shuffle playing on Player 1](images/s01-players-page-pretty-shuffle.png "The iPad layout is the same as the Mac: full player cards in a 2×2 grid, the energy row, and the full top bar.")
+![Players page in the iPad and Mac layout, with Player 1 playing](images/s01-players-page-pretty-shuffle.png "The iPad layout is the same as the Mac: full player cards in a 2×2 grid, the energy row, and the full top bar.")
 
-![Songs page in the iPad and Mac layout, with Pretty Shuffle sections on Player 1](images/s12-songs-page-cursors.png "On iPad the Songs page looks the same as on the Mac.")
+![Songs page in the iPad and Mac layout, with sections on Player 1](images/s12-songs-page-cursors.png "On iPad the Songs page looks the same as on the Mac.")
 :::
 
 ## Device power and the load meter
@@ -61,7 +57,7 @@ The **DSP load meter** beside Play is the thing to watch. It climbs from green t
 
 On a Mac the same check runs, tape is always available, and everything normally fits.
 
-These budgets were calibrated on an older-phone class of device and are still marked provisional in the code, so if your iPhone or iPad feels over-limited or under-protected, please include the model, iOS version, sample rate and buffer size in the report.
+If your iPhone or iPad seems held back more than it should be, or drops out, [let me know](17-how-to-report-problems.md) with the model, iOS version, sample rate and buffer size.
 
 ::: iphone
 ![Upright iPhone top bar with the DSP load meter beside Play](images/s05-iphone-top-bar.png "The DSP load meter is the slim bar beside Play. In this picture the load is still in the quiet green range (captured from the iPhone layout preset on a Mac).")

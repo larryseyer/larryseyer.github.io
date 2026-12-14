@@ -78,15 +78,15 @@
   <div class="manual-backdrop"></div>
   <div class="manual-shell">
       <aside class="manual-sidebar" id="manual-toc">
-        <p class="manual-sidebar__label">This guide</p>
+        <p class="manual-sidebar__label">This manual</p>
         <form class="manual-search" role="search" data-index="search-index.json" action="#" method="get">
-          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search this guide</label>
-          <input id="manual-q" type="search" name="q" placeholder="Search this guide" autocomplete="off">
+          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search the manual</label>
+          <input id="manual-q" type="search" name="q" placeholder="Search the manual" autocomplete="off">
           <div class="manual-search-status" role="status" aria-live="polite"></div>
           <ul class="manual-search-results is-idle"></ul>
           <p class="manual-search-empty" hidden></p>
         </form>
-        <nav aria-label="Guide contents">
+        <nav aria-label="Manual contents">
           <ul class="manual-toc">
             <li><a href="index.html">Contents</a></li>
             <li><a href="welcome.html"><span class="manual-toc-num">01</span>Welcome</a></li>
@@ -108,35 +108,32 @@
 </ul></li>
             <li><a href="keyboard-shortcuts.html"><span class="manual-toc-num">14</span>Keyboard Shortcuts</a></li>
             <li><a href="saving-and-backups.html"><span class="manual-toc-num">15</span>Saving and Backups</a></li>
-            <li><a href="known-gaps.html"><span class="manual-toc-num">16</span>Known Gaps in This Beta</a></li>
-            <li><a href="how-to-report-problems.html"><span class="manual-toc-num">17</span>How to Report Problems</a></li>
+            <li><a href="known-gaps.html"><span class="manual-toc-num">16</span>Good to Know</a></li>
+            <li><a href="how-to-report-problems.html"><span class="manual-toc-num">17</span>Getting Help</a></li>
           </ul>
         </nav>
       </aside>
     <article class="manual-article" id="manual-content">
 <p class="manual-back"><a href="index.html">&larr; All chapters</a> · <a href="../larry-seyer-drums.html">Larry Seyer Drums</a></p>
-<p class="kicker">Chapter 13 · Beta tester guide</p>
+<p class="kicker">Chapter 13 · Online Manual</p>
 <h1>iPhone and iPad</h1>
-<aside class="manual-notice" role="note"><p class="kicker">Beta</p><p>This is a temporary guide for Larry Seyer Drums beta testers, until the tutorial videos are ready. Details may change as the beta continues.</p></aside>
 <div class="manual-device-switch" role="group" aria-label="Device view">
   <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
   <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button>
 </div>
 <div class="manual-content">
-<blockquote><p>Temporary quick-start for TestFlight testers until the tutorial videos are ready.</p></blockquote>
 <p>On iPhone and iPad, Larry Seyer Drums is one app that is both the standalone instrument and the AUv3 plug-in. This chapter is about using the app itself on those devices. Using it inside a host is in <a href="using-the-plugin.html">Using the Plug-in in a Host</a>.</p>
-<p>iPad layouts match the Mac screenshots in the rest of this guide. Use the <strong>iPhone / Mac &amp; iPad</strong> switch at the top of any chapter to see the matching pictures. On this page, <strong>iPhone</strong> shows the iPhone layouts, and <strong>Mac &amp; iPad</strong> shows the iPad layouts, which are the same as the Mac.</p>
+<p>iPad layouts match the Mac screenshots in the rest of this manual. Use the <strong>iPhone / Mac &amp; iPad</strong> switch at the top of any chapter to see the matching pictures. On this page, <strong>iPhone</strong> shows the iPhone layouts, and <strong>Mac &amp; iPad</strong> shows the iPad layouts, which are the same as the Mac.</p>
 <h2 id="layouts-and-everyday-gestures"><a class="manual-heading-anchor" href="#layouts-and-everyday-gestures">Layouts and everyday gestures</a><button type="button" class="manual-copy-link" data-anchor="layouts-and-everyday-gestures" aria-label="Copy link to this section">#</button></h2>
 <p>The app rotates with the device. The Players, Songs, Sounds and Mixer pages each have a tighter layout in portrait and a wider one in landscape. On an iPhone in compact landscape, player cards can fold down to a strip, and the Songs page can use a P1–P4 launcher instead of four full timelines.</p>
-<p>A few iOS niceties that testers should try:</p>
+<p>A few iOS niceties:</p>
 <ul><li><strong>Shake to undo</strong>, and haptics. Shake-to-undo during playback is an Accessibility option.</li><li><strong>Lock Screen</strong> play and stop controls.</li><li>Audio can play <strong>on top of other apps</strong> — the audio session mixes with them.</li><li><strong>Bluetooth MIDI</strong> and wired MIDI both work from the standalone app.</li><li>Buffer size on the iOS Audio page is 128 to 1024.</li></ul>
-<p>Folding-phone layouts are supported in the code, but I have not presented them as verified on real hardware. If you&rsquo;re on a folding phone and something looks wrong, that&rsquo;s useful to know.</p>
 <div class="manual-device-group"><div class="manual-device-switch manual-device-switch--inline" role="group" aria-label="Show this for"><button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button><button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button></div>
-<div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p><figure><img src="images/s24-iphone-players-portrait.png" alt="Players page in iPhone portrait, with Pretty Shuffle on Player 1" title="iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pattern Verse."><figcaption>iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pattern Verse.</figcaption></figure></p>
+<div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p><figure><img src="images/s24-iphone-players-portrait.png" alt="Players page in iPhone portrait, with Player 1 playing" title="iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid."><figcaption>iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid.</figcaption></figure></p>
 <p><figure><img src="images/s25-iphone-players-landscape.png" alt="Players page in iPhone landscape, with four compact player cards in a strip" title="iPhone landscape layout: a slim top bar, the energy row, and four compact player cards in a strip."><figcaption>iPhone landscape layout: a slim top bar, the energy row, and four compact player cards in a strip.</figcaption></figure></p>
 <p><figure><img src="images/s26-iphone-songs-compact.png" alt="Songs page on an iPhone in the compact P1–P4 launcher layout" title="The compact landscape Songs launcher, with P1 through P4 as large buttons."><figcaption>The compact landscape Songs launcher, with P1 through P4 as large buttons.</figcaption></figure></p></div>
-<div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><p><figure><img src="images/s01-players-page-pretty-shuffle.png" alt="Players page in the iPad and Mac layout, with Pretty Shuffle playing on Player 1" title="The iPad layout is the same as the Mac: full player cards in a 2×2 grid, the energy row, and the full top bar."><figcaption>The iPad layout is the same as the Mac: full player cards in a 2×2 grid, the energy row, and the full top bar.</figcaption></figure></p>
-<p><figure><img src="images/s12-songs-page-cursors.png" alt="Songs page in the iPad and Mac layout, with Pretty Shuffle sections on Player 1" title="On iPad the Songs page looks the same as on the Mac."><figcaption>On iPad the Songs page looks the same as on the Mac.</figcaption></figure></p></div>
+<div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><p><figure><img src="images/s01-players-page-pretty-shuffle.png" alt="Players page in the iPad and Mac layout, with Player 1 playing" title="The iPad layout is the same as the Mac: full player cards in a 2×2 grid, the energy row, and the full top bar."><figcaption>The iPad layout is the same as the Mac: full player cards in a 2×2 grid, the energy row, and the full top bar.</figcaption></figure></p>
+<p><figure><img src="images/s12-songs-page-cursors.png" alt="Songs page in the iPad and Mac layout, with sections on Player 1" title="On iPad the Songs page looks the same as on the Mac."><figcaption>On iPad the Songs page looks the same as on the Mac.</figcaption></figure></p></div>
 </div>
 <h2 id="device-power-and-the-load-meter"><a class="manual-heading-anchor" href="#device-power-and-the-load-meter">Device power and the load meter</a><button type="button" class="manual-copy-link" data-anchor="device-power-and-the-load-meter" aria-label="Copy link to this section">#</button></h2>
 <p>Most iPhones have limited processing power, and Larry Seyer Drums can use a lot of it. Multiple compressors, tape, reverbs and Morph all cost processing. <strong>The app still works.</strong> How many effects you can run at once depends on the device, not on a missing feature.</p>
@@ -147,7 +144,7 @@
 <ul><li><strong>SeyerComp</strong> past the limit runs as <strong>Simple Comp</strong>, and the panel says “Simple Comp is running because this device has reached its SeyerComp capacity.”</li><li><strong>Tape</strong> shows “This device is not fast enough for the tape” or “This device runs the tape on the master bus only.” On some devices master tape isn&rsquo;t granted, but you may still switch it on if the song is light enough.</li><li><strong>Reverb returns</strong> the device can&rsquo;t afford are dimmed with <strong>“Not enough power.”</strong> One player&rsquo;s reverbs always run.</li></ul>
 <p>The <strong>DSP load meter</strong> beside Play is the thing to watch. It climbs from green toward red as load nears the limit, and it flashes red after a dropout.</p>
 <p>On a Mac the same check runs, tape is always available, and everything normally fits.</p>
-<p>These budgets were calibrated on an older-phone class of device and are still marked provisional in the code, so if your iPhone or iPad feels over-limited or under-protected, please include the model, iOS version, sample rate and buffer size in the report.</p>
+<p>If your iPhone or iPad seems held back more than it should be, or drops out, <a href="how-to-report-problems.html">let me know</a> with the model, iOS version, sample rate and buffer size.</p>
 <div class="manual-device-group"><div class="manual-device-switch manual-device-switch--inline" role="group" aria-label="Show this for"><button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button><button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button></div>
 <div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p><figure><img src="images/s05-iphone-top-bar.png" alt="Upright iPhone top bar with the DSP load meter beside Play" title="The DSP load meter is the slim bar beside Play. In this picture the load is still in the quiet green range (captured from the iPhone layout preset on a Mac)."><figcaption>The DSP load meter is the slim bar beside Play. In this picture the load is still in the quiet green range (captured from the iPhone layout preset on a Mac).</figcaption></figure></p></div>
 <div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><p><figure><img src="images/s03-top-bar-mac.png" alt="iPad and Mac top bar with Play, the MORPH chip and the DSP load meter" title="On iPad and Mac the DSP load meter is the slim bar after Play and the MORPH chip, just before the tempo."><figcaption>On iPad and Mac the DSP load meter is the slim bar after Play and the MORPH chip, just before the tempo.</figcaption></figure></p></div>
@@ -165,7 +162,6 @@
     <div class="container">
       <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
       <div class="social-links">
-        <a href="/pages/about.html">About</a>
         <a href="/pages/press.html">Press kit</a>
         <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>

@@ -16,9 +16,9 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="What Larry Seyer Drums is, and what this beta includes.">
+  <meta name="description" content="What Larry Seyer Drums is, and how the app is organized.">
   <meta property="og:title" content="Welcome - Larry Seyer Drums">
-  <meta property="og:description" content="What Larry Seyer Drums is, and what this beta includes.">
+  <meta property="og:description" content="What Larry Seyer Drums is, and how the app is organized.">
   <meta property="og:image" content="https://larryseyer.com/images/projects/larry-seyer-drums-logo-black-1200.png?v=20261109">
   <meta property="og:image:alt" content="Larry Seyer Drums logo">
   <meta property="og:url" content="https://larryseyer.com/pages/projects/larry-seyer-drums-manual/welcome.html">
@@ -78,24 +78,22 @@
   <div class="manual-backdrop"></div>
   <div class="manual-shell">
       <aside class="manual-sidebar" id="manual-toc">
-        <p class="manual-sidebar__label">This guide</p>
+        <p class="manual-sidebar__label">This manual</p>
         <form class="manual-search" role="search" data-index="search-index.json" action="#" method="get">
-          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search this guide</label>
-          <input id="manual-q" type="search" name="q" placeholder="Search this guide" autocomplete="off">
+          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search the manual</label>
+          <input id="manual-q" type="search" name="q" placeholder="Search the manual" autocomplete="off">
           <div class="manual-search-status" role="status" aria-live="polite"></div>
           <ul class="manual-search-results is-idle"></ul>
           <p class="manual-search-empty" hidden></p>
         </form>
-        <nav aria-label="Guide contents">
+        <nav aria-label="Manual contents">
           <ul class="manual-toc">
             <li><a href="index.html">Contents</a></li>
             <li><a href="welcome.html" aria-current="page"><span class="manual-toc-num">01</span>Welcome</a><ul class="manual-toc-sections">
-<li><a href="#thank-you-for-testing">Thank you for testing</a></li>
+<li><a href="#welcome-to-larry-seyer-drums">Welcome to Larry Seyer Drums</a></li>
 <li><a href="#tutorial-videos">Tutorial videos</a></li>
-<li><a href="#new-in-0-98-25">New in 0.98.25</a></li>
 <li><a href="#what-larry-seyer-drums-is">What Larry Seyer Drums is</a></li>
-<li><a href="#whats-in-this-beta">What&rsquo;s in this beta</a></li>
-<li><a href="#whats-not-in-this-beta">What&rsquo;s not in this beta</a></li>
+<li><a href="#what-you-get">What you get</a></li>
 <li><a href="#how-the-app-is-organized">How the app is organized</a></li>
 <li><a href="#if-you-only-have-a-few-minutes">If you only have a few minutes</a></li>
 </ul></li>
@@ -113,68 +111,54 @@
             <li><a href="iphone-and-ipad.html"><span class="manual-toc-num">13</span>iPhone and iPad</a></li>
             <li><a href="keyboard-shortcuts.html"><span class="manual-toc-num">14</span>Keyboard Shortcuts</a></li>
             <li><a href="saving-and-backups.html"><span class="manual-toc-num">15</span>Saving and Backups</a></li>
-            <li><a href="known-gaps.html"><span class="manual-toc-num">16</span>Known Gaps in This Beta</a></li>
-            <li><a href="how-to-report-problems.html"><span class="manual-toc-num">17</span>How to Report Problems</a></li>
+            <li><a href="known-gaps.html"><span class="manual-toc-num">16</span>Good to Know</a></li>
+            <li><a href="how-to-report-problems.html"><span class="manual-toc-num">17</span>Getting Help</a></li>
           </ul>
         </nav>
       </aside>
     <article class="manual-article" id="manual-content">
 <p class="manual-back"><a href="index.html">&larr; All chapters</a> · <a href="../larry-seyer-drums.html">Larry Seyer Drums</a></p>
-<p class="kicker">Chapter 01 · Beta tester guide</p>
+<p class="kicker">Chapter 01 · Online Manual</p>
 <h1>Welcome</h1>
-<aside class="manual-notice" role="note"><p class="kicker">Beta</p><p>This is a temporary guide for Larry Seyer Drums beta testers, until the tutorial videos are ready. Details may change as the beta continues.</p></aside>
 <div class="manual-device-switch" role="group" aria-label="Device view">
   <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
   <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button>
 </div>
 <div class="manual-content">
-<blockquote><p>Temporary quick-start for TestFlight testers until the tutorial videos are ready.</p></blockquote>
-<h2 id="thank-you-for-testing"><a class="manual-heading-anchor" href="#thank-you-for-testing">Thank you for testing</a><button type="button" class="manual-copy-link" data-anchor="thank-you-for-testing" aria-label="Copy link to this section">#</button></h2>
-<p>I&rsquo;m Larry Seyer. Thank you for trying Larry Seyer Drums while it is still a beta.</p>
-<p>This guide is a stand-in while I make the tutorial videos. It is meant to get you playing quickly, show you where the main features live, and warn you about a few things that are unfinished in this build. It is not the finished teaching series. The first <a href="#tutorial-videos">tutorial videos</a> are up now, and when the series is finished it will be the standard way people learn the app.</p>
-<p>This guide matches version <strong>0.98.25</strong>. The last number goes up with each bug-fix build, so About may show 0.98.25 or a later 0.98.x.</p>
-<p>If something in here doesn&rsquo;t match what you see on screen, trust the app in front of you and <a href="how-to-report-problems.html">tell me</a>.</p>
-<p>Please send feedback by Tuesday, December 15.</p>
+<h2 id="welcome-to-larry-seyer-drums"><a class="manual-heading-anchor" href="#welcome-to-larry-seyer-drums">Welcome to Larry Seyer Drums</a><button type="button" class="manual-copy-link" data-anchor="welcome-to-larry-seyer-drums" aria-label="Copy link to this section">#</button></h2>
+<p>I&rsquo;m Larry Seyer. Thank you for choosing Larry Seyer Drums.</p>
+<p>This manual covers version <strong>1.0</strong>. It shows you how to get playing quickly, where the main features live, and how they work. The <a href="#tutorial-videos">tutorial videos</a> cover the same ground on screen.</p>
+<p>If something on screen looks different from this manual, trust the app in front of you, and <a href="how-to-report-problems.html">let me know</a>.</p>
 <h2 id="tutorial-videos"><a class="manual-heading-anchor" href="#tutorial-videos">Tutorial videos</a><button type="button" class="manual-copy-link" data-anchor="tutorial-videos" aria-label="Copy link to this section">#</button></h2>
-<p>The tutorial videos have started. There is one series for Mac and iPad, and one for iPhone. The <strong>iPhone / Mac &amp; iPad</strong> switch picks which one you see here, the same way it picks the pictures. New videos are added to the playlist as I finish them.</p>
+<p>The tutorial videos come in one series for Mac and iPad and one for iPhone; the iPhone series is on its way. The <strong>iPhone / Mac &amp; iPad</strong> switch picks which one you see here, the same way it picks the pictures. You can also open the videos from <strong>Video Tutorials</strong> in either three-dot menu.</p>
 <div class="manual-device-group"><div class="manual-device-switch manual-device-switch--inline" role="group" aria-label="Show this for"><button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button><button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button></div>
 <div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><div class="manual-video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLOWvwOadf9-8" title="Larry Seyer Drums tutorial videos (Mac &amp; iPad)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="manual-video-link"><a href="https://www.youtube.com/playlist?list=PLOWvwOadf9-8" target="_blank" rel="noopener">Watch the Mac &amp; iPad tutorial videos on YouTube</a></p></div>
 <div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p class="manual-video-soon">The iPhone tutorial videos are coming soon. Until then, the <a href="https://www.youtube.com/playlist?list=PLOWvwOadf9-8" target="_blank" rel="noopener">Mac &amp; iPad tutorial videos</a> are a good place to start.</p></div>
 </div>
-<h2 id="new-in-0-98-25"><a class="manual-heading-anchor" href="#new-in-0-98-25">New in 0.98.25</a><button type="button" class="manual-copy-link" data-anchor="new-in-0-98-25" aria-label="Copy link to this section">#</button></h2>
-<p>Version 0.98.25 has a lot of new features and fixes. The builds numbered 0.98.19 through 0.98.24 were my own test builds and never went to TestFlight, so everything from them is in 0.98.25. The chapters in this guide already describe the new behaviour. The highlights:</p>
-<ul><li><strong>QuickPick has a Fill button.</strong> Tap it for a fill on every player. Double-tap it, or press and hold it, for a drum solo. It&rsquo;s in the iPhone and iPad plug-in window too. See <a href="quick-pick-and-first-groove.html#the-fill-button">QuickPick</a>.</li><li><strong>New names.</strong> QuickPick&rsquo;s kit list is headed <strong>Drum Kits</strong>. The footer shows the beat&rsquo;s name in sand and the kit&rsquo;s name in teal. Song sections on the timeline are <strong>Pattern Blocks</strong> (<strong>Blocks</strong> for short), the Songs page has a <strong>Pattern Pool</strong> title, the player card&rsquo;s read-out says <strong>Pattern</strong>, presets are <strong>Sound Presets</strong>, and the kit page header reads <strong>Sound Kit</strong>.</li><li><strong>Tab</strong> switches between QuickPick and the full app. While the Block Editor is open, Tab still hides and shows it. See <a href="keyboard-shortcuts.html">Keyboard Shortcuts</a>.</li><li><strong>Video Tutorials</strong> is a new row under <strong>Online Manual</strong> in both three-dot menus.</li><li><strong>Choosing a kit in QuickPick is one Undo step.</strong> One Undo puts everything back the way it was.</li><li><strong>The Mixer shows which player you&rsquo;re working on</strong>: a heading in the player&rsquo;s colour, such as <strong>Player 2 Mixer</strong>, with a large player number. The banner is shorter, and a return you put on the main pair yourself stays there. See <a href="mixer-and-effects.html">Mixer and Effects</a>.</li><li><strong>SeyerComp:</strong> moving Input moves Output the other way by the same amount, so the level stays steady.</li><li><strong>On a Mac, each plug-in remembers its own Routing Mode</strong> with the host project, and a new plug-in starts in <strong>Auto</strong>. See <a href="using-the-plugin.html#stereo-and-multi-out">Using the Plug-in in a Host</a>.</li><li><strong>MIDI import keeps your played timing.</strong> With Quantize off, no note moves. MIDI recordings also line up more closely with what you played. See <a href="bringing-in-grooves.html">Bringing in Grooves</a>.</li><li><strong>Program Change after Full App</strong> still loads from the bank you were on, not the QuickPick bank. See <a href="tempo-sync-and-midi.html#controlling-the-app-from-midi">Tempo, Sync and MIDI</a>.</li><li><strong>Unsaved Edits</strong> belong to each copy of the app or plug-in. If they can&rsquo;t be written, the save capsule turns red and tells you.</li><li><strong>A failed backup now says so</strong> in the Export window.</li><li><strong>iPhone layouts:</strong> the Sound Kit pads get more room, the Drum Element sample editor pages its controls and keeps <strong>Output Bus</strong> in view, and a sideways QuickPick keeps clear of the camera and never cuts a name short.</li><li><strong>Fixes</strong>, among many others: Player 2 named or played the wrong kit; the Keyboard Shortcuts window didn&rsquo;t always close with Esc; an idle window kept redrawing and using the processor; older EQ files loaded no bands.</li></ul>
 <h2 id="what-larry-seyer-drums-is"><a class="manual-heading-anchor" href="#what-larry-seyer-drums-is">What Larry Seyer Drums is</a><button type="button" class="manual-copy-link" data-anchor="what-larry-seyer-drums-is" aria-label="Copy link to this section">#</button></h2>
 <p>Larry Seyer Drums is a complete drum instrument — I call it The Drum DAW — built around real drumming.</p>
-<p>You can run up to four players at once. Each player has its own kit, its own part, and its own mix, and they all share one transport. You can write and arrange a song inside the app, play the sounds live from pads or an e-kit, or load the app as a plug-in inside a host and let that host run the session.</p>
+<p>You can run up to four players at once. Each player has its own kit, its own part and its own mix, and they all share one transport. You can write and arrange a song inside the app, play the sounds live from pads or an e-kit, or load the app as a plug-in inside a host and let that host run the session.</p>
 <p>The sounds come from the complete Larry Seyer Acoustic Drum Library. Pat Mastelotto played the drums, and I recorded them. A feature called Morph blends neighboring recordings so no two hits sound exactly alike.</p>
 <p>“Seyer” is pronounced <em>Sire</em>.</p>
 <div class="manual-device-group"><div class="manual-device-switch manual-device-switch--inline" role="group" aria-label="Show this for"><button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button><button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button></div>
-<div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><p><figure><img src="images/s01-players-page-pretty-shuffle.png" alt="Players page with Pretty Shuffle playing on Player 1, energy row and top bar visible" title="Player 1 on Pretty Shuffle, Dry Cleaner Stick, energy Normal, transport playing"><figcaption>Player 1 on Pretty Shuffle, Dry Cleaner Stick, energy Normal, transport playing</figcaption></figure></p></div>
-<div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p><figure><img src="images/s24-iphone-players-portrait.png" alt="Players page in iPhone portrait, with Pretty Shuffle on Player 1" title="iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pattern Verse."><figcaption>iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid. Player 1 is on Pretty Shuffle with Dry Cleaner Stick, energy Normal, pattern Verse.</figcaption></figure></p></div>
+<div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><p><figure><img src="images/s01-players-page-pretty-shuffle.png" alt="Players page with Player 1 playing, the energy row and the top bar visible" title="The Players page: four player cards, the energy row and the top bar."><figcaption>The Players page: four player cards, the energy row and the top bar.</figcaption></figure></p></div>
+<div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p><figure><img src="images/s24-iphone-players-portrait.png" alt="Players page in iPhone portrait, with Player 1 playing" title="iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid."><figcaption>iPhone portrait layout: compact top bar, energy row, and a 2×2 player grid.</figcaption></figure></p></div>
 </div>
-<h2 id="whats-in-this-beta"><a class="manual-heading-anchor" href="#whats-in-this-beta">What&rsquo;s in this beta</a><button type="button" class="manual-copy-link" data-anchor="whats-in-this-beta" aria-label="Copy link to this section">#</button></h2>
-<p>This TestFlight build is <strong>fully unlocked</strong>. A TestFlight copy counts as the full version, so the <strong>Full App</strong> button reads <strong>Full version</strong> and you won&rsquo;t be asked to start a trial, buy anything or unlock anything. That&rsquo;s deliberate, so you can test the whole app. All four players and all patterns are available &mdash; nothing in the pattern library or on the player cards is locked, limited or held back for testers.</p>
-<p>You can use:</p>
-<ul><li>the standalone app on Mac, iPad and iPhone</li><li>the AUv3 plug-in that comes with that app, inside a compatible host</li></ul>
-<p>The full sound library is already in the app. Nothing else downloads later, and it plays offline.</p>
-<p>Windows and Linux versions come later. They are not part of this beta.</p>
-<h2 id="whats-not-in-this-beta"><a class="manual-heading-anchor" href="#whats-not-in-this-beta">What&rsquo;s not in this beta</a><button type="button" class="manual-copy-link" data-anchor="whats-not-in-this-beta" aria-label="Copy link to this section">#</button></h2>
-<p>A short list, so you don&rsquo;t go looking for something that isn&rsquo;t here yet:</p>
-<ul><li>VST3 and CLAP versions are not in this TestFlight build; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac. This beta is the standalone app plus AUv3.</li><li>There is no trial or purchase to test. The app has those screens, but a TestFlight copy already counts as the full version, so you won&rsquo;t see them.</li><li>Kit Packs are planned for summer 2027. They are not available yet.</li><li>The Sounds page is newly rebuilt and may still change. The <a href="sounds.html">Sounds</a> chapter is written from the current app.</li><li>A few other unfinished items are collected in <a href="known-gaps.html">Known Gaps in This Beta</a>.</li></ul>
+<h2 id="what-you-get"><a class="manual-heading-anchor" href="#what-you-get">What you get</a><button type="button" class="manual-copy-link" data-anchor="what-you-get" aria-label="Copy link to this section">#</button></h2>
+<ul><li>The standalone app on Mac, iPad and iPhone.</li><li>The AUv3 plug-in that comes inside the app, for use in a compatible host.</li><li><strong>QuickPick</strong>, which is free forever: ten beats and ten drum kits, 100 combinations.</li><li>The <strong>full app</strong>: four players, the song timeline, the Block Editor, the Sounds page, the mixer and every effect. It opens with a 14-day trial the first time you press <strong>Full App</strong>. After the trial, the one-time <strong>Full Unlock</strong> keeps it open for good. One purchase covers iPhone, iPad and Mac on the same Apple ID.</li></ul>
+<p>The full sound library is already in the app. Nothing else downloads later, and it plays offline. Your songs, kits and presets are never deleted: if a trial ends before you buy, they are kept and open again the moment you buy.</p>
 <h2 id="how-the-app-is-organized"><a class="manual-heading-anchor" href="#how-the-app-is-organized">How the app is organized</a><button type="button" class="manual-copy-link" data-anchor="how-the-app-is-organized" aria-label="Copy link to this section">#</button></h2>
 <p>Larry Seyer Drums has two views: <strong>QuickPick</strong> and the <strong>full app</strong>.</p>
-<p>When you open the standalone app, a short splash is followed by <strong>QuickPick</strong>. That is the first screen on purpose, and it is always free. You see a list of <strong>Beats</strong>, a list of <strong>Drum Kits</strong> (those are sound presets), and the header: <strong>QuickPick</strong>, <strong>FREE TO PLAY</strong> under it, the <strong>Full App</strong> button at the top right and QuickPick&rsquo;s own three-dot menu. The line at the bottom shows the beat and kit you have selected, joined with a plus sign, with a <strong>Fill</strong> button at its right end.</p>
-<p>A fresh installation highlights <strong>Pretty Shuffle</strong> and <strong>Dry</strong> (the dry sound preset). Beats and Drum Kits are separate choices. Change one and the other stays put, so any of the 10 beats works with any of the 10 kits, for 100 combinations. You can tap any beat and any kit and hear that pairing. QuickPick remembers the last pair you chose and the tempo you played it at.</p>
-<p>QuickPick&rsquo;s beats and kits are fixed choices. <strong>Full App</strong> leaves QuickPick and takes you to the <strong>Players</strong> page, where you can edit whatever you want. In the full app you assign patterns and sound presets yourself, and you build songs by dragging Pattern Blocks onto the timeline. You are not limited to the ten QuickPick beats. See <a href="quick-pick-and-first-groove.html">QuickPick and Your First Groove</a>.</p>
-<p>Four main pages sit along the top of the full app: <strong>Players</strong>, <strong>Songs</strong>, <strong>Sounds</strong> and <strong>Mixer</strong>.</p>
+<p>When you open the standalone app, a short splash is followed by <strong>QuickPick</strong>. You see a list of <strong>Beats</strong>, a list of <strong>Drum Kits</strong> (those are Sound Presets), and the header: the QuickPick glyph, the title <strong>QuickPick</strong> with <strong>FREE TO PLAY</strong> under it, the <strong>MIDI Learn</strong> button, the <strong>Full App</strong> button and QuickPick&rsquo;s own three-dot menu. The footer names the beat and kit that play, joined with a plus sign, with the <strong>Snare / Side Stick</strong> button and the <strong>Fill</strong> button at its right end.</p>
+<p>A fresh installation starts on <strong>Basic</strong> and <strong>Dry 1</strong>. Any of the 10 beats works with any of the 10 kits, for 100 combinations, and each combination is a song of its own that you can open and edit in the full app. See <a href="quick-pick-and-first-groove.html">QuickPick and Your First Groove</a>.</p>
+<p><strong>Full App</strong> leaves QuickPick and opens the full app. Four main pages sit along the top: <strong>Players</strong>, <strong>Songs</strong>, <strong>Sounds</strong> and <strong>Mixer</strong>.</p>
 <ul><li><strong>Players</strong> is the front of the instrument: four cards, energy, and the transport.</li><li><strong>Songs</strong> is where you arrange a groove on a timeline by placing Pattern Blocks (phrases) on each player&rsquo;s lane.</li><li><strong>Sounds</strong> is where you choose Sound Presets, and under them the kits and their sounds.</li><li><strong>Mixer</strong> is the console and the effects.</li></ul>
-<p>The Block Editor opens from a song&rsquo;s Pattern Block when you want to change the notes themselves.</p>
-<p>A new plug-in in a host opens on QuickPick too, as long as <strong>Show QuickPick at startup</strong> is on, and a saved host project reopens the way it was saved. The compact AUv3 window on iPhone and iPad is a QuickPick view of its own, described in <a href="using-the-plugin.html">Using the Plug-in in a Host</a>.</p>
-<p>App Settings, keyboard shortcuts, import and export, and a way back to QuickPick, all live in the full app&rsquo;s <strong>three-dot menu</strong>. It sits at the right end of the row of page tabs, after Players, Songs, Sounds and Mixer, and before the phrase tabs.</p>
+<p>The Block Editor opens from a Pattern Block when you want to change the notes themselves.</p>
+<p>To go back to QuickPick, double-tap the page tab you&rsquo;re on, choose <strong>QuickPick</strong> in the three-dot menu, or press Q or Tab on a keyboard. <strong>Full App</strong> then brings you back to the page and player you left.</p>
+<p>App Settings, keyboard shortcuts, import and export all live in the full app&rsquo;s <strong>three-dot menu</strong>, at the right end of the row of page tabs.</p>
+<p>A new plug-in in a Mac host opens on QuickPick too, and a saved host project reopens the way it was saved. The compact AUv3 window on iPhone and iPad is a QuickPick view of its own, described in <a href="using-the-plugin.html">Using the Plug-in in a Host</a>.</p>
 <h2 id="if-you-only-have-a-few-minutes"><a class="manual-heading-anchor" href="#if-you-only-have-a-few-minutes">If you only have a few minutes</a><button type="button" class="manual-copy-link" data-anchor="if-you-only-have-a-few-minutes" aria-label="Copy link to this section">#</button></h2>
-<ol><li>Open the standalone app. After the splash, QuickPick appears with <strong>Pretty Shuffle</strong> and <strong>Dry</strong> already highlighted. Listen to that pairing, or tap another beat and kit if you want.</li><li>Press <strong>Full App</strong> at the top right. You&rsquo;ll land on the Players page, with that groove as a song you can already edit (named <strong>Pretty Shuffle</strong> if you chose the default pair).</li><li>If you hear nothing, use the <a href="getting-started.html#no-sound-checklist">“No sound?” checklist</a>.</li><li>When you&rsquo;re ready to build something of your own, go to <a href="quick-pick-and-first-groove.html#build-your-own-song">Your first groove</a> and drag Pattern Blocks onto the timeline. You are not limited to what QuickPick offers.</li></ol>
-<p>Then come back and read whatever chapter matches what you want to try next.</p>
+<ol><li>Open the standalone app. After the splash, QuickPick appears with <strong>Basic</strong> and <strong>Dry 1</strong> highlighted. Press Play, then tap another beat or kit. While the beat plays, a new choice comes in on the next bar line.</li><li>Tap <strong>Fill</strong> for a fill. Double-tap it for a drum solo, and tap again to end it. Tap <strong>Snare / Side Stick</strong> to hear the beat on a side stick.</li><li>Press <strong>Full App</strong> at the top right. The first press starts your 14-day trial. You land on the Players page with that combination as a song you can edit.</li><li>If you hear nothing, use the <a href="getting-started.html#no-sound-checklist">“No sound?” checklist</a>.</li><li>When you&rsquo;re ready to build something of your own, go to <a href="quick-pick-and-first-groove.html#build-your-own-song">Build your own song</a>.</li></ol>
 <hr>
 <p><a href="index.html">Index</a> · <a href="getting-started.html">Next: Getting Started and Getting Sound</a></p>
 </div>
@@ -186,7 +170,6 @@
     <div class="container">
       <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
       <div class="social-links">
-        <a href="/pages/about.html">About</a>
         <a href="/pages/press.html">Press kit</a>
         <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>

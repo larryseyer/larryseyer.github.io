@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Larry Seyer Drums beta tester manual from Markdown.
+"""Build the Larry Seyer Drums Online Manual from Markdown.
 
     python3 tools/manual/build_manual.py
     python3 tools/manual/build_manual.py --check    # report only; do not write
@@ -93,13 +93,10 @@ FOOTER = '''  <!-- Footer -->
   <script src="manual.js"></script>
 '''
 
-BETA_NOTICE = (
-    '<aside class="manual-notice" role="note">'
-    '<p class="kicker">Beta</p>'
-    '<p>This is a temporary guide for Larry Seyer Drums beta testers, until '
-    'the tutorial videos are ready. Details may change as the beta continues.</p>'
-    '</aside>'
-)
+# The manual is the official Online Manual from the 1.0 release (December 18, 2026).
+# No banner sits under the title any more; the constant stays so a later notice
+# (for example a What's New line) has one place to go.
+MANUAL_NOTICE = ''
 
 PLACEHOLDER_NOTICE = (
     '<aside class="manual-placeholder" role="status">'
@@ -843,7 +840,7 @@ def read_source(src_dir: str) -> tuple[Optional[Chapter], list, list]:
     if not index:
         warnings.append('index.md is missing; a contents page will still be generated with a default title')
         index = Chapter(0, 'index', 'index.md', os.path.join(src_dir, 'index.md'),
-                        'Beta Tester Guide', '', False, '', 'index.html')
+                        'Larry Seyer Drums Online Manual', '', False, '', 'index.html')
     return index, chapters, warnings
 
 
@@ -895,15 +892,15 @@ def sidebar_html(index: Chapter, chapters: list, current: Chapter, show_sections
             % (ch.url, cur, ch.number, typographic_title(ch.title), sub)
         )
     return '''      <aside class="manual-sidebar" id="manual-toc">
-        <p class="manual-sidebar__label">This guide</p>
+        <p class="manual-sidebar__label">This manual</p>
         <form class="manual-search" role="search" data-index="search-index.json" action="#" method="get">
-          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search this guide</label>
-          <input id="manual-q" type="search" name="q" placeholder="Search this guide" autocomplete="off">
+          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search the manual</label>
+          <input id="manual-q" type="search" name="q" placeholder="Search the manual" autocomplete="off">
           <div class="manual-search-status" role="status" aria-live="polite"></div>
           <ul class="manual-search-results is-idle"></ul>
           <p class="manual-search-empty" hidden></p>
         </form>
-        <nav aria-label="Guide contents">
+        <nav aria-label="Manual contents">
           <ul class="manual-toc">
             %s
           </ul>
@@ -1104,7 +1101,7 @@ def index_article(index: Chapter, chapters: list) -> str:
         '<p class="manual-back"><a href="../larry-seyer-drums.html">&larr; Back to Larry Seyer Drums</a></p>\n'
         '<p class="kicker">Larry Seyer Drums</p>\n'
         '<h1>%s</h1>\n' % typographic_title(index.title)
-        + BETA_NOTICE + '\n'
+        + (MANUAL_NOTICE + '\n' if MANUAL_NOTICE else '')
         + device_switch_html(has_device_blocks(body))
         + (PLACEHOLDER_NOTICE + '\n' if index.placeholder else '')
         + ('<div class="manual-content">\n%s\n</div>\n' % body if body else '')
@@ -1118,9 +1115,9 @@ def chapter_article(ch: Chapter, chapters: list) -> str:
     return (
         '<p class="manual-back"><a href="index.html">&larr; All chapters</a> · '
         '<a href="../larry-seyer-drums.html">Larry Seyer Drums</a></p>\n'
-        '<p class="kicker">Chapter %02d · Beta tester guide</p>\n'
+        '<p class="kicker">Chapter %02d · Online Manual</p>\n'
         '<h1>%s</h1>\n' % (ch.number, typographic_title(ch.title))
-        + BETA_NOTICE + '\n'
+        + (MANUAL_NOTICE + '\n' if MANUAL_NOTICE else '')
         + device_switch_html(has_device_blocks(body))
         + (PLACEHOLDER_NOTICE + '\n' if ch.placeholder else '')
         + '<div class="manual-content">\n%s\n</div>\n' % body
@@ -1200,7 +1197,7 @@ def write_pages(out_dir: str, index: Chapter, chapters: list, search_index: dict
         pages.append((ch, chapter_article(ch, chapters)))
     for ch, article in pages:
         sidebar = sidebar_html(index, chapters, ch, show_sections=True)
-        desc = ch.summary or ('Larry Seyer Drums beta tester guide: ' + ch.title)
+        desc = ch.summary or ('Larry Seyer Drums Online Manual: ' + ch.title)
         head = page_head(ch.title if ch.number == 0 else ch.title, desc, URL_BASE + '/' + ch.url)
         html_out = wrap_page(head, sidebar, article)
         path = os.path.join(out_dir, ch.url)
@@ -1295,7 +1292,7 @@ def self_test() -> list:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description='Build the Larry Seyer Drums beta tester manual.')
+    ap = argparse.ArgumentParser(description='Build the Larry Seyer Drums Online Manual.')
     ap.add_argument('--src', default=DEFAULT_SRC, help='Markdown folder (default: tools/manual/content)')
     ap.add_argument('--out', default=DEFAULT_OUT, help='Output folder')
     ap.add_argument('--check', action='store_true', help='report only; do not write the pages')

@@ -3,8 +3,6 @@ title: "Mixer and Effects"
 summary: "The mixer, EQ, compression, reverb, delay, tape and export."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## The mixer
 
 Open the **Mixer** page, or press M. It follows the selected player; tabs at the top switch players. You're always looking at one player's console at a time. The player tabs stay in view above the channel editor on every device.
@@ -22,11 +20,11 @@ On iPhone in compact landscape you'll get a single row of channel buttons with M
 If a return or strip is dimmed with **“Not enough power,”** that's the device's effect budget, not a fault. See [iPhone and iPad](13-iphone-and-ipad.md). Watch the DSP load meter beside Play.
 
 ::: mac
-![Mixer with Player 1 selected and Pretty Shuffle playing, faders and meters live, Pan/Width detail open](images/s18-mixer-eq-or-comp.png "Player 1 · Kick, meters moving while Pretty Shuffle plays. The open detail tab here is Pan/Width; EQ and CMP are the neighbouring tabs.")
+![Mixer with Player 1 selected, faders and meters live, Pan/Width detail open](images/s18-mixer-eq-or-comp.png "Player 1 · Kick, meters moving while the song plays. The open detail tab here is Pan/Width; EQ and CMP are the neighbouring tabs.")
 :::
 
 ::: iphone
-![Mixer on an iPhone in portrait with Player 1 Kick selected, Pan/Width open and meters live](images/s36-iphone-mixer.png "Player 1 · Kick on iPhone, meters moving while Pretty Shuffle plays. The open tab is Pan/Width; Sends, EQ, CMP and Level sit beside it.")
+![Mixer on an iPhone in portrait with Player 1 Kick selected, Pan/Width open and meters live](images/s36-iphone-mixer.png "Player 1 · Kick on iPhone, meters moving while the song plays. The open tab is Pan/Width; Sends, EQ, CMP and Level sit beside it.")
 :::
 
 
@@ -34,7 +32,7 @@ If a return or strip is dimmed with **“Not enough power,”** that's the devic
 
 You can select several strips at once (drums, returns or buses — never the Master). When you move a control, the others keep their offsets. On/off controls set the whole selection. A channel that hits the end of travel stops and catches up later.
 
-**Learn MIDI** is on mixer faders in this build. Right-click a strip, or press and hold its name band. A fader binds to a control change on the control channel. Several faders can share a change, and you can bind a group at once. Clear MIDI Binding removes it. There isn't a wider MIDI Learn pane in this beta — just the faders.
+**Learn MIDI** works on mixer faders. Right-click a strip, or press and hold its name band. A fader binds to a control change on the control channel. Several faders can share a change, and you can bind a group at once. Clear MIDI Binding removes it. QuickPick's buttons have MIDI Learn of their own; see [MIDI and QuickPick](03-quick-pick-and-first-groove.md#midi-and-quickpick).
 
 ## SeyerEQ, SeyerComp, reverb, delay and tape
 
@@ -50,7 +48,7 @@ SeyerComp has a Morph dial across eight voices (Clean, FET, Opto1, Opto2, VarMu1
 
 **SeyerTape** can sit on the master and on player buses. On a Mac, tape is always available. On iPhone and iPad it depends on device power. The panel will say “This device is not fast enough for the tape” or “This device runs the tape on the master bus only.” On some devices master tape isn't granted automatically, but you may still be able to switch it on if the song is light enough.
 
-A clean test: Pretty Shuffle with no added reverb, then with a short room, then a hall, letting each tail finish; then, on a machine that can afford it, 15 ips tape with a tape stop at the end.
+Try this: a song with no added reverb, then with a short room, then a hall, letting each tail finish; then, on a machine that can afford it, 15 ips tape with a tape stop at the end.
 
 ## The master, outputs and audio export
 
@@ -60,7 +58,7 @@ The master strip has trim, a limiter, and mixer presets for recalling a whole bo
 
 That's enough for a stereo mix in the app. If you're using the plug-in and you want separate outputs, read [Using the Plug-in in a Host](12-using-the-plugin.md) before you change the mode. The steps in a host are a little different.
 
-**Audio export** is Export → Audio. You can render the master mix, a player, all players as stems, a player bus, or all buses. Player sources always render as separate stems. Formats include WAV and AIFF at 16, 24 or 32-bit float, FLAC up to 24-bit, and OGG. You can export the whole song or selected Blocks. “Marked section” is not ready in this build, so you won't find a working marked-region export yet.
+**Audio export** is Export → Audio. You can render the master mix, a player, all players as stems, a player bus, or all buses. Player sources always render as separate stems. Formats include WAV and AIFF at 16, 24 or 32-bit float, FLAC up to 24-bit, and OGG. You can export the whole song or selected Blocks. **Marked section** is in the list, but it needs export-region markers, which come in a later update.
 
 A few honest limits:
 

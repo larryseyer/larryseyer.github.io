@@ -3,24 +3,22 @@ title: "Using the Plug-in in a Host"
 summary: "The AUv3 plug-in, stereo versus multi-out, and how to work in a host."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
+## The plug-in
 
-## What this beta gives you
-
-In this TestFlight build, the plug-in is the **AUv3** that comes with the app.
+The plug-in is the **AUv3** that comes inside the app, on the App Store and the Mac App Store.
 
 - On Mac, hosts see the AUv3 after you have opened the app once.
 - On iPhone and iPad, the same app is both the standalone instrument and the AUv3.
 
-VST3 and CLAP versions are **not** in this TestFlight build; they are planned for later. The Mac App Store release includes the AUv3 plug-in that runs on both iOS and Mac. If your usual host is expecting VST3 or CLAP, use a host that loads AUv3, or use the standalone app.
+Use a host that loads AUv3 plug-ins, or use the standalone app.
 
 Hosts list the plug-in as an instrument. Some hosts file Audio Units under the maker name **Automagic Art** (that's my company name). Look for Larry Seyer Drums there.
 
 ## What changes inside a host
 
-On a Mac, a new plug-in opens on **QuickPick** while **Show QuickPick at startup** is on, the same as the app. Press **Full App** for the full app: the top bar, all four pages, and the transport. Each plug-in remembers whether it was in QuickPick or the full app, and a saved project reopens that way. A fresh plug-in with no song saved in the project plays the QuickPick pair you last chose, so it makes sound right away.
+On a Mac, a new plug-in opens on **QuickPick** while **Show QuickPick at startup** is on, the same as the app. Press **Full App** for the full app: the top bar, all four pages, and the transport. Each plug-in remembers whether it was in QuickPick or the full app, and a saved project reopens that way. A fresh plug-in with no song saved in the project plays the QuickPick combination you last chose, or **Basic** and **Dry 1** the first time, so it makes sound right away.
 
-A trial or purchase asked for in a plug-in opens in the app. (In this beta a TestFlight copy already counts as the full version, so you shouldn't need either.)
+A plug-in never starts the trial or takes a purchase itself. **Full App** in a plug-in brings the Larry Seyer Drums app forward to do it, and the plug-in picks up the trial or purchase the next time its window opens.
 
 A few things are different inside a host:
 
@@ -50,7 +48,7 @@ You can use as much or as little of the app's own song side as you want.
 
 **3. Both.** Larry Seyer Drums writes the part, and the host keeps it — by recording the plug-in's MIDI output, or by exporting or dragging a MIDI file onto a track, then playing that track back as a sound module. Set Input Layout to match the file: EX for EX, GM for GM.
 
-You can also mix the ways: for example, a Pretty Shuffle song on Player 1, with extra crash accents coming from a MIDI track on the same channel.
+You can also mix the ways: for example, a QuickPick song on Player 1, with extra crash accents coming from a MIDI track on the same channel.
 
 A simple worked example: draw a short two-bar groove in the host (kick, snare, hats, a crash, a small tom fill), play it through Player 1 in stereo, then set up multi-out and listen to the drums on separate tracks.
 
@@ -60,7 +58,7 @@ A plug-in does not invent outputs. The host learns the output list when it loads
 
 Once those pairs are enabled:
 
-- **Auto** follows the host's own choice of a stereo or multi-output instrument in desktop plug-in formats. The AUv3 in this beta doesn't get that choice from the host, so **Auto stays on the main stereo pair in the AUv3**. For separate outputs in this beta, use **Force Multi-Out**.
+- **Auto** follows the host's own choice of a stereo or multi-output instrument where the host reports one; otherwise it plays the full mix on the main stereo pair. For separate outputs from the AUv3, use **Force Multi-Out**.
 - **Force Multi-Out** uses every output the host has enabled.
 - **Force Stereo** is always the main pair.
 
@@ -74,7 +72,7 @@ Once those pairs are enabled:
 
 ### On iPhone and iPad
 
-On the iPhone and iPad AUv3, **Force Multi-Out** and **Force Stereo** take effect right away too.
+On iPhone and iPad, the AUv3 offers the host one stereo output unless you choose **Force Multi-Out**. A host fixes a plug-in's outputs when it loads it, so after you change to **Force Multi-Out**, reload the plug-in in the host to get the separate outputs.
 
 On iPhone and iPad, Routing Mode is one setting for the device, and stereo is the default. Some hosts can route the extra outputs; others stay stereo only.
 
@@ -98,9 +96,9 @@ The compact window below is what you get on iPhone and iPad.
 
 Load Larry Seyer Drums as an instrument in your host, such as a music-making app, a mixing app or a looper. After an install, reload the host slot: switch away, let it load, then switch back.
 
-The plug-in window itself is **QuickPick** — the twenty buttons under the headings **Beats** and **Drum Kits**, sized to the host's window, with more of them fitting when the device is held sideways — plus a **Fill** button and **Open full Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
+The plug-in window itself is **QuickPick** — the twenty buttons under the headings **Beats** and **Drum Kits**, sized to the host's window, with more of them fitting when the device is held sideways — plus the **Snare / Side Stick** button, a **Fill** button and **Open full Larry Seyer Drums**. There is no Play button in that window. The host's transport runs it, with Host Sync by default.
 
-The **Fill** button works like the one in QuickPick: tap it for a fill on every player that is on; double-tap it or press and hold it for a drum solo; tap again to end the solo. It stays free.
+The **Fill** and **Snare / Side Stick** buttons work like the ones in QuickPick: tap Fill for a fill on every player that is on; double-tap it or press and hold it for a drum solo; tap again to end the solo. Snare / Side Stick switches the snare to a side stick on the next bar line. Both are free. The plug-in window has no MIDI Learn; set learned controls in the app, and the plug-in shares them.
 
 There are no **Playing** words, because the host runs the transport. **Loading**, **Editing** and any warning show only while they apply, then go away. In a short, wide window the headings, the Fill button and **Open full Larry Seyer Drums** share one header row, with Fill at the right end of the Beats area, clear of the iPhone camera.
 
@@ -112,7 +110,6 @@ The AUv3 can't present file pickers, so import and export of files happen in the
 
 The AUv3 shares the device with the host and any other plug-ins, and it makes the same power check as the app. Extra SeyerComps may fall back to Simple Comp, and tape and extra reverbs may be held back. Keep effects light on iPhone. The QuickPick plug-in window has no load meter, so use the host's CPU display if it has one, or open the full app and watch the meter there.
 
-Attached editing and recording on iOS are still being retested. If “Open full Larry Seyer Drums” or recording into a Block while attached misbehaves, that's a high-value report.
 
 ---
 

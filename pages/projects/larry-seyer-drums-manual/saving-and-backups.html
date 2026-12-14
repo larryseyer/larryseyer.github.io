@@ -78,15 +78,15 @@
   <div class="manual-backdrop"></div>
   <div class="manual-shell">
       <aside class="manual-sidebar" id="manual-toc">
-        <p class="manual-sidebar__label">This guide</p>
+        <p class="manual-sidebar__label">This manual</p>
         <form class="manual-search" role="search" data-index="search-index.json" action="#" method="get">
-          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search this guide</label>
-          <input id="manual-q" type="search" name="q" placeholder="Search this guide" autocomplete="off">
+          <label class="visually-hidden" for="manual-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search the manual</label>
+          <input id="manual-q" type="search" name="q" placeholder="Search the manual" autocomplete="off">
           <div class="manual-search-status" role="status" aria-live="polite"></div>
           <ul class="manual-search-results is-idle"></ul>
           <p class="manual-search-empty" hidden></p>
         </form>
-        <nav aria-label="Guide contents">
+        <nav aria-label="Manual contents">
           <ul class="manual-toc">
             <li><a href="index.html">Contents</a></li>
             <li><a href="welcome.html"><span class="manual-toc-num">01</span>Welcome</a></li>
@@ -109,24 +109,22 @@
 <li><a href="#import-export-and-a-full-backup">Import, export and a full backup</a></li>
 <li><a href="#settings-that-stay-on-the-machine">Settings that stay on the machine</a></li>
 </ul></li>
-            <li><a href="known-gaps.html"><span class="manual-toc-num">16</span>Known Gaps in This Beta</a></li>
-            <li><a href="how-to-report-problems.html"><span class="manual-toc-num">17</span>How to Report Problems</a></li>
+            <li><a href="known-gaps.html"><span class="manual-toc-num">16</span>Good to Know</a></li>
+            <li><a href="how-to-report-problems.html"><span class="manual-toc-num">17</span>Getting Help</a></li>
           </ul>
         </nav>
       </aside>
     <article class="manual-article" id="manual-content">
 <p class="manual-back"><a href="index.html">&larr; All chapters</a> · <a href="../larry-seyer-drums.html">Larry Seyer Drums</a></p>
-<p class="kicker">Chapter 15 · Beta tester guide</p>
+<p class="kicker">Chapter 15 · Online Manual</p>
 <h1>Saving and Backups</h1>
-<aside class="manual-notice" role="note"><p class="kicker">Beta</p><p>This is a temporary guide for Larry Seyer Drums beta testers, until the tutorial videos are ready. Details may change as the beta continues.</p></aside>
 <div class="manual-device-switch" role="group" aria-label="Device view">
   <button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button>
   <button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button>
 </div>
 <div class="manual-content">
-<blockquote><p>Temporary quick-start for TestFlight testers until the tutorial videos are ready.</p></blockquote>
 <h2 id="save-is-what-makes-an-edit-permanent"><a class="manual-heading-anchor" href="#save-is-what-makes-an-edit-permanent">Save is what makes an edit permanent</a><button type="button" class="manual-copy-link" data-anchor="save-is-what-makes-an-edit-permanent" aria-label="Copy link to this section">#</button></h2>
-<p>This is the rule I want every tester to remember. You can do a lot of work in a Song, in the Block Editor, or on a kit, and still lose it if you never save.</p>
+<p>This is the rule to remember. You can do a lot of work in a Song, in the Block Editor, or on a kit, and still lose it if you never save. The one exception is the QuickPick bank: edits to a QuickPick song save themselves (see <a href="quick-pick-and-first-groove.html#every-combination-is-a-song">Every combination is a song</a>).</p>
 <ul><li><strong>Save</strong> writes the current item, and only appears on things you created.</li><li><strong>Save As…</strong> makes a new named copy and is how you put a song into a bank slot.</li><li><strong>Done</strong> in the Block Editor keeps edits in the Song, but the Song still needs Save to make them permanent.</li><li><strong>Cancel</strong> backs out of the editor copy.</li></ul>
 <p>Names have to be unique, and the app applies Title Case. File pickers reopen at the folder you last used.</p>
 <div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p>On iPhone, the song block replaces the stepper in portrait. Hold the song name to rename it in place.</p></div>
@@ -140,20 +138,20 @@
 <p>You can Add To, Merge or <strong>Replace</strong>. <strong>Back up before any Replace, and before Reset to Factory Defaults.</strong> Reset offers Back Up &amp; Reset; use it. Always back up first.</p>
 <p>You can open a file straight into Import by double-clicking it on a Mac, or by opening it from the Files app on iPhone or iPad.</p>
 <p>What actually travels:</p>
-<ul><li>A shared preset or backup carries <strong>settings, never sample recordings</strong>. The library itself is already in the app.</li><li>Imported <strong>UserPatterns</strong> travel only with the export that includes them. A Song file does not automatically bring every dependency with it.</li><li>Missing content shows a labelled placeholder. Re-import the missing piece to recover it.</li></ul>
-<p>The AUv3 can&rsquo;t present file pickers, so do file import and export from the standalone app. On iOS, you&rsquo;ll use Files and the share sheet. Moving a backup to another device with AirDrop or Files is a good test if you have two devices.</p>
+<ul><li>A shared preset or backup carries <strong>settings, never sample recordings</strong>. The library itself is already in the app.</li><li>Imported <strong>UserPatterns</strong> travel only with the export that includes them. A Song file does not automatically bring every dependency with it.</li><li>Missing content shows a labelled placeholder. Re-import the missing piece to recover it.</li><li>A <strong>Backup (Everything)</strong> includes QuickPick&rsquo;s settings and its edited songs in the QuickPick bank. Edited songs and your own button names come back during the trial or with the Full Unlock; without it, QuickPick stays factory and keeps them for when you unlock.</li></ul>
+<p>The AUv3 can&rsquo;t present file pickers, so do file import and export from the standalone app. On iOS, you&rsquo;ll use Files and the share sheet. You can move a backup to another device with AirDrop or Files.</p>
 <div class="manual-device-group"><div class="manual-device-switch manual-device-switch--inline" role="group" aria-label="Show this for"><button type="button" class="manual-device-switch__btn" data-device="iphone" aria-pressed="false">iPhone</button><button type="button" class="manual-device-switch__btn" data-device="mac" aria-pressed="false">Mac &amp; iPad</button></div>
 <div class="manual-device-block" data-device="mac"><p class="manual-device-label">On Mac and iPad</p><p><figure><img src="images/s22-export-backup-everything.png" alt="Export window open on Backup (Everything), showing the parts list" title="Backup (Everything) with the parts list ticked, and Choose destination at the bottom."><figcaption>Backup (Everything) with the parts list ticked, and Choose destination at the bottom.</figcaption></figure></p></div>
 <div class="manual-device-block" data-device="iphone"><p class="manual-device-label">On iPhone</p><p><figure><img src="images/s40-iphone-export-backup.png" alt="Export window on an iPhone, open on Backup (Everything), showing the parts list" title="Backup (Everything) on iPhone, with the parts list ticked and Choose destination at the bottom."><figcaption>Backup (Everything) on iPhone, with the parts list ticked and Choose destination at the bottom.</figcaption></figure></p></div>
 </div>
 <h2 id="settings-that-stay-on-the-machine"><a class="manual-heading-anchor" href="#settings-that-stay-on-the-machine">Settings that stay on the machine</a><button type="button" class="manual-copy-link" data-anchor="settings-that-stay-on-the-machine" aria-label="Copy link to this section">#</button></h2>
 <p>App Settings has its own presets (for example Stage and Studio). Some settings live on the device and are not inside a Song: audio device, a lot of MIDI and sync setup, accessibility, and so on. Export App Settings if you want those on another machine.</p>
-<p>On the desktop app (not a sandboxed store build), there is also a Local Storage Folder setting. Window Layout presets are desktop only. Haptics and shake-to-undo are iOS only.</p>
+<p>The Mac App Store version keeps its library in the storage area it shares with its plug-in, so it has no Local Storage Folder setting. Window Layout presets are Mac only. Haptics and shake-to-undo are iOS only.</p>
 <p>If you ever need to start clean, use Reset to Factory Defaults — and take the backup it offers before you confirm.</p>
 <hr>
-<p><a href="keyboard-shortcuts.html">Previous: Keyboard Shortcuts</a> · <a href="index.html">Index</a> · <a href="known-gaps.html">Next: Known Gaps in This Beta</a></p>
+<p><a href="keyboard-shortcuts.html">Previous: Keyboard Shortcuts</a> · <a href="index.html">Index</a> · <a href="known-gaps.html">Next: Good to Know</a></p>
 </div>
-<nav class="manual-pager" aria-label="Chapter"><a rel="prev" href="keyboard-shortcuts.html"><span class="manual-pager-dir">Previous</span><span>14 Keyboard Shortcuts</span></a><a rel="next" href="known-gaps.html"><span class="manual-pager-dir">Next</span><span>16 Known Gaps in This Beta</span></a></nav>
+<nav class="manual-pager" aria-label="Chapter"><a rel="prev" href="keyboard-shortcuts.html"><span class="manual-pager-dir">Previous</span><span>14 Keyboard Shortcuts</span></a><a rel="next" href="known-gaps.html"><span class="manual-pager-dir">Next</span><span>16 Good to Know</span></a></nav>
     </article>
   </div>
   <!-- Footer -->
@@ -161,7 +159,6 @@
     <div class="container">
       <p>&copy; <span id="year">2025</span> Larry Seyer. All rights reserved.</p>
       <div class="social-links">
-        <a href="/pages/about.html">About</a>
         <a href="/pages/press.html">Press kit</a>
         <a href="https://github.com/larryseyer" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.youtube.com/@larryseyer" target="_blank" rel="noopener noreferrer">YouTube</a>

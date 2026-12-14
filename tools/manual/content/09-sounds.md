@@ -3,10 +3,6 @@ title: "Sounds and a Feature Called Morph"
 summary: "Sound Presets, Sound Kit, the Drum Element editor, and Morph."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
-> **The Sounds page is new in this build.** It was rebuilt into three layers: Sound Presets, Sound Kit and the Drum Element editor. Some of the synth kits are still waiting on my ear. If the screen in front of you looks different from this chapter, the screen is right — please tell me, and use what you see.
-
 ## Three layers
 
 The **Sounds** page works on the selected player, in three layers:
@@ -23,7 +19,7 @@ Kits are built by swapping sounds from the supplied library. Larry Seyer Drums d
 
 ## Sound Presets {#player-presets}
 
-The header shows the player's badge, **Sound Presets**, and a grey line naming what that player is playing, such as **Player 1 · Dry**. A yellow **EDITED** chip appears while that preset holds changes you haven't saved into it. The buttons are **New**, **Save** (only on a preset of your own), **Save As…** and **Edit**.
+The header shows the player's badge, **Sound Presets**, and a grey line naming what that player is playing, such as **Player 1 · Dry 1**. A yellow **EDITED** chip appears while that preset holds changes you haven't saved into it. The buttons are **New**, **Save** (only on a preset of your own), **Save As…** and **Edit**.
 
 Under the header are the chips **All · Stick · Mallet · Rod · Combo · Synths · Yours** and a **Search presets** box. The chips only narrow the list; they never load anything. Type in the search box to list every preset with that text in its name. An **×** on the right clears the search.
 
@@ -38,11 +34,11 @@ The list is grouped Stick, Mallet, Rod, Combo, Synths and Yours, with A to Z let
 A locked player changes nothing here.
 
 ::: mac
-![Sound Presets list on Player 1, with Dry highlighted under Stick, the filter chips and the search box](images/s47-sounds-player-presets.png "Sound Presets on Player 1. Dry (Dry Cleaner Stick) is highlighted under Stick, with the All to Yours chips and Search presets above.")
+![Sound Presets list on Player 1, with a Stick preset highlighted, the filter chips and the search box](images/s47-sounds-player-presets.png "Sound Presets on Player 1, with the All to Yours chips and Search presets above the list.")
 :::
 
 ::: iphone
-![Sound Presets list on an iPhone in portrait, with Dry highlighted under Stick](images/s48-iphone-sounds-player-presets.png "Sound Presets on iPhone: the header takes two rows, the search box has its own row and the chips scroll sideways.")
+![Sound Presets list on an iPhone in portrait](images/s48-iphone-sounds-player-presets.png "Sound Presets on iPhone: the header takes two rows, the search box has its own row and the chips scroll sideways.")
 :::
 
 On an iPhone held sideways, the Sounds tab opens on Sound Presets in its wide form.
@@ -60,14 +56,14 @@ The header reads **Sound Kit**, with **Kit of …** under it on one line, naming
 
 **Save Kit** writes over a kit of your own. **Save Kit As…** always asks for a name. A factory kit offers **Save Kit As…** only. Both save the kit file only; the preset keeps its EDITED mark until you save the preset on Sound Presets.
 
-A good listen: put Pretty Shuffle on a Stick kit, then a Rod kit, then a Mallet kit.
+A good listen: play Basic on a Stick kit, then a Rod kit, then a Mallet kit.
 
 ::: mac
-![Sound Kit page on Dry Cleaner Stick, Kit of Dry, with the Stick tab, the 6×6 pads and the TUNE controls for the kick](images/s16-sounds-page-stick-kit.png "The Sound Kit page on a Mac or iPad: the header reads Sound Kit, with Dry Cleaner Stick, Kit of Dry, the Stick tab, the 36 pads, and the TUNE controls for the kick underneath.")
+![Sound Kit page with the Stick tab, the 6×6 pads and the TUNE controls for the kick](images/s16-sounds-page-stick-kit.png "The Sound Kit page on a Mac or iPad: the header reads Sound Kit, with Kit of … under it, the striker tabs, the kit picker, the 36 pads, and the TUNE controls for the kick underneath.")
 :::
 
 ::: iphone
-![Sound Kit pads screen on an iPhone in portrait, Dry Cleaner Stick, Stick tab](images/s33-iphone-sounds-page.png "The Sound Kit pads screen on iPhone: ‹ Presets, Dry Cleaner Stick, Save Kit As…, the striker tabs, the gear and the 36 pads.")
+![Sound Kit pads screen on an iPhone in portrait, Stick tab](images/s33-iphone-sounds-page.png "The Sound Kit pads screen on iPhone: ‹ Presets, the kit name, Save Kit As…, the striker tabs, the gear and the 36 pads.")
 :::
 
 ## Shaping a sound: SOUND and TUNE
@@ -80,7 +76,7 @@ Under the pads (on a phone, on the controls screen) are two views for the select
 
 **TUNE** has six controls: Pitch, Volume, Attack, Decay, Sustain and Release.
 
-A small, useful test: tune the Pretty Shuffle snare down a semitone and shorten its decay.
+A small, useful experiment: tune the snare down a semitone and shorten its decay.
 
 ## The Drum Element editor
 
@@ -94,7 +90,7 @@ A **drum element** is one drum's sound saved on its own, so you can put it on an
 The kit is still saved with **Save Kit** on the Sound Kit page.
 
 ::: mac
-![Drum Element editor on the kick, with the waveform, Tune, Volume, Pan, the amp envelope and the Output Bus](images/s15-sounds-kit-editor.png "The Drum Element editor on the kick of Dry Cleaner Stick: Save Element… and Load Element… at the top right, the waveform, and every shaping control down to the Output Bus.")
+![Drum Element editor on the kick, with the waveform, Tune, Volume, Pan, the amp envelope and the Output Bus](images/s15-sounds-kit-editor.png "The Drum Element editor on a kick: Save Element… and Load Element… at the top right, the waveform, and every shaping control down to the Output Bus.")
 :::
 
 ::: iphone
@@ -120,7 +116,7 @@ After you change kits you may see “Building the morph for the new kit.”
 
 What actually morphs depends on the device. Computers morph snare, side-stick, toms, hi-hat and cymbals. iPhone and iPad morph snare, side-stick and toms. An upright iPhone hides the MORPH chip; Morph still runs from App Settings.
 
-A clear test: a snare roll with Morph off, then on.
+A clear demonstration: a snare roll with Morph off, then on.
 
 ::: mac
 ![App Settings Morph section with Automatic selected and the drums checklist visible](images/s17-app-settings-morph.png "Morph Mode is Automatic (recommended). The kick always plays its plain samples.")
@@ -134,9 +130,8 @@ A clear test: a snare roll with Morph off, then on.
 
 The Synths tab has machines 1 through 9 (S1–S9 on a narrow phone). One tap loads a whole machine kit. You can also build a hybrid kit, for example a synth kick under sampled drums.
 
-Synth 1 through Synth 8 were reworked in this build to sound much closer to the classic drum machines they recreate. The older Synth Classic kits are retired: a song or Sound Preset saved on one now loads the Default kit, which plays the same sounds. A hi-hat or cymbal pad's Synth list shows each machine once, and Synth 9 has no synthesized hi-hats or cymbals.
+Synth 1 through Synth 8 recreate classic drum machines. A hi-hat or cymbal pad's Synth list shows each machine once, and Synth 9 has no synthesized hi-hats or cymbals.
 
-The synth kits are still waiting on my listening pass. If a synth kit sounds wrong, it may already be on my list — but I still want the report, especially if it misbehaves, not just if it doesn't sound like a record yet.
 
 ---
 
