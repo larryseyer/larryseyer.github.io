@@ -38,7 +38,7 @@ Here's what you'll use all the time:
 - The play position as **bar.beat**, and the beat progress bar for the selected player's pattern.
 - The **master meter**. Tap it to switch between dB and LUFS. Tap the spectrum to open the full-screen master.
 - The inbound **MIDI** light, which flashes when notes or controls are arriving.
-- The **current song** readout, shown as bank:slot and name, with the song stepper. Over QuickPick it shows the QuickPick place and pair instead, for example **00 · Basic + Dry 1**, and its arrows step through the ten beats.
+- The **current song** readout, shown as bank:slot and name, with the song stepper. Over QuickPick it shows the QuickPick place and pattern instead, for example **00 · Basic + Dry 1**, and its arrows step through the ten beats.
 
 The four **page tabs** — Players, Songs, Sounds, Mixer — sit in this area, along with the **phrase tabs** (five song sections at a time). Tap a phrase tab to jump. A beat arc on the playing tab shows you where you are.
 
