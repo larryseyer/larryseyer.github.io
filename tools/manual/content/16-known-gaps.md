@@ -19,7 +19,7 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 - The **Full Unlock** is one purchase. It covers iPhone, iPad and Mac on the same Apple ID. On another device, or after a reinstall, use **Restore Purchases** (in QuickPick's three-dot menu, or App Settings → **About** → **Store**).
 - A Mac that has never been online since the app was installed shows **Checking purchase** on the Full App button. Connect to the internet once, then tap **Retry**. QuickPick plays as usual while you wait.
 - If a trial ends while the app is open, nothing closes; the change applies the next time it opens.
-- **Nothing is deleted when a trial ends.** Your songs, kits, presets, patterns, edited QuickPick songs and button names stay on the device, and open again the moment you buy or restore. Until then, only QuickPick plays.
+- **Nothing is deleted when a trial ends.** Your songs, kits, presets, patterns, edited QuickPick patterns and button names stay on the device, and open again the moment you buy or restore. Until then, only QuickPick plays.
 - A plug-in never starts the trial or takes a purchase itself. It brings the app forward to do it.
 
 ## Things that can look like problems, but are how it works {#things-that-can-look-like-bugs-but-are-how-it-works}
@@ -31,9 +31,9 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 - **A Sound Preset leaves Energy alone.** It restores sound and mix only.
 - **QuickPick never changes the tempo** when you choose a beat or kit. Every combination plays at the QuickPick tempo; **Full App** plays the song's own tempo.
 - **A QuickPick choice while playing waits for the bar line** (with Recall Mode on Next Bar, the default). The button flashes until then.
-- **A `*` in the QuickPick footer** means the song playing differs from what is saved for that combination, for example after a kit change from MIDI. Choose the combination again to clear it.
+- **A `*` in the QuickPick footer** means the pattern playing differs from what is saved for that combination, for example after a kit change from MIDI. Choose the combination again to clear it.
 - **QuickPick notes on the wrong channel do nothing.** QuickPick listens only on the QuickPick Channel, 9 by default, and so do learned controls.
-- **A Program Change after Full App** loads from the bank you were on, not the QuickPick bank. Send Bank Select 126 first to call up a QuickPick song.
+- **A Program Change after Full App** loads from the bank you were on, not the QuickPick bank. Send Bank Select 126 first to call up a QuickPick pattern.
 - **Ableton Link** shares tempo and phase. Start/stop sync is a separate option.
 - **Output names** in a host are defaults, not fixed destinations. On a multi-out route the reverb and delay returns go to their own separate outputs.
 - **Auto routing in the iPhone and iPad AUv3** keeps the mix on the main stereo pair. Use **Force Multi-Out**, then reload the plug-in. On a Mac, each plug-in instance keeps its own Routing Mode and a new one starts in **Auto**. See [Using the Plug-in in a Host](12-using-the-plugin.md#stereo-and-multi-out).

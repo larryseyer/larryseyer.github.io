@@ -53,7 +53,7 @@ On an iPhone the layout follows the screen: in portrait, beats are on the left a
 
 ## Choosing while it plays
 
-Each combination of a beat and a kit is a song of its own (see [Every combination is a song](#every-combination-is-a-song)). A factory beat plays its Verse on Player 1 and loops until you stop it.
+Each combination of a beat and a kit is its own pattern (see [Every combination is its own pattern](#every-combination-is-its-own-pattern)). A factory beat plays its Verse on Player 1 and loops until you stop it.
 
 - **With the transport stopped**, a choice takes effect at once.
 - **While it plays**, a new beat or kit comes in on the next bar line, never part-way into a bar. The button you chose flashes until that bar line, then the highlight moves. You can tap again while it waits; the last tap wins. This follows **Recall Mode** in App Settings → **Songs** → **Song Recall**, which is **Next Bar** until you change it; with **Immediate**, a choice lands at once.
@@ -61,7 +61,7 @@ Each combination of a beat and a kit is a song of its own (see [Every combinatio
 
 **One tempo for QuickPick.** Every combination you choose plays at the QuickPick tempo, so changing the beat or the kit never changes the tempo. Set the tempo with the tempo field or tap tempo while Larry Seyer Drums owns the clock, and QuickPick keeps it, also after a quit. The QuickPick tempo never changes a song: **Full App** opens the song at its own tempo, and a tempo you set in the full app belongs to the song.
 
-The footer names the combination that plays, joined with a plus sign -- for example, **Basic + Dry 1** -- with the beat's name in sand and the kit's name in teal. It takes the names from Player 1 of the song that plays. A combination you've edited is marked **· Yours**. A `*` means the song playing differs from what is saved for that combination, for example after a kit change from MIDI; choose the combination again and the `*` goes.
+The footer names the combination that plays, joined with a plus sign -- for example, **Basic + Dry 1** -- with the beat's name in sand and the kit's name in teal. It takes the names from Player 1 of the pattern that plays. A combination you've edited is marked **· Yours**. A `*` means the pattern playing differs from what is saved for that combination, for example after a kit change from MIDI; choose the combination again and the `*` goes.
 
 QuickPick remembers the last beat, the last kit and the QuickPick tempo, and it opens on them the next time. If every player a kit would load onto is locked, QuickPick says so and changes nothing.
 
@@ -88,14 +88,14 @@ With the transport stopped, the change is immediate. While the beat plays, the n
 
 It is one setting for QuickPick, not one per beat: the beats and kits you choose next keep it. A beat that already plays some side stick itself, such as Latin, keeps it. In the full app it is the Snare mode of the song's energy level, so **Full App** plays the same sound, and a tap on its own saves nothing. Its MIDI control is note 57 on the QuickPick Channel. On a narrow iPhone the lit button reads **Stick**. Like Fill, it is free for everyone.
 
-## Every combination is a song
+## Every combination is its own pattern {#every-combination-is-a-song}
 
-QuickPick is an index into the **QuickPick bank**, bank 126, the last bank. It holds 100 songs, one for each combination of a beat and a kit. The place of a combination is its Program Change number, from 00 to 99: the beat's number sets the tens and the kit's number the ones, counting from 0. **Basic + Dry 1** is place 00, **Push + Vintage** is place 23 and **Latin + Synth 9** is place 99. Over QuickPick, the top bar's song readout shows the place and the combination, for example **23 · Push + Vintage**.
+QuickPick is an index into the **QuickPick bank**, bank 126, the last bank. It holds 100 patterns, one for each combination of a beat and a kit. The place of a combination is its Program Change number, from 00 to 99: the beat's number sets the tens and the kit's number the ones, counting from 0. **Basic + Dry 1** is place 00, **Push + Vintage** is place 23 and **Latin + Synth 9** is place 99. Over QuickPick, the top bar's current-song readout shows the place and the combination, for example **23 · Push + Vintage**.
 
 - **A factory combination** plays the beat's Verse on Player 1 as one looping Pattern Block, with the kit. Players 2, 3 and 4 have no Block.
 - **An edited combination** can be a whole song: an intro, verses, choruses and bridges, on all four players. QuickPick plays it exactly as you left it, and an update never changes it.
 
-**It saves itself.** During your trial and once you own the full version, an edit you make in the full app to a QuickPick song saves to its place about one second after you stop, and at once when you go back to QuickPick, load another song or quit. There is no Save step, and a QuickPick song never reads **Unsaved**. **Save** (Command-S) still works and writes it to its own place at once. Live control, such as MIDI, a host's tempo or Ableton Link, never saves.
+**It saves itself.** During your trial and once you own the full version, an edit you make in the full app to a QuickPick pattern saves to its place about one second after you stop, and at once when you go back to QuickPick, load another song or quit. There is no Save step, and a QuickPick pattern never reads **Unsaved**. **Save** (Command-S) still works and writes it to its own place at once. Live control, such as MIDI, a host's tempo or Ableton Link, never saves.
 
 You can also save any song into any of the 100 places from the full app with **Save As** or the Song bank grid. The app asks first, for example **Replace the QuickPick pair Push + Vintage?**, because QuickPick will then play that song for that combination.
 
@@ -122,12 +122,12 @@ Saving, renaming and restoring come with the full version: during your trial and
 
 Where the full app opens:
 
-- **If you chose a beat or a kit since QuickPick opened**, Full App opens the song of the combination that plays, exactly as it is: a factory combination, or your edited song.
+- **If you chose a beat or a kit since QuickPick opened**, Full App opens the pattern of the combination that plays, exactly as it is: a factory combination, or your edited pattern.
 - **If you didn't choose anything**, Full App goes back to the song you last had in the full app.
 
 Either way, you land on the page you last used in the full app during this session -- Players, Songs, Sounds or Mixer -- with the player you last selected. The first time in a session, that is the Players page with Player 1.
 
-Opening a QuickPick song with **Full App** doesn't change the bank a MIDI Program Change uses. A Program Change with no Bank Select still loads from the bank you were on. To call up a QuickPick song from MIDI, send Bank Select 126 first; for example, Bank Select 126 with Program Change 23 loads **Push + Vintage**. See [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md#controlling-the-app-from-midi).
+Opening a QuickPick pattern with **Full App** doesn't change the bank a MIDI Program Change uses. A Program Change with no Bank Select still loads from the bank you were on. To call up a QuickPick pattern from MIDI, send Bank Select 126 first; for example, Bank Select 126 with Program Change 23 loads **Push + Vintage**. See [Tempo, Sync and MIDI](11-tempo-sync-and-midi.md#controlling-the-app-from-midi).
 
 ## Back to QuickPick
 
@@ -190,7 +190,7 @@ A learned control works only on the QuickPick Channel, whatever channel you lear
 ## Who can do what
 
 - **Everyone, free forever:** QuickPick's ten beats and ten kits, Fill, Snare / Side Stick, MIDI choice of every button, MIDI Learn, and drum notes from a host on the QuickPick kits.
-- **During the trial and with the Full Unlock:** the full app, edited QuickPick songs that save themselves, **Save This Song to**, renaming buttons, **Restore Factory Pair**, and recalling QuickPick songs by Program Change.
+- **During the trial and with the Full Unlock:** the full app, edited QuickPick patterns that save themselves, **Save This Song to**, renaming buttons, **Restore Factory Pair**, and recalling QuickPick patterns by Program Change.
 - **Full Unlock owners:** everything above for good, turning off **Show QuickPick at startup**, and Kit Packs when they're offered.
 
 If a trial ends before you buy, QuickPick goes back to its factory beats, kits and names. Nothing you made is deleted: your songs, kits, presets, edited combinations and button names are kept, and they come back the moment you buy or restore.
@@ -210,7 +210,7 @@ Once you've heard QuickPick and pressed **Full App**, try this:
 7. Change one Block's energy and hear how the same notes feel different.
 8. From the three-dot menu, open the **Song** group and use **Save As…** to put the song into a bank slot and give it a name.
 
-You can also skip New Song and keep building on the QuickPick song: go to the Songs page and drag more sections onto Player 1, or onto Players 2 through 4, which start empty. Your changes save themselves to that combination, and QuickPick plays your version from then on.
+You can also skip New Song and keep building on the QuickPick pattern: go to the Songs page and drag more sections onto Player 1, or onto Players 2 through 4, which start empty. Your changes save themselves to that combination, and QuickPick plays your version from then on.
 
 **For any other song, Save is what makes an edit permanent.** If you only leave the page or switch songs without saving, you can lose the work you just did.
 

@@ -53,7 +53,7 @@ Watch the inbound MIDI light in the top bar. If it doesn't flash, the notes aren
 
 ## Controlling the app from MIDI
 
-Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick song with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a QuickPick song, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. On the control channel, control change 21 is Fill on every player and 18 a lift on every lane. Mixer faders can be learned, as described in the Mixer chapter.
+Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick pattern with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a QuickPick pattern, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. On the control channel, control change 21 is Fill on every player and 18 a lift on every lane. Mixer faders can be learned, as described in the Mixer chapter.
 
 QuickPick has its own channel, 9 by default, whose notes choose its beats and kits, Fill and Snare / Side Stick from any screen. See [MIDI and QuickPick](03-quick-pick-and-first-groove.md#midi-and-quickpick).
 

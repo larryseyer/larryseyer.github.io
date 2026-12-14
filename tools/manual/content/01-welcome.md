@@ -50,7 +50,7 @@ Larry Seyer Drums has two views: **QuickPick** and the **full app**.
 
 When you open the standalone app, a short splash is followed by **QuickPick**. You see a list of **Beats**, a list of **Drum Kits** (those are Sound Presets), and the header: the QuickPick glyph, the title **QuickPick** with **FREE TO PLAY** under it, the **MIDI Learn** button, the **Full App** button and QuickPick's own three-dot menu. The footer names the beat and kit that play, joined with a plus sign, with the **Snare / Side Stick** button and the **Fill** button at its right end.
 
-A fresh installation starts on **Basic** and **Dry 1**. Any of the 10 beats works with any of the 10 kits, for 100 combinations, and each combination is a song of its own that you can open and edit in the full app. See [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md).
+A fresh installation starts on **Basic** and **Dry 1**. Any of the 10 beats works with any of the 10 kits, for 100 combinations, and each combination is its own pattern, which you can open and edit in the full app. See [QuickPick and Your First Groove](03-quick-pick-and-first-groove.md).
 
 **Full App** leaves QuickPick and opens the full app. Four main pages sit along the top: **Players**, **Songs**, **Sounds** and **Mixer**.
 

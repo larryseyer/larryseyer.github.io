@@ -29,7 +29,7 @@ These are from the default **Larry Seyer Drums** scheme:
 |---|---|
 | Space | Play / Stop |
 | Command+S | Save |
-| Command+Shift+S | Save As (this is Command+Option+S in the DAW 1 scheme) |
+| Command+Option+S | Save As |
 | Option+S | Split (this is S in the DAW 1 scheme) |
 | Command+G | Combine |
 | Command+I | Insert Measures |
@@ -61,7 +61,7 @@ In the default **Larry Seyer Drums** scheme:
 | Command+Shift+M | Turn QuickPick's MIDI Learn mode on or off; from the full app, opens QuickPick with the mode on |
 | Delete | In MIDI Learn mode, clear the selected button's control (Backspace or Delete off Apple) |
 | Esc | End MIDI Learn mode |
-| Command+S | Save the QuickPick song that plays to its own place, with no window |
+| Command+S | Save the QuickPick pattern that plays to its own place, with no window |
 | Space | Play / Stop, also in MIDI Learn mode |
 | Command+, | App Settings |
 | Command+Option+A | About Larry Seyer Drums |
@@ -80,7 +80,6 @@ Delete and Esc in MIDI Learn mode are fixed: Keyboard Shortcuts lists them under
 
 Off Apple, Command reads Ctrl and Option reads Alt. Without a keyboard, use the **MIDI Learn** button in QuickPick's header, and double-tap the page tab you're on to go back to QuickPick.
 
-Command+Shift+S is Save As in the default scheme. If you've switched to DAW 1, that scheme moves Save As to Command+Option+S, because S on its own is Split.
 
 Click in a plug-in window before you type, and check whether the host has a “send all keys to the plug-in” option.
 
