@@ -33,6 +33,10 @@ These are from the default **Larry Seyer Drums** scheme:
 | Option+S | Split (this is S in the DAW 1 scheme) |
 | Command+G | Combine |
 | Command+I | Insert Measures |
+| Command+A | Select All Blocks |
+| Command+C, Command+V, Command+D | Copy the selected Block, paste it at the edit cursor, duplicate it |
+| Command+R | Rename the selected Block |
+| Command+L | Insert a lift at the edit cursor (**[** and **]** jump to the previous and next lift) |
 | 1–7 | Set the selected Block's energy |
 | L, P, F | Loop, Pre-Fill, Post-Fill |
 | Tab | Switch between QuickPick and the full app (while the Block Editor is closed) |

@@ -84,7 +84,7 @@ You can share a preset as a `.drums-bundle` and open it on another device.
 
 ## Four drummers at once
 
-Turn on Players 2, 3 and 4 from their badges. Each player gets its own column in the Pattern Pool, its own style and its own Block row on the Songs page, plus its own kit, mixer and returns.
+Turn on Players 2, 3 and 4 from their badges. Each player gets its own column in the Pattern Pool, its own style and its own lane on the Songs page, plus its own kit, mixer and returns.
 
 The four players share **one conductor** — the song's meter and tempo — but each can have its own pattern meter. That's a deeper topic in the Songs chapter; to start, keep everyone in 4/4 and give each player a different part.
 

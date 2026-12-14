@@ -130,7 +130,7 @@ A clear demonstration: a snare roll with Morph off, then on.
 
 The Synths tab has machines 1 through 9 (S1–S9 on a narrow phone). One tap loads a whole machine kit. You can also build a hybrid kit, for example a synth kick under sampled drums.
 
-Synth 1 through Synth 8 recreate classic drum machines. A hi-hat or cymbal pad's Synth list shows each machine once, and Synth 9 has no synthesized hi-hats or cymbals.
+Synth 1 through Synth 9 are modeled after industry-standard hardware drum machines. A hi-hat or cymbal pad's Synth list shows each machine once, and Synth 9 has no synthesized hi-hats or cymbals.
 
 
 ---

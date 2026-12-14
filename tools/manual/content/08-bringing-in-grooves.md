@@ -24,7 +24,7 @@ You can turn a drum MIDI file into a playable Larry Seyer Drums style.
 7. Watch **Generation Progress**. The app writes an Intro, Chorus, Bridge and fills from your Verse, on this device — nothing is sent off the machine.
 8. If you don't like the generated parts, use **Generate Again**.
 
-You can also drag a MIDI file straight onto a Block row or a Pattern Pool column on a Mac. On iPhone and iPad, import from the Files app. If a drag doesn't take, use the Import window.
+You can also drag a MIDI file straight onto a lane or a Pattern Pool column on a Mac. On iPhone and iPad, import from the Files app. If a drag doesn't take, use the Import window.
 
 ## Rules worth knowing
 

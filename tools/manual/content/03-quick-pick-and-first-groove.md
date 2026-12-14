@@ -104,7 +104,7 @@ You can also save any song into any of the 100 places from the full app with **S
 Right-click a beat or kit button, or press and hold it, for its menu. Each row names a combination: the button you pressed with the lit button of the other list.
 
 - **Save This Song to Push + Vintage** writes the song that plays now to that one combination, with no question, because a live show has no time for one. A notice says *Saved to Push + Vintage.* with **Undo**.
-- **Rename Beat…** or **Rename Drum Kit…** gives the button a name of your own, for example **Drums & Percs**. An empty name gives back the factory name.
+- **Rename Beat…** or **Rename Drum Kit…** gives the button a name of your own, for example **Studio Kit**. An empty name gives back the factory name.
 - **Restore Factory Pair (Push + Vintage)** puts the factory beat and kit back for that combination.
 
 Under a line are the button's four MIDI Learn rows (see [MIDI and QuickPick](#midi-and-quickpick)).
@@ -204,7 +204,7 @@ Once you've heard QuickPick and pressed **Full App**, try this:
 1. Open the three-dot menu, open the **Song** group, and choose **New**. A dialog titled **New Song?** appears. It says you are starting an empty song, and that only unsaved changes to the current song are lost. Press **New**.
 2. Open the **Songs** page. The timeline lanes are empty. Across them you'll see the hint **Drag a section from below onto a lane**. Below the lanes (or nearby, depending on the device) is the **Pattern Pool**: one column per player, with phrases you can drag in. After New Song, the pool starts on the **Blank 120** style, which is a silent style for building from nothing.
 3. In Player 1's column, pick a style you want to play -- **Basic Beat 120** is a good first try. (In the pool, style folders may show a tempo in the name.)
-4. Drag an **Intro**, then a **Verse**, a **Chorus**, another **Verse**, and a **Bridge** onto Player 1's Block row. The first Pattern Block on an empty lane starts at bar 1 and can set the tempo from that style. After that, a Block lands where you drop it. Gaps are allowed; a gap is silence for that player.
+4. Drag an **Intro**, then a **Verse**, a **Chorus**, another **Verse**, and a **Bridge** onto Player 1's lane. The first Pattern Block on an empty lane starts at bar 1 and can set the tempo from that style. After that, a Block lands where you drop it. Gaps are allowed; a gap is silence for that player.
 5. Press **Play** and listen. Tap a phrase tab to jump to a section.
 6. Turn on **Post-Fill** on the Verse (the bottom-right corner of the Block) and listen to the fill into the next section.
 7. Change one Block's energy and hear how the same notes feel different.

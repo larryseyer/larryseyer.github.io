@@ -77,7 +77,7 @@ You can also insert measures at the edit cursor (Command+I) and work with a time
 
 Meter tags live in their own strip under the ruler. Long-press or right-click to insert a meter or set a tempo. Double-tap bar 1's tag to type the opening meter. When the app is a plug-in on Host Sync, it takes the host's tempo map instead.
 
-A **lift** is a small drummer pickup into the next bar. Double-tap the ruler to place one (you'll see a caret). A lift is played on the groove's own voice and follows the Block's energy. You can't place a lift before bar 1, and a pattern with no snare or stick won't play one.
+A **lift** is a small drummer pickup into the next bar. Double-tap the ruler to place one (you'll see a caret), or press Command+L at the edit cursor. A lift is played on the groove's own voice and follows the Block's energy. You can't place a lift before bar 1, and a pattern with no snare or stick won't play one.
 
 App Settings has **Auto Lifts** if you want them generated on a phrase length, with a short recipe for what the lift plays. From a controller, control change 18 places a lift.
 

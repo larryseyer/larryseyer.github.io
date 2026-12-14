@@ -25,7 +25,7 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 ## Things that can look like problems, but are how it works {#things-that-can-look-like-bugs-but-are-how-it-works}
 
 - **Save is what makes an edit permanent**, except in the QuickPick bank, where edits save themselves. Done in an editor is not the same as Save.
-- **Gaps on a Block row are legal** and play silence for that player.
+- **Gaps on a lane are legal** and play silence for that player.
 - **Factory Asleep** is silent, so it plays no fill. The name itself is not a mute; an edited level can change that.
 - **Lock** freezes Sound Preset, kit, energy, pattern and swing, and it disables the card's volume and Fill gestures. Mute and Solo stay live, and a MIDI Fill still works.
 - **A Sound Preset leaves Energy alone.** It restores sound and mix only.
