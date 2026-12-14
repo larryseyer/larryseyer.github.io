@@ -3,8 +3,6 @@ title: "Tempo, Sync and MIDI"
 summary: "The clock, Ableton Link, and playing or controlling the app from MIDI."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## Tempo, the click and who owns the clock
 
 Tempo can be tapped (it starts averaging from the third tap, using the last four), typed if you hold the control, or dragged. The range is 30 to 300 BPM. The ` key also taps tempo.
@@ -27,7 +25,7 @@ You can also sync with MIDI Clock in and out (with Song Position Pointer), Host 
 
 Each sync path has an offset in App Settings, ±500 ms, which you can adjust by ear while playing. A plus value puts this app ahead.
 
-A good test: two devices on Ableton Link, both playing Pretty Shuffle, locked together.
+Try this: two devices on Ableton Link, both playing, locked together.
 
 ::: mac
 ![Clock source menu in the top bar, listing Internal, MIDI Clock In, MIDI Clock Out, Ableton Link and SMPTE](images/s19-sync-source-ableton-link.png "Ableton Link is one of the clock sources. Internal is still selected in this picture. After you choose Ableton Link, start/stop sync is a separate option in App Settings.")
@@ -45,7 +43,7 @@ You don't need a pattern at all. Incoming notes can play the selected kit direct
 1. Switch on the MIDI input (per-port switches on iOS; Audio settings on a computer).
 2. Set **MIDI Input Channels** so the right channels can trigger drums, and set the control channel.
 3. Set **MIDI Input Layout** to **GM**, **EX** or **E-Kit**. A fresh install starts on GM. If your settings are older, you may open on EX — check it.
-4. Notes play every player assigned to that channel. By default that's Player 1 on channel 1 through Player 4 on channel 4. Notes on the control channel, the Program Change channel or the QuickPick channel never play drums.
+4. Notes play every player assigned to that channel. By default that's Player 1 on channel 1 through Player 4 on channel 4. Notes on the control channel and the Program Change channel (both 16 by default) or the QuickPick Channel (9 by default) never play drums.
 
 The hi-hat pedal is control change 64. The mod wheel (control change 1) is special: the first time a player hears it, it takes over that player's hi-hat openness for the rest of the song. It isn't passed through to the sampler as a generic modulation.
 
@@ -55,7 +53,9 @@ Watch the inbound MIDI light in the top bar. If it doesn't flash, the notes aren
 
 ## Controlling the app from MIDI
 
-Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick song with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a QuickPick song, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. Mixer faders can be learned, as described in the Mixer chapter.
+Program Change recalls song slots 0–99. Sent with a Bank Select, it goes to that bank. Sent without one, it uses the **MIDI bank**: the bank of the last song you loaded yourself, or the last Bank Select. Opening a QuickPick pattern with **Full App** doesn't move the MIDI bank, so a Program Change afterwards still loads from the bank you were on. To call up a QuickPick pattern, send Bank Select 126 first. On a player's own channel, control change 21 is Fill, 18 is Lift, and 70/71 are mute and solo. On the control channel, control change 21 is Fill on every player and 18 a lift on every lane. Mixer faders can be learned, as described in the Mixer chapter.
+
+QuickPick has its own channel, 9 by default, whose notes choose its beats and kits, Fill and Snare / Side Stick from any screen. See [MIDI and QuickPick](03-quick-pick-and-first-groove.md#midi-and-quickpick).
 
 Every channel, note map and control change is in the [MIDI reference](/pages/projects/larry-seyer-drums-midi.html), including the Program Change and Bank Select rules, mixer MIDI Learn, and MIDI Clock with Song Position Pointer. Use it when you are wiring a show.
 

@@ -3,24 +3,22 @@ title: "Energy and Feel"
 summary: "The seven energy levels, and how a pattern changes without changing the notes."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## The seven energy levels
 
 Energy is the player's feel: how a drummer leans into a part without you rewriting the notes. It decides things like sidestick or full snare, where the stick lands from the center of the snare out to a rimshot, and how busy the pattern gets, from Asleep up to a loud drum solo. Every level can be changed, and the levels are stored with each song. The row is:
 
 **Asleep · Chilled · Relaxed · Normal · Alert · Excited · Energetic**
 
-Try the same eight bars of Pretty Shuffle at Chilled, then Normal, then Energetic. The pattern stays the same. The playing does not. Chilled keeps the hi-hat and a kick on the bar line, and Alert plays a loud snare even when the kit has no rim sound.
+Try the same eight bars of Basic at Chilled, then Normal, then Energetic. The pattern stays the same. The playing does not. Chilled keeps the hi-hat and a kick on the bar line, and Alert plays a loud snare even when the kit has no rim sound.
 
 The factory **Asleep** level is silent, but the name isn't a hard-wired mute. If you edit Asleep so it makes sound, it will play. If you edit any level down to full silence, fills are suppressed on that level, just as they are on factory Asleep.
 
 ::: mac
-![Energy row with Normal lit, Pretty Shuffle playing, and no player selected](images/s04-energy-row-normal-pretty-shuffle.png "Normal is lit on the energy row, with no player selected, so the row is acting on the whole Pretty Shuffle song.")
+![Energy row with Normal lit and no player selected](images/s04-energy-row-normal-pretty-shuffle.png "Normal is lit on the energy row, with no player selected, so the row is acting on the whole song.")
 :::
 
 ::: iphone
-![Energy row on an iPhone in portrait with Normal lit, Pretty Shuffle playing, and no player selected](images/s27-iphone-energy-row.png "Normal is lit on the energy row, with no player selected, so the row is acting on the whole Pretty Shuffle song.")
+![Energy row on an iPhone in portrait with Normal lit and no player selected](images/s27-iphone-energy-row.png "Normal is lit on the energy row, with no player selected, so the row is acting on the whole song.")
 :::
 
 ## Who the row belongs to
@@ -44,21 +42,21 @@ The editor is an accordion: **Tempo Offset**, **Swing** and **Drums**, with one 
 
 - **Tempo Offset** runs from −20% to +20%, and only when the app is the sync master.
 - **Swing** is 0–100%, and can swing 8ths, 16ths, 32nds or quarters. Double-click a control to reset it. This is different from a Block's Triplet feel, and different from compound counting such as 6/8 in 2 or in 3. Fills follow the feel.
-- **Pattern controls** let you change what the drums do at this level: snare mode (Pattern, Stick, Snare, Rimshot), hi-hat mode (Pattern, HiHat — play the ride as a closed hat — or Ride — play the hat on the ride), and the backbeat crash.
+- **Pattern controls** let you change what the drums do at this level: snare mode (Pattern, Stick, Snare, Rimshot), hi-hat mode (Pattern, HiHat — play the ride as a closed hat — or Ride — play the hat on the ride), and the backbeat crash. QuickPick's **Snare / Side Stick** button sets the snare mode to **Stick** on the levels the song plays, and **Snare** puts the factory mode back.
 
-A useful experiment: turn Pretty Shuffle's Excited level into a ride-driven, rimshot chorus feel, then switch between Normal and Excited.
+A useful experiment: turn Basic's Excited level into a ride-driven, rimshot chorus feel, then switch between Normal and Excited.
 
 Energy definitions **belong to the Song**. Editing them changes this song, not a global default. A New Song starts from the factory levels. To reuse a set of levels, export or import them (Import/Export → Energy) or copy them into another song. Each level button has a menu for Rename (up to 40 characters), Colour, Copy Settings, Paste Settings, Paste Settings to All Levels, and Reset to Factory.
 
 ::: mac
-![Energy Profile editor open on Excited, with the Drums section visible](images/s09-energy-editor-excited-drums.png "The Energy Profile editor on Excited, Drums section open, Pretty Shuffle in the song readout.")
+![Energy Profile editor open on Excited, with the Drums section visible](images/s09-energy-editor-excited-drums.png "The Energy Profile editor on Excited, with the Drums section open.")
 :::
 
 ::: iphone
-![Energy Profile editor on an iPhone, open on Excited with the Drums section visible](images/s30-iphone-energy-editor.png "The Energy Profile editor on Excited for all players, Drums section open, Pretty Shuffle in the song readout.")
+![Energy Profile editor on an iPhone, open on Excited with the Drums section visible](images/s30-iphone-energy-editor.png "The Energy Profile editor on Excited for all players, with the Drums section open.")
 :::
 
-There's more depth here — kick, snare, hat, toms and cymbals each have their own shaping, including a feature called Morph on the toms, and a way to send a cymbal to Bells. The tutorial videos will go drum by drum. For testing, the row plus the editor is enough to find problems and hear whether energy feels right.
+There's more depth here — kick, snare, hat, toms and cymbals each have their own shaping, including a feature called Morph on the toms, and a way to send a cymbal to Bells. The tutorial videos go drum by drum. To start, the row plus the editor is all you need.
 
 ---
 

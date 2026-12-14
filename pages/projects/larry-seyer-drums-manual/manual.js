@@ -1,5 +1,5 @@
 /* Source file. Copied to the manual pages by tools/manual/build_manual.py. */
-/* Larry Seyer Drums beta tester manual: search, copy-link, mobile contents, device switch. */
+/* Larry Seyer Drums Online Manual: search, copy-link, mobile contents, device switch. */
 (function (root) {
   'use strict';
 

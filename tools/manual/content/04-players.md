@@ -3,11 +3,9 @@ title: "Players"
 summary: "The four player cards, presets, Fill, Solo and Lock."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## The player card
 
-The Players page is four cards, one for each drummer. You can show them as a 2×2 grid, four across, or a compact strip. In this beta, all four players and all patterns are available -- nothing here is locked or held back for testers.
+The Players page is four cards, one for each drummer. You can show them as a 2×2 grid, four across, or a compact strip.
 
 **You select a player by tapping its level meter** on the card. Tap the meter again to unselect it. When no player is selected, the energy row belongs to the whole song. When one is selected, energy changes can be aimed at that player. A selected card gets a white ring on its badge.
 
@@ -27,11 +25,11 @@ The card is a remote control. It shows the same state you'll see on the Songs, S
 On a Mac or iPad you can set a player's colour with C, or assign random colours with Option+C. Those keys are not on iPhone unless an external keyboard is attached.
 
 ::: mac
-![Close-up of the Player 1 card with the level meter along the right edge](images/s07-player-card-level-meter.png "Tap the level meter to select a player. Player 1 is on Dry Cleaner Stick, energy Normal, pattern Verse.")
+![Close-up of the Player 1 card with the level meter along the right edge](images/s07-player-card-level-meter.png "Tap the level meter to select a player.")
 :::
 
 ::: iphone
-![Player 1 card on an iPhone in portrait, with the level meter along the right edge](images/s28-iphone-player-card.png "Tap the level meter to select a player. Player 1 is on the Dry preset with Dry Cleaner Stick, energy Normal, pattern Verse.")
+![Player 1 card on an iPhone in portrait, with the level meter along the right edge](images/s28-iphone-player-card.png "Tap the level meter to select a player.")
 :::
 
 
@@ -66,7 +64,7 @@ A Sound Preset is one tap that brings back a complete player sound and mix. It r
 
 It restores **sound and mix, and leaves Energy alone.** Energy stays with the song.
 
-The picker is grouped as Stick, Mallet, Rod, Combo, Synths and User Sound Presets. A green check marks the current preset. The same presets, with search and filters, are on the **Sounds** page; see [Sounds](09-sounds.md#sound-presets).
+The picker is grouped as Stick, Mallet, Rod, Combo, Synths and User Sound Presets. A green check marks the current preset. The same presets, with search and filters, are on the **Sounds** page; see [Sounds](09-sounds.md#player-presets).
 
 Loading a Sound Preset is one Undo step, and a recalled preset always brings back its own saved mix. If the player's Sound Preset has edits you haven't saved, picking another one asks first: **Save Changes to …?**, with **Don't Save**, **Cancel** and **Save**.
 
@@ -77,7 +75,7 @@ Save versus Save As works the way it does everywhere: Save is for your own items
 You can share a preset as a `.drums-bundle` and open it on another device.
 
 ::: mac
-![Sound Preset accordion open on Player 1](images/s08-player-preset-accordion.png "The Sound Preset accordion on Player 1, with Also Load Master Fader, Effects and Trim ticked. The card shows the Dry preset.")
+![Sound Preset accordion open on Player 1](images/s08-player-preset-accordion.png "The Sound Preset accordion on Player 1, with Also Load Master Fader, Effects and Trim ticked.")
 :::
 
 ::: iphone
@@ -86,11 +84,11 @@ You can share a preset as a `.drums-bundle` and open it on another device.
 
 ## Four drummers at once
 
-Turn on Players 2, 3 and 4 from their badges. Each player gets its own column in the Pattern Pool, its own style and its own Block row on the Songs page, plus its own kit, mixer and returns.
+Turn on Players 2, 3 and 4 from their badges. Each player gets its own column in the Pattern Pool, its own style and its own lane on the Songs page, plus its own kit, mixer and returns.
 
-The four players share **one conductor** — the song's meter and tempo — but each can have its own pattern meter. That's a deeper topic in the Songs chapter; for a first test, keep everyone in 4/4 and give each player a different part.
+The four players share **one conductor** — the song's meter and tempo — but each can have its own pattern meter. That's a deeper topic in the Songs chapter; to start, keep everyone in 4/4 and give each player a different part.
 
-A good first stack: Pretty Shuffle on Player 1 with **Dry** (a Stick kit), a second player on a **Rod** kit adding a ride or tom part (that's the Rod sound itself, not brushes), and a third player on a half-time feel. Mute, solo and volume let you bring them in and out. On a keyboard, the arrow keys move to the previous or next player.
+A good first stack: Basic on Player 1 with **Dry 1**, a second player on a **Rod** kit adding a ride or tom part (that's the Rod sound itself, not brushes), and a third player on a half-time feel. Mute, solo and volume let you bring them in and out. On a keyboard, the arrow keys move to the previous or next player.
 
 ::: iphone
 On an iPhone in compact landscape, the cards become a strip and you open a player's lane when you need it.
@@ -99,7 +97,7 @@ On an iPhone in compact landscape, the cards become a strip and you open a playe
 :::
 
 ::: mac
-![Four players on, with Player 1 on Pretty Shuffle and Player 2 on a Rod kit](images/s10-four-players-pretty-shuffle.png "Player 1 is on Pretty Shuffle with Dry (Dry Cleaner Stick). Player 2 is on Piano Room Rod.")
+![Four players on, with Player 1 on Basic and Player 2 on a Rod kit](images/s10-four-players-pretty-shuffle.png "Four players on: Player 1 plays Basic, and Player 2 is on a Rod kit.")
 :::
 
 ---

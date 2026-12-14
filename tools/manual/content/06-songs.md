@@ -3,13 +3,11 @@ title: "Songs: Arranging"
 summary: "Pattern Blocks, the Pattern Pool, fills, lifts, banks and playing live."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## A tour of the Songs page
 
 The Songs page is the arranger -- this is where you build a song of your own, and where you can go beyond what QuickPick offers. Four player lanes (P1 through P4) run as timelines of **Pattern Blocks**. Below or beside them is the **Pattern Pool**, under its own centred title: one column per player, showing that player's mode and style, and the section Blocks (**Intro**, **Verse**, **Chorus**, **Bridge**) you drag onto a lane. **Blank 120** is a silent style for building from nothing. If the timeline is empty, a faint line across the lanes says **Drag a section from below onto a lane**.
 
-You can arrive here with a QuickPick song already on Player 1 (one looping Block, the other players empty) and add to it, or start from a blank song: three-dot menu, **Song** group, **New**, then **New** in the **New Song?** dialog.
+You can arrive here with a QuickPick pattern already on Player 1 (one looping Block, the other players empty) and add to it -- your changes save themselves to that QuickPick combination -- or start from a blank song: three-dot menu, **Song** group, **New**, then **New** in the **New Song?** dialog.
 
 Along the ruler you'll find **Click**, **Undo**, **Redo** and **+** (a new blank pattern). The **edit cursor** is the green triangle. The **play cursor** is the yellow line. Under the bar ruler is the meter and tempo strip.
 
@@ -24,7 +22,7 @@ On iPhone the page has three useful layouts: upright (a timeline per player), la
 :::
 
 ::: mac
-![Songs page with Pretty Shuffle on Player 1, Intro through Bridge placed, and the yellow play cursor](images/s12-songs-page-cursors.png "Pretty Shuffle sections on Player 1, from Intro through Bridge. The yellow line is the play cursor.")
+![Songs page with sections on Player 1, Intro through Bridge placed, and the yellow play cursor](images/s12-songs-page-cursors.png "Sections on Player 1, from Intro through Bridge. The yellow line is the play cursor.")
 :::
 
 
@@ -56,10 +54,10 @@ Fills follow the Block's energy and feel. The fill tint on a Block is not the sa
 
 On a keyboard: L for loop, P for pre-fill, F for post-fill, and Command+M for mute.
 
-A good test: loop the Pretty Shuffle Chorus, then release it into a Post-Fill.
+Try this: loop a Chorus, then release it into a Post-Fill.
 
 ::: mac
-![Close-up of a Chorus Pattern Block on Pretty Shuffle, with the four corner controls visible](images/s13-pill-corners.png "Pretty Shuffle 120 Chorus. The four corners are the bar count and Loop at the top, Pre-Fill and Post-Fill at the bottom. Post-Fill is not turned on in this picture.")
+![Close-up of a Chorus Pattern Block, with the four corner controls visible](images/s13-pill-corners.png "A Chorus Block. The four corners are the bar count and Loop at the top, Pre-Fill and Post-Fill at the bottom. Post-Fill is not turned on in this picture.")
 :::
 
 ::: iphone
@@ -79,11 +77,11 @@ You can also insert measures at the edit cursor (Command+I) and work with a time
 
 Meter tags live in their own strip under the ruler. Long-press or right-click to insert a meter or set a tempo. Double-tap bar 1's tag to type the opening meter. When the app is a plug-in on Host Sync, it takes the host's tempo map instead.
 
-A **lift** is a small drummer pickup into the next bar. Double-tap the ruler to place one (you'll see a caret). A lift is played on the groove's own voice and follows the Block's energy. You can't place a lift before bar 1, and a pattern with no snare or stick won't play one.
+A **lift** is a small drummer pickup into the next bar. Double-tap the ruler to place one (you'll see a caret), or press Command+L at the edit cursor. A lift is played on the groove's own voice and follows the Block's energy. You can't place a lift before bar 1, and a pattern with no snare or stick won't play one.
 
 App Settings has **Auto Lifts** if you want them generated on a phrase length, with a short recipe for what the lift plays. From a controller, control change 18 places a lift.
 
-Try Pretty Shuffle with Auto Lifts every four bars, then compare that with a couple of hand-placed lifts.
+Try a song with Auto Lifts every four bars, then compare that with a couple of hand-placed lifts.
 
 ## Playing a song live
 
@@ -97,17 +95,17 @@ On iPhone, the phrase tabs are the main live surface.
 
 Songs live in **banks** of slots **0 through 99**. The slot number is also the Program Change number, so a controller can recall a song by that number.
 
-A Program Change sent with a Bank Select goes to that bank. One sent without a Bank Select uses the **MIDI bank**: the bank of the last song you loaded yourself (from the Song menu, the song arrows or Find Song), or the last Bank Select. Opening a QuickPick song with **Full App**, a **Save As** into another bank and importing a song or a bank don't move it.
+A Program Change sent with a Bank Select goes to that bank. One sent without a Bank Select uses the **MIDI bank**: the bank of the last song you loaded yourself (from the Song menu, the song arrows or Find Song), or the last Bank Select. Opening a QuickPick pattern with **Full App**, a **Save As** into another bank and importing a song or a bank don't move it.
 
 From the three-dot menu's **Song** group you can New, Save, Save As, Rename, Load, Export and Delete. The bank grid is one column of a hundred slots; tap to load or save. A per-slot menu includes **Lock** -- a locked slot has a badge and can't be saved over or deleted.
 
-The last bank, number 126, is the **QuickPick** bank. It holds the songs **Full App** makes from the ten QuickPick beats, one song per beat (beat 3 is song 3). It works like any other bank, and it sits last in the Song menu, under a line. To recall a QuickPick song from MIDI, send Bank Select 126 before the Program Change.
+The last bank, number 126, is the **QuickPick** bank. It holds 100 patterns, one for each combination of a QuickPick beat and kit: place 00 is **Basic + Dry 1**, place 23 is **Push + Vintage**, and place 99 is **Latin + Synth 9**. A place you haven't edited shows the name of its combination. Edits to a QuickPick pattern save themselves (see [Every combination is its own pattern](03-quick-pick-and-first-groove.md#every-combination-is-its-own-pattern)). Saving another song into one of its places asks first, because QuickPick then plays that song for that combination. The bank sits last in the Song menu, under a line, and you can rename it. Deleting the whole bank, after the usual question, puts all 100 combinations back to factory. To recall a QuickPick pattern from MIDI, send Bank Select 126 before the Program Change.
 
 You can have up to 127 banks. Use the previous/next arrows, the add-bank button, and the bank menu (jump, add, rename, delete). The song stepper only steps to occupied slots and never wraps across banks. Tap the name for the bank list; hold the name to rename the song in place. In the three-dot menu, hold a bank's bar (or right-click it) to rename the bank in place. **Find Song** (Command+F on Mac and iPad) searches across banks.
 
-The standalone app still remembers the last slot you were in, but that is not the first thing you see. If **Show QuickPick at startup** is on (the default), QuickPick opens first; **Full App** then puts you in the full app. Testers can turn that switch off in the three-dot menu, under **App Settings** → **QuickPick**; the app then opens on the last song instead.
+The standalone app still remembers the last slot you were in, but that is not the first thing you see. If **Show QuickPick at startup** is on (the default), QuickPick opens first; **Full App** then puts you in the full app. Once you own the Full Unlock you can turn that switch off in App Settings, under **About** → **QuickPick**; the app then opens on the last song instead.
 
-A good test: make a new bank, put three short songs in it, and step through them while the app is playing.
+Try this: make a new bank, put three short songs in it, and step through them while the app is playing.
 
 ---
 

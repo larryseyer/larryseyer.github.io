@@ -3,8 +3,6 @@ title: "The Block Editor"
 summary: "Edit notes, velocity, feel, and record into a Block."
 ---
 
-> Temporary quick-start for TestFlight testers until the tutorial videos are ready.
-
 ## Opening a Block and making a change {#opening-a-pill-and-making-a-change}
 
 Open the Block Editor by double-tapping a Pattern Block or a phrase tab, or with Command+P.
@@ -23,14 +21,14 @@ If the transport is stopped, you hear an audition of what you just did. If it's 
 
 You can zoom with pinch, Command+wheel, or the − / + buttons, and fit the pattern to the width. Follow keeps the view with the playhead. While the editor is open, the Tab key hides and shows it. (With the editor closed, Tab switches between QuickPick and the full app.)
 
-A good first edit: add a few ghost notes to the snare on Pretty Shuffle's Verse.
+A good first edit: add a few ghost notes to the snare on a Verse.
 
 ::: mac
-![Block Editor open on the Pretty Shuffle Verse, with the velocity lane visible and two snare ghost notes selected](images/s14-pattern-editor-verse.png "Pretty Shuffle Verse in the Block Editor. The velocity lane is visible, and two snare ghost notes are selected.")
+![Block Editor open on a Verse, with the velocity lane visible and two snare ghost notes selected](images/s14-pattern-editor-verse.png "A Verse in the Block Editor. The velocity lane is visible, and two snare ghost notes are selected.")
 :::
 
 ::: iphone
-![Block Editor on an iPhone in portrait, open on the Pretty Shuffle Verse with the velocity lane visible](images/s32-iphone-pattern-editor.png "Pretty Shuffle Verse in the Block Editor on iPhone: Kick, Snare and Closed Hat rows, with the velocity lane underneath.")
+![Block Editor on an iPhone in portrait, open on a Verse with the velocity lane visible](images/s32-iphone-pattern-editor.png "A Verse in the Block Editor on iPhone: Kick, Snare and Closed Hat rows, with the velocity lane underneath.")
 :::
 
 ## Rows, velocity and feel
@@ -45,8 +43,6 @@ Each Block also has a **Feel** row: Energy (with a pencil into the Energy Profil
 
 Snap sets the grid resolution. **Quantize** (Command+Option+Q) can do selected notes or the whole Block, with Grid, Strength, Swing and Catch. It moves timing only, not velocity.
 
-A few of the new quantize tools are still under my A/B listening, so if something about quantize feels off, please tell me.
-
 Time signature is 1–15 over 2, 4, 8 or 16. Changing the numerator re-counts the Block. Length can be 1 to 256 measures. There's also Regrid to Triplet.
 
 ## Recording into a Block {#recording-into-a-pill}
@@ -59,7 +55,7 @@ Takes add pass after pass while the Block loops. On an overdub, the louder hit i
 
 Undo a take is different from Cancel on the editor. Done keeps the take in the Song; Save makes it permanent.
 
-On iPhone you'll need a MIDI keyboard or pads. Recording from the iOS app while it's attached to an AUv3 is still being retested, so if that path misbehaves, I want to hear about it.
+On iPhone you'll need a MIDI keyboard or pads.
 
 ## Saving a pattern or a new style
 
