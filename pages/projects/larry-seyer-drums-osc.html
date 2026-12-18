@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1828 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1831 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -1556,8 +1556,11 @@
             <tr><td><code>/drums/perf/near80</code></td><td>int</td><td>Read</td><td>Times the load came close to the limit.</td></tr>
             <tr><td><code>/drums/perf/gate/count</code></td><td>int</td><td>Read</td><td>Times a song load or player preset recall briefly silenced the mix since launch.</td></tr>
             <tr><td><code>/drums/perf/linekit/installed</code></td><td>int</td><td>Read</td><td>QuickPick kit switches made on a bar line since launch.</td></tr>
+            <tr><td><code>/drums/perf/linekit/blockstart</code></td><td>int</td><td>Read</td><td>Kit switches made at an audio block start since launch.</td></tr>
             <tr><td><code>/drums/perf/linekit/fallback</code></td><td>int</td><td>Read</td><td>QuickPick kit switches while playing that fell back to a brief silence instead of the bar line.</td></tr>
             <tr><td><code>/drums/perf/linekit/armed</code></td><td>int</td><td>Read</td><td>Players with a new QuickPick kit waiting for the next bar line.</td></tr>
+            <tr><td><code>/drums/perf/recall/staged</code></td><td>int</td><td>Read</td><td>Program Change and OSC recalls staged for the next bar line since launch.</td></tr>
+            <tr><td><code>/drums/perf/recall/online</code></td><td>int</td><td>Read</td><td>Staged Program Change and OSC recalls whose song landed on the target bar line since launch.</td></tr>
             <tr><td><code>/drums/perf/block/prepared</code></td><td>int</td><td>Read</td><td>Audio block size prepared.</td></tr>
             <tr><td><code>/drums/perf/block/delivered/max</code></td><td>int</td><td>Read</td><td>Largest audio block delivered.</td></tr>
             <tr><td><code>/drums/perf/deadline/prepared/ms</code></td><td>float</td><td>Read</td><td>Time available per block (ms).</td></tr>
