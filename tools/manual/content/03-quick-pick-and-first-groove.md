@@ -191,7 +191,7 @@ A learned control works only on the QuickPick Channel, whatever channel you lear
 
 - **Everyone, free forever:** QuickPick's ten beats and ten kits, Fill, Snare / Side Stick, MIDI choice of every button, MIDI Learn, and drum notes from a host on the QuickPick kits.
 - **During the trial and with the Full Unlock:** the full app, edited QuickPick patterns that save themselves, **Save This Song to**, renaming buttons, **Restore Factory Pair**, and recalling QuickPick patterns by Program Change.
-- **Full Unlock owners:** everything above for good, turning off **Show QuickPick at startup**, and Kit Packs when they're offered.
+- **Full Unlock owners:** everything above for good, and turning off **Show QuickPick at startup**.
 
 If a trial ends before you buy, QuickPick goes back to its factory beats, kits and names. Nothing you made is deleted: your songs, kits, presets, edited combinations and button names are kept, and they come back the moment you buy or restore.
 

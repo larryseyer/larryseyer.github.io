@@ -8,7 +8,7 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 - The standalone app on Mac, iPad and iPhone, from the App Store and the Mac App Store.
 - The **AUv3** plug-in inside the app. On the Apple stores there are no VST3 or CLAP plug-ins.
 - **QuickPick**, free forever, and the full app through the 14-day trial and the Full Unlock.
-- **Kit Packs** are sold only to Full Unlock owners, and none are on sale at launch.
+- **DrumKit Packs** are new sound presets sold separately, to free QuickPick users and Full Unlock owners alike. They are not included in the Full Unlock. None is on sale yet.
 - **Marked section** in audio export needs export-region markers, which come in a later update.
 - **MIDI Learn** works on mixer faders and on QuickPick's buttons. There is no global MIDI bindings pane.
 
