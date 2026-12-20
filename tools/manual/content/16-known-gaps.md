@@ -7,8 +7,9 @@ summary: "What is in version 1.0, how the trial works, and things that can look 
 
 - The standalone app on Mac, iPad and iPhone, from the App Store and the Mac App Store.
 - The **AUv3** plug-in inside the app. On the Apple stores there are no VST3 or CLAP plug-ins.
-- **QuickPick**, free forever, and the full app through the 14-day trial and the Full Unlock.
-- **DrumKit Packs** are new sound presets sold separately, to free QuickPick users and Full Unlock owners alike. They are not included in the Full Unlock. None is on sale yet.
+- **QuickPick**, free forever, with ten beats and ten sounds, and the full app through the 14-day trial and the Full Unlock.
+- The **Full Unlock** includes all 161 factory sound presets: 152 acoustic and 9 synth, built on 152 acoustic drum kits. The ten QuickPick sounds are free for everyone and are separate from the 161.
+- **DrumKit Packs** each add ten new sound presets. They are sold separately, to free QuickPick users and Full Unlock owners alike, and are not part of the 161 factory sound presets included with the Full Unlock. None is on sale yet.
 - **Marked section** in audio export needs export-region markers, which come in a later update.
 - **MIDI Learn** works on mixer faders and on QuickPick's buttons. There is no global MIDI bindings pane.
 
