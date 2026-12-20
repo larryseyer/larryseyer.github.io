@@ -40,7 +40,7 @@ SITE = 'https://larryseyer.com'
 # shows a "coming soon" note for that device instead of a player.
 TUTORIAL_PLAYLISTS = {
     'mac': 'PLOWvwOadf9-8',   # Larry Seyer Drums Tutorial (Mac & iPad)
-    'iphone': '',             # not created yet
+    'iphone': 'PLehuIU7utQGg',  # Larry Seyer Drums Tutorial (iPhone)
 }
 TUTORIAL_MARKER = '{{tutorial-videos}}'
 URL_BASE = SITE + '/pages/projects/larry-seyer-drums-manual'
