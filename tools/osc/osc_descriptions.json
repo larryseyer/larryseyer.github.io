@@ -112,7 +112,10 @@
         "userpattern": "File name of the User Pattern the player is on (empty on a built-in pattern).",
         "solobuild": "How far the drum solo has built, 0 to 1 (0 with no solo).",
         "preset/edited": "1 while the player’s preset has unsaved changes.",
-        "notelog": "Diagnostic: the player’s last 64 notes with their sample positions."
+        "notelog": "Diagnostic: the player’s last 64 notes with their sample positions.",
+        "kitname": "Name of the kit currently playing on this player (read on request).",
+        "kitpending": "Name of the kit currently loading for this player, or empty when none is pending.",
+        "preset/pending": "Name of the sound preset currently loading for this player, or empty when none is pending."
       }
     },
     {
@@ -1049,7 +1052,8 @@
         "/drums/sounds/element/query/name": "Sample lookup: the sample's name.",
         "/drums/sounds/changesample/currentrow": "Row of the loaded sound in the change-sample sheet.",
         "/drums/sounds/synth/page": "Synth editor page.",
-        "/drums/sounds/synth/pages": "Number of synth editor pages."
+        "/drums/sounds/synth/pages": "Number of synth editor pages.",
+        "/drums/sounds/kit/notice": "Sequence number and message of the last kit pick that failed to load, or 0 when none."
       }
     },
     {
@@ -1536,7 +1540,17 @@
         "/drums/perf/tick/pairsong/parts": "Last and longest time of each step of the autosave check and its writes (microseconds).",
         "/drums/perf/tick/reset": "Reset the update and autosave timing figures.",
         "/drums/song/timeline/hash": "A fingerprint of the song timeline, to confirm an audition changed nothing.",
-        "/drums/ui/alert/refusedplugin/selftest": "Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none."
+        "/drums/ui/alert/refusedplugin/selftest": "Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none.",
+        "/drums/perf/kitpick/replaced": "Kit picks replaced by a newer pick, song, Program Change, edit or load since launch.",
+        "/drums/perf/kitpick/failed": "Kit picks that failed to load since launch.",
+        "/drums/perf/kitpick/fallback": "Kit picks that fell back to a direct load since launch.",
+        "/drums/perf/songpick/async": "Song picks that built in the background since launch.",
+        "/drums/perf/songpick/landed": "Background song picks that landed since launch.",
+        "/drums/perf/songpick/replaced": "Song picks replaced by a newer action since launch.",
+        "/drums/perf/songpick/failed": "Song picks that failed to load since launch.",
+        "/drums/perf/songpick/fallback": "Song picks that fell back to a direct load since launch.",
+        "/drums/perf/songpick/lagms": "Time from arming to landing for the last song pick (milliseconds).",
+        "/drums/perf/tick/kitfollow/parts": "Last and longest message-thread time of each step after a kit or sound preset lands (microseconds), or none with no full-app window."
       }
     }
   ],
