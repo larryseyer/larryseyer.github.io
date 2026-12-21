@@ -13,7 +13,7 @@ If something on screen looks different from this manual, trust the app in front 
 
 ## Tutorial videos
 
-The tutorial videos come in one series for Mac and iPad and one for iPhone; the iPhone series is on its way. The **iPhone / Mac & iPad** switch picks which one you see here, the same way it picks the pictures. You can also open the videos from **Video Tutorials** in either three-dot menu.
+The tutorial videos come in one series for Mac and iPad and one for iPhone. The **iPhone / Mac & iPad** switch picks which one you see here, the same way it picks the pictures. You can also open the videos from **Video Tutorials** in either three-dot menu.
 
 {{tutorial-videos}}
 
