@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1858 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1864 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -416,11 +416,13 @@
         <table class="osc-table">
           <thead><tr><th>Address</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td><code>/drums/song/load</code></td><td>int</td><td>Send</td><td>Load the song in a slot.</td></tr>
+            <tr><td><code>/drums/song/load</code></td><td>int</td><td>Set / read</td><td>Load the song in a slot.</td></tr>
             <tr><td><code>/drums/song/save</code></td><td>string</td><td>Send</td><td>Save the current song under a name.</td></tr>
             <tr><td><code>/drums/song/new</code></td><td>int</td><td>Set / read</td><td>Start a new song.</td></tr>
             <tr><td><code>/drums/song/slot</code></td><td>int</td><td>Set / read</td><td>Current song slot.</td></tr>
             <tr><td><code>/drums/song/name</code></td><td>string</td><td>Read</td><td>Name of the current song.</td></tr>
+            <tr><td><code>/drums/song/pending</code></td><td>string</td><td>Read</td><td>Bank, slot and name of the song currently loading, or empty when none is pending.</td></tr>
+            <tr><td><code>/drums/song/notice</code></td><td>string</td><td>Read</td><td>Sequence number and message of the last song that failed to load, or 0 when none.</td></tr>
             <tr><td><code>/drums/song/program</code></td><td>int</td><td>Set / read</td><td>Recall song 0-99 in the current bank (as a Program Change).</td></tr>
             <tr><td><code>/drums/song/program/bank</code></td><td>string</td><td>Set / read</td><td>Recall a song by "bank|slot".</td></tr>
             <tr><td><code>/drums/song/bank</code></td><td>int</td><td>Set / read</td><td>Current bank.</td></tr>
@@ -1095,8 +1097,6 @@
             <tr><td><code>/drums/settings/morphheadroom/players</code></td><td>int</td><td>Read</td><td>Players morphing can support.</td></tr>
             <tr><td><code>/drums/settings/morphheadroom/state</code></td><td>string</td><td>Read</td><td>Measurement status.</td></tr>
             <tr><td><code>/drums/settings/morphheadroom/measure</code></td><td>int</td><td>Set / read</td><td>Measure again.</td></tr>
-            <tr><td><code>/drums/settings/morphheadroom/calibrate</code></td><td>&mdash;</td><td>Send</td><td>Calibrate the morphing headroom measurement at the next stop.</td></tr>
-            <tr><td><code>/drums/settings/morphheadroom/calibration</code></td><td>string</td><td>Read</td><td>Calibration status, or the result for each test load.</td></tr>
             <tr><td><code>/drums/settings/morph/drum/&lt;drum&gt;</code></td><td>int</td><td>Set / read</td><td>Morphing for one drum on or off. &lt;drum&gt; is one of: bells, china, crash1, crash2, hihat, ride1, ride2, sidestick, snare, splash, tom1, tom2, tom3, tom4.</td></tr>
             <tr><td><code>/drums/settings/strikelean</code></td><td>int</td><td>Set / read</td><td>1 = vary each hit, 0 = exact recordings.</td></tr>
             <tr><td><code>/drums/settings/ignorepcwhileplaying</code></td><td>int 0/1</td><td>Set / read</td><td>Ignore Program Change while playing.</td></tr>
@@ -1196,7 +1196,7 @@
             <tr><td><code>/drums/action/app.quick_pick</code></td><td>App</td><td>QuickPick.</td></tr>
             <tr><td><code>/drums/action/app.quick_pick_learn_mode</code></td><td>App</td><td>QuickPick MIDI Learn Mode.</td></tr>
             <tr><td><code>/drums/action/app.settings</code></td><td>App</td><td>App Settings.</td></tr>
-            <tr><td><code>/drums/action/app.toggle_persona</code></td><td>App</td><td>QuickPick / Full App.</td></tr>
+            <tr><td><code>/drums/action/app.toggle_persona</code></td><td>App</td><td>QuickPick / Pro.</td></tr>
             <tr><td><code>/drums/action/edit.redo</code></td><td>Edit</td><td>Redo.</td></tr>
             <tr><td><code>/drums/action/edit.undo</code></td><td>Edit</td><td>Undo.</td></tr>
             <tr><td><code>/drums/action/midi.all_notes_off</code></td><td>MIDI</td><td>Send All Notes Off.</td></tr>
@@ -1615,6 +1615,7 @@
             <tr><td><code>/drums/perf/tick/pairsong/parts</code></td><td>string</td><td>Read</td><td>Last and longest time of each step of the autosave check and its writes (microseconds).</td></tr>
             <tr><td><code>/drums/perf/tick/reset</code></td><td>int</td><td>Set / read</td><td>Reset the update and autosave timing figures.</td></tr>
             <tr><td><code>/drums/song/timeline/hash</code></td><td>string</td><td>Read</td><td>A fingerprint of the song timeline, to confirm an audition changed nothing.</td></tr>
+            <tr><td><code>/drums/song/audition/render</code></td><td>string</td><td>Set / read</td><td>Diagnostic: render a section audition offline and write its note log.</td></tr>
             <tr><td><code>/drums/ui/alert/refusedplugin/selftest</code></td><td>int</td><td>Set / read</td><td>Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none.</td></tr>
             <tr><td><code>/drums/perf/kitpick/replaced</code></td><td>int</td><td>Read</td><td>Kit picks replaced by a newer pick, song, Program Change, edit or load since launch.</td></tr>
             <tr><td><code>/drums/perf/kitpick/failed</code></td><td>int</td><td>Read</td><td>Kit picks that failed to load since launch.</td></tr>
@@ -1624,8 +1625,13 @@
             <tr><td><code>/drums/perf/songpick/replaced</code></td><td>int</td><td>Read</td><td>Song picks replaced by a newer action since launch.</td></tr>
             <tr><td><code>/drums/perf/songpick/failed</code></td><td>int</td><td>Read</td><td>Song picks that failed to load since launch.</td></tr>
             <tr><td><code>/drums/perf/songpick/fallback</code></td><td>int</td><td>Read</td><td>Song picks that fell back to a direct load since launch.</td></tr>
+            <tr><td><code>/drums/perf/songpick/online</code></td><td>int</td><td>Read</td><td>Background song picks handed to the recall engine to land on a bar or section boundary since launch.</td></tr>
             <tr><td><code>/drums/perf/songpick/lagms</code></td><td>int</td><td>Read</td><td>Time from arming to landing for the last song pick (milliseconds).</td></tr>
             <tr><td><code>/drums/perf/tick/kitfollow/parts</code></td><td>string</td><td>Read</td><td>Last and longest message-thread time of each step after a kit or sound preset lands (microseconds), or none with no full-app window.</td></tr>
+            <tr><td><code>/drums/perf/tick/songrefresh/parts</code></td><td>string</td><td>Read</td><td>Last and longest message-thread time of each step of the editor rebuild after a song lands (microseconds), or none with no full-app window.</td></tr>
+            <tr><td><code>/drums/perf/tick/recall/last/us</code></td><td>float</td><td>Read</td><td>Time spent in the most recent recall engine tick (microseconds).</td></tr>
+            <tr><td><code>/drums/perf/tick/recall/max/us</code></td><td>float</td><td>Read</td><td>Longest recall engine tick since launch or reset (microseconds).</td></tr>
+            <tr><td><code>/drums/perf/tick/recall/parts</code></td><td>string</td><td>Read</td><td>Last and longest message-thread time of each step of the recall engine tick and song landing (microseconds).</td></tr>
           </tbody>
         </table>
         </div>

@@ -834,6 +834,8 @@
         "/drums/song/new": "Start a new song.",
         "/drums/song/slot": "Current song slot.",
         "/drums/song/name": "Name of the current song.",
+        "/drums/song/pending": "Bank, slot and name of the song currently loading, or empty when none is pending.",
+        "/drums/song/notice": "Sequence number and message of the last song that failed to load, or 0 when none.",
         "/drums/song/program": "Recall song 0-99 in the current bank (as a Program Change).",
         "/drums/song/program/bank": "Recall a song by \"bank|slot\".",
         "/drums/song/bank": "Current bank.",
@@ -1130,8 +1132,6 @@
         "/drums/settings/morphheadroom/players": "Players morphing can support.",
         "/drums/settings/morphheadroom/state": "Measurement status.",
         "/drums/settings/morphheadroom/measure": "Measure again.",
-        "/drums/settings/morphheadroom/calibrate": "Calibrate the morphing headroom measurement at the next stop.",
-        "/drums/settings/morphheadroom/calibration": "Calibration status, or the result for each test load.",
         "/drums/settings/morph/drum/<drum>": "Morphing for one drum on or off. <drum> is one of: {values}.",
         "/drums/settings/strikelean": "1 = vary each hit, 0 = exact recordings.",
         "/drums/settings/ignorepcwhileplaying": "Ignore Program Change while playing.",
@@ -1540,6 +1540,7 @@
         "/drums/perf/tick/pairsong/parts": "Last and longest time of each step of the autosave check and its writes (microseconds).",
         "/drums/perf/tick/reset": "Reset the update and autosave timing figures.",
         "/drums/song/timeline/hash": "A fingerprint of the song timeline, to confirm an audition changed nothing.",
+        "/drums/song/audition/render": "Diagnostic: render a section audition offline and write its note log.",
         "/drums/ui/alert/refusedplugin/selftest": "Show the refused plug-in banner with no host: 1 = older, 2 = newer, 0 = none.",
         "/drums/perf/kitpick/replaced": "Kit picks replaced by a newer pick, song, Program Change, edit or load since launch.",
         "/drums/perf/kitpick/failed": "Kit picks that failed to load since launch.",
@@ -1549,8 +1550,13 @@
         "/drums/perf/songpick/replaced": "Song picks replaced by a newer action since launch.",
         "/drums/perf/songpick/failed": "Song picks that failed to load since launch.",
         "/drums/perf/songpick/fallback": "Song picks that fell back to a direct load since launch.",
+        "/drums/perf/songpick/online": "Background song picks handed to the recall engine to land on a bar or section boundary since launch.",
         "/drums/perf/songpick/lagms": "Time from arming to landing for the last song pick (milliseconds).",
-        "/drums/perf/tick/kitfollow/parts": "Last and longest message-thread time of each step after a kit or sound preset lands (microseconds), or none with no full-app window."
+        "/drums/perf/tick/kitfollow/parts": "Last and longest message-thread time of each step after a kit or sound preset lands (microseconds), or none with no full-app window.",
+        "/drums/perf/tick/songrefresh/parts": "Last and longest message-thread time of each step of the editor rebuild after a song lands (microseconds), or none with no full-app window.",
+        "/drums/perf/tick/recall/last/us": "Time spent in the most recent recall engine tick (microseconds).",
+        "/drums/perf/tick/recall/max/us": "Longest recall engine tick since launch or reset (microseconds).",
+        "/drums/perf/tick/recall/parts": "Last and longest message-thread time of each step of the recall engine tick and song landing (microseconds)."
       }
     }
   ],
