@@ -98,6 +98,20 @@
     .video-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1.5rem; background: var(--color-surface, #1a1d22); border: 1px solid var(--color-border, #2c3138); border-top: 3px solid var(--color-accent, #f0b44c); border-radius: 10px; }
     .video-soon__badge { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent, #f0b44c); }
     .video-soon__title { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
+    /* Reviews (skeleton now; review cards and developer replies later). Scoped to #reviews. */
+    #reviews .reviews-placeholder { margin-top: 1rem; padding: 1.5rem; border: 1px dashed var(--color-border-lit, #4a5058); border-radius: var(--radius-lg, 10px); background: var(--color-surface, #1a1d22); }
+    #reviews .reviews-placeholder p { margin: 0; color: var(--color-text-secondary, #a9adb3); }
+    #reviews .reviews-placeholder p + p { margin-top: .5rem; font-size: .92rem; }
+    #reviews .reviews-list { display: grid; gap: 1.25rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    #reviews .review-card { padding: 1.5rem; border: 1px solid var(--color-border, #2c3138); border-radius: var(--radius-lg, 10px); background: linear-gradient(#1c1f24, #17191d); }
+    #reviews .review-card__stars { margin: 0 0 .5rem; color: var(--color-accent, #f0b44c); letter-spacing: .12em; font-size: 1.05rem; }
+    #reviews .review-card__title { margin: 0 0 .5rem; font-size: 1.15rem; }
+    #reviews .review-card__quote { margin: 0; padding: 0; border: 0; }
+    #reviews .review-card__quote p { margin: 0; }
+    #reviews .review-card__meta { margin: .9rem 0 0; font-size: .85rem; color: var(--color-text-secondary, #a9adb3); }
+    #reviews .review-card__reply { margin-top: 1rem; padding: .9rem 1rem; border-left: 3px solid var(--color-accent-2, #6fd6c8); border-radius: 0 var(--radius, 6px) var(--radius, 6px) 0; background: var(--color-surface-2, #20242a); }
+    #reviews .review-card__reply p { margin: 0; font-size: .92rem; }
+    #reviews .review-card__reply-label { margin-bottom: .35rem !important; font-family: var(--font-mono); font-size: .66rem !important; letter-spacing: .16em; text-transform: uppercase; color: var(--color-accent-2, #6fd6c8); }
   </style>
   <script type="application/ld+json">
 {
@@ -630,6 +644,34 @@
         </div>
 
         <p class="pricing__note">DrumKit Packs are $14.99 for each pack of 10 sounds. Future Instrument Expansions are Percussion, Shakers, Hands, and a planned full-featured brush kit library with its own complete set of kits. For Percussion, Shakers, and Hands, projected availability is currently Summer 2027 (planned, not a hard ship date); the brush kit library has no announced date. New expansions and kit packages will be announced on the <a href="larry-seyer-drums-expansions.html">expansions page</a> and offered through the Apple App Stores.</p>
+      </div>
+    </section>
+
+    <!-- Reviews Section (skeleton) -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2>Reviews</h2>
+        <div class="reviews-placeholder">
+          <p>Reviews will appear here once Larry Seyer Drums is available on the App Store and Mac App Store.</p>
+          <p>Reviews come from verified downloads on Apple&rsquo;s App Stores, and Larry&rsquo;s reply appears right below each one.</p>
+        </div>
+
+        <!-- REVIEW ENTRY TEMPLATE. When real reviews arrive, add <div class="reviews-list"> here and put one
+             <article class="review-card"> per review inside it, then remove the placeholder above.
+
+          <article class="review-card">
+            <p class="review-card__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <h3 class="review-card__title">Review title (optional)</h3>
+            <blockquote class="review-card__quote"><p>The review text, word for word as posted.</p></blockquote>
+            <p class="review-card__meta">Reviewer nickname &middot; <time datetime="YYYY-MM-DD">Month D, YYYY</time> &middot; iPhone | iPad | Mac &middot; App Store | Mac App Store</p>
+            <div class="review-card__reply">
+              <p class="review-card__reply-label">Developer reply &middot; <time datetime="YYYY-MM-DD">Month D, YYYY</time></p>
+              <p>Larry&rsquo;s reply, word for word.</p>
+            </div>
+          </article>
+
+             Leave out the title or the developer reply block when a review has none.
+             Never invent reviews, ratings or App Store URLs. Link to the live App Store reviews page only after Apple approves. -->
       </div>
     </section>
 
