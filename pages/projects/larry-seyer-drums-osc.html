@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1864 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1865 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -214,7 +214,7 @@
             <tr><td><code>/drums/midi/controlchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) whose own channel is the control channel, or 0 when it is no player&rsquo;s channel.</td></tr>
             <tr><td><code>/drums/midi/cc&lt;cc&gt;/held</code></td><td>int</td><td>Read</td><td>Which MIDI channels are holding this trigger CC&rsquo;s press latch (one bit per channel).</td></tr>
             <tr><td><code>/drums/midi/triggerlatches/release</code></td><td>&mdash;</td><td>Send</td><td>Release every trigger CC&rsquo;s press latch on every channel.</td></tr>
-            <tr><td><code>/drums/midi/quickpickchannel</code></td><td>int</td><td>Set / read</td><td>QuickPick channel: 0 = Off (the default) or 1-16. Notes 36-45 on it choose a beat and 46-55 a sound preset; they play no drums.</td></tr>
+            <tr><td><code>/drums/midi/quickpickchannel</code></td><td>int</td><td>Set / read</td><td>QuickPick channel: 0 = Off (the default) or 1-16. Notes 36-45 on it choose a beat and 46-55 a Player Preset; they play no drums.</td></tr>
             <tr><td><code>/drums/midi/quickpickchannel/player</code></td><td>int</td><td>Read</td><td>The player (1-4) set to the QuickPick channel, which then stops hearing notes from it, or 0 when none is or the channel is Off.</td></tr>
           </tbody>
         </table>
@@ -304,7 +304,7 @@
             <tr><td><code>kit/snapshot</code></td><td>string</td><td>Read</td><td>File path of the kit preset in use.</td></tr>
             <tr><td><code>kit/snapshotid</code></td><td>string</td><td>Read</td><td>ID of the kit preset in use.</td></tr>
             <tr><td><code>kit/index</code></td><td>int</td><td>Read</td><td>Catalog index of the loaded kit.</td></tr>
-            <tr><td><code>preset/id</code></td><td>string</td><td>Read</td><td>ID of the sound preset the player shows.</td></tr>
+            <tr><td><code>preset/id</code></td><td>string</td><td>Read</td><td>ID of the Player Preset the player shows.</td></tr>
             <tr><td><code>audition</code></td><td>int</td><td>Send</td><td>Play a single drum element (by element number).</td></tr>
             <tr><td><code>pf/markermask</code></td><td>int</td><td>Read</td><td>Diagnostic: bars of the pattern that carry a lift.</td></tr>
             <tr><td><code>pf/snarenote</code></td><td>int</td><td>Read</td><td>Diagnostic: the groove&rsquo;s snare note (-1 when none).</td></tr>
@@ -339,7 +339,7 @@
             <tr><td><code>notelog</code></td><td>string</td><td>Read</td><td>Diagnostic: the player’s last 64 notes with their sample positions.</td></tr>
             <tr><td><code>kitname</code></td><td>string</td><td>Read</td><td>Name of the kit currently playing on this player (read on request).</td></tr>
             <tr><td><code>kitpending</code></td><td>string</td><td>Read</td><td>Name of the kit currently loading for this player, or empty when none is pending.</td></tr>
-            <tr><td><code>preset/pending</code></td><td>string</td><td>Read</td><td>Name of the sound preset currently loading for this player, or empty when none is pending.</td></tr>
+            <tr><td><code>preset/pending</code></td><td>string</td><td>Read</td><td>Name of the Player Preset currently loading for this player, or empty when none is pending.</td></tr>
           </tbody>
         </table>
         </div>
@@ -760,7 +760,7 @@
             <tr><td><code>limiter/release</code></td><td>float</td><td>Set / read</td><td>Buses, Master</td><td>Limiter release (ms).</td></tr>
             <tr><td><code>lufs</code></td><td>float</td><td>Read</td><td>Buses</td><td>Loudness reading (LUFS).</td></tr>
             <tr><td><code>monoCheck</code></td><td>int 0/1</td><td>Set / read</td><td>Master</td><td>Mono check on or off.</td></tr>
-            <tr><td><code>trim</code></td><td>float</td><td>Set / read</td><td>Master</td><td>Master trim.</td></tr>
+            <tr><td><code>trim</code></td><td>float</td><td>Set / read</td><td>Buses, Master</td><td>Master trim.</td></tr>
             <tr><td><code>limiting</code></td><td>float</td><td>Read</td><td>Master</td><td>Current limiter gain reduction.</td></tr>
             <tr><td><code>lufs/momentary</code></td><td>float</td><td>Read</td><td>Master</td><td>Momentary loudness (LUFS).</td></tr>
             <tr><td><code>lufs/shortterm</code></td><td>float</td><td>Read</td><td>Master</td><td>Short-term loudness (LUFS).</td></tr>
@@ -1021,18 +1021,18 @@
         </table>
         </div>
         <h2 id="osc-presets">Presets, QuickPick and app setups</h2>
-        <p>Sound presets, QuickPick and saved audio/MIDI setups.</p>
+        <p>Player Presets, QuickPick and saved audio/MIDI setups.</p>
         <div class="osc-table-wrap">
         <table class="osc-table">
           <thead><tr><th>Address</th><th>Argument</th><th>Access</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td><code>/drums/presets/player/save</code></td><td>string</td><td>Set / read</td><td>Save a sound preset.</td></tr>
-            <tr><td><code>/drums/presets/player/load</code></td><td>string</td><td>Set / read</td><td>Load a sound preset.</td></tr>
-            <tr><td><code>/drums/presets/player/load/replacemixer</code></td><td>string</td><td>Set / read</td><td>Load a sound preset and replace the mixer settings.</td></tr>
-            <tr><td><code>/drums/presets/player/load/keepmixer</code></td><td>string</td><td>Set / read</td><td>Load a sound preset and keep the current mixer settings.</td></tr>
-            <tr><td><code>/drums/presets/player/generate</code></td><td>&mdash;</td><td>Send</td><td>Generate sound presets in bulk.</td></tr>
+            <tr><td><code>/drums/presets/player/save</code></td><td>string</td><td>Set / read</td><td>Save a Player Preset.</td></tr>
+            <tr><td><code>/drums/presets/player/load</code></td><td>string</td><td>Set / read</td><td>Load a Player Preset.</td></tr>
+            <tr><td><code>/drums/presets/player/load/replacemixer</code></td><td>string</td><td>Set / read</td><td>Load a Player Preset and replace the mixer settings.</td></tr>
+            <tr><td><code>/drums/presets/player/load/keepmixer</code></td><td>string</td><td>Set / read</td><td>Load a Player Preset and keep the current mixer settings.</td></tr>
+            <tr><td><code>/drums/presets/player/generate</code></td><td>&mdash;</td><td>Send</td><td>Generate Player Presets in bulk.</td></tr>
             <tr><td><code>/drums/presets/player/generate/output</code></td><td>string</td><td>Set / read</td><td>Folder for generated presets.</td></tr>
-            <tr><td><code>/drums/presets/player/generate/source</code></td><td>string</td><td>Set / read</td><td>Sound preset whose mixer settings every generated preset takes (empty = the selected player).</td></tr>
+            <tr><td><code>/drums/presets/player/generate/source</code></td><td>string</td><td>Set / read</td><td>Player Preset whose mixer settings every generated preset takes (empty = the selected player).</td></tr>
             <tr><td><code>/drums/presets/player/generate/state</code></td><td>string</td><td>Read</td><td>Result of the last generate run.</td></tr>
             <tr><td><code>/drums/quickpick/beat</code></td><td>int</td><td>Set / read</td><td>Pick QuickPick beat 1-10.</td></tr>
             <tr><td><code>/drums/quickpick/preset</code></td><td>int</td><td>Set / read</td><td>Pick QuickPick preset 1-10.</td></tr>
@@ -1046,7 +1046,7 @@
             <tr><td><code>/drums/appsettings/load</code></td><td>string</td><td>Set / read</td><td>Load a saved app setup.</td></tr>
             <tr><td><code>/drums/appsettings/current</code></td><td>string</td><td>Read</td><td>App setup in use, and whether it has changed.</td></tr>
             <tr><td><code>/drums/quickpick/beat/save</code></td><td>int</td><td>Send</td><td>Save the current beat into QuickPick beat slot 1-10.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/save</code></td><td>int</td><td>Send</td><td>Save the current sound preset into QuickPick preset slot 1-10.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/save</code></td><td>int</td><td>Send</td><td>Save the current Player Preset into QuickPick preset slot 1-10.</td></tr>
             <tr><td><code>/drums/quickpick/beat/restore</code></td><td>int</td><td>Send</td><td>Return QuickPick beat slot 1-10 to its factory beat.</td></tr>
             <tr><td><code>/drums/quickpick/preset/restore</code></td><td>int</td><td>Send</td><td>Return QuickPick preset slot 1-10 to its factory preset.</td></tr>
             <tr><td><code>/drums/quickpick/slots</code></td><td>string</td><td>Read</td><td>What each QuickPick slot holds, factory or yours.</td></tr>
@@ -1079,7 +1079,7 @@
             <tr><td><code>/drums/quickpick/place/factory</code></td><td>int</td><td>Set / read</td><td>Write a QuickPick place (0-99); reads that place’s factory song without loading it.</td></tr>
             <tr><td><code>/drums/quickpick/place</code></td><td>int</td><td>Set / read</td><td>Write a QuickPick place (0-99), or -1 for the one playing; reads its song as stored, and whether live changes have made the playing song differ.</td></tr>
             <tr><td><code>/drums/quickpick/beat/rename</code></td><td>string</td><td>Send</td><td>Rename QuickPick beat button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
-            <tr><td><code>/drums/quickpick/preset/rename</code></td><td>string</td><td>Send</td><td>Rename QuickPick sound preset button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
+            <tr><td><code>/drums/quickpick/preset/rename</code></td><td>string</td><td>Send</td><td>Rename QuickPick Player Preset button 1-10: send "N name"; an empty name brings back the factory name.</td></tr>
             <tr><td><code>/drums/quickpick/notice/undo</code></td><td>int</td><td>Send</td><td>Press Undo on the notice shown after a QuickPick save.</td></tr>
           </tbody>
         </table>
@@ -1101,14 +1101,14 @@
             <tr><td><code>/drums/settings/strikelean</code></td><td>int</td><td>Set / read</td><td>1 = vary each hit, 0 = exact recordings.</td></tr>
             <tr><td><code>/drums/settings/ignorepcwhileplaying</code></td><td>int 0/1</td><td>Set / read</td><td>Ignore Program Change while playing.</td></tr>
             <tr><td><code>/drums/settings/acceptprogramchanges</code></td><td>int 0/1</td><td>Set / read</td><td>Accept Program Changes on or off.</td></tr>
-            <tr><td><code>/drums/settings/playerpresetoverwrite</code></td><td>int 0/1</td><td>Set / read</td><td>Allow saves to replace an existing sound preset.</td></tr>
-            <tr><td><code>/drums/settings/playerpresetrecallsmaster</code></td><td>int 0/1</td><td>Set / read</td><td>Also Load Master Fader, Effects and Trim: 1 = recalling a sound preset also brings back the master it saved, 0 = the master stays as it is.</td></tr>
+            <tr><td><code>/drums/settings/playerpresetoverwrite</code></td><td>int 0/1</td><td>Set / read</td><td>Allow saves to replace an existing Player Preset.</td></tr>
+            <tr><td><code>/drums/settings/playerpresetrecallsmaster</code></td><td>int 0/1</td><td>Set / read</td><td>Also Load Master Fader, Effects and Trim: 1 = recalling a Player Preset also brings back the master it saved, 0 = the master stays as it is.</td></tr>
             <tr><td><code>/drums/partialfills</code></td><td>int</td><td>Set / read</td><td>Automatic lifts on or off.</td></tr>
             <tr><td><code>/drums/partialfills/phrase</code></td><td>int</td><td>Set / read</td><td>Lift phrase length in bars (1-32, default 4).</td></tr>
             <tr><td><code>/drums/partialfills/recipes</code></td><td>string</td><td>Set / read</td><td>Lift recipes: "factory" or a custom list.</td></tr>
             <tr><td><code>/drums/newsong/recall</code></td><td>string</td><td>Set / read</td><td>What a new song recalls for each player: "kit" or "preset".</td></tr>
             <tr><td><code>/drums/newsong/kit</code></td><td>string</td><td>Set / read</td><td>Drum kit a new song starts with, by name.</td></tr>
-            <tr><td><code>/drums/newsong/preset</code></td><td>string</td><td>Set / read</td><td>Sound preset a new song starts with, by name.</td></tr>
+            <tr><td><code>/drums/newsong/preset</code></td><td>string</td><td>Set / read</td><td>Player Preset a new song starts with, by name.</td></tr>
             <tr><td><code>/drums/settings/haptics</code></td><td>int</td><td>Set / read</td><td>Haptic feedback: 1 on, 0 off.</td></tr>
             <tr><td><code>/drums/settings/shakeundoalways</code></td><td>int</td><td>Set / read</td><td>Shake to undo even during playback: 1 on, 0 off.</td></tr>
             <tr><td><code>/drums/settings/bpmreadoutlive</code></td><td>int</td><td>Set / read</td><td>During playback, show the energy-adjusted tempo in the top bar’s BPM readout (1) or the song’s written tempo (0).</td></tr>
@@ -1237,10 +1237,10 @@
             <tr><td><code>/drums/action/presets.mixer_save_as</code></td><td>Presets</td><td>Save Mixer Preset As.</td></tr>
             <tr><td><code>/drums/action/presets.pattern_new</code></td><td>Presets</td><td>New Pattern.</td></tr>
             <tr><td><code>/drums/action/presets.pattern_save_as</code></td><td>Presets</td><td>Save Pattern As.</td></tr>
-            <tr><td><code>/drums/action/presets.player_recalls_master</code></td><td>Presets</td><td>Also Load Master With Sound Presets.</td></tr>
-            <tr><td><code>/drums/action/presets.player_save</code></td><td>Presets</td><td>Save Sound Preset.</td></tr>
-            <tr><td><code>/drums/action/presets.player_save_as</code></td><td>Presets</td><td>Save Sound Preset As.</td></tr>
-            <tr><td><code>/drums/action/presets.player_share</code></td><td>Presets</td><td>Share Sound Preset.</td></tr>
+            <tr><td><code>/drums/action/presets.player_recalls_master</code></td><td>Presets</td><td>Also Load Master With Player Presets.</td></tr>
+            <tr><td><code>/drums/action/presets.player_save</code></td><td>Presets</td><td>Save Player Preset.</td></tr>
+            <tr><td><code>/drums/action/presets.player_save_as</code></td><td>Presets</td><td>Save Player Preset As.</td></tr>
+            <tr><td><code>/drums/action/presets.player_share</code></td><td>Presets</td><td>Share Player Preset.</td></tr>
             <tr><td><code>/drums/action/presets.sounds_save</code></td><td>Presets</td><td>Save Sounds Preset.</td></tr>
             <tr><td><code>/drums/action/presets.sounds_save_as</code></td><td>Presets</td><td>Save Sounds Preset As.</td></tr>
             <tr><td><code>/drums/action/song.block_energy_alert</code></td><td>Song</td><td>Block Energy Alert.</td></tr>
@@ -1493,7 +1493,7 @@
             <tr><td><code>/drums/ui/alert/text</code></td><td>string</td><td>Read</td><td>Alert text.</td></tr>
             <tr><td><code>/drums/ui/alert/title</code></td><td>string</td><td>Read</td><td>Title of the top alert on screen.</td></tr>
             <tr><td><code>/drums/ui/alert/state</code></td><td>string</td><td>Read</td><td>Alert status.</td></tr>
-            <tr><td><code>/drums/ui/presets/player/share</code></td><td>string</td><td>Set / read</td><td>Drive Share for sound presets and the window a shared sound preset opens to.</td></tr>
+            <tr><td><code>/drums/ui/presets/player/share</code></td><td>string</td><td>Set / read</td><td>Drive Share for Player Presets and the window a shared Player Preset opens to.</td></tr>
             <tr><td><code>/drums/ui/settings/newsong/state</code></td><td>string</td><td>Read</td><td>New Song settings as shown.</td></tr>
             <tr><td><code>/drums/ui/settings/newsong/menu</code></td><td>string</td><td>Send</td><td>Open or close a menu in the New Song settings.</td></tr>
             <tr><td><code>/drums/ui/song/conductor/tap</code></td><td>int</td><td>Send</td><td>Tap a time signature change&rsquo;s tag to open its panel (bar number).</td></tr>
@@ -1504,7 +1504,7 @@
             <tr><td><code>/drums/ui/song/rename/cancel</code></td><td>&mdash;</td><td>Send</td><td>Cancel renaming the song (Esc).</td></tr>
             <tr><td><code>/drums/ui/song/readout/hold</code></td><td>&mdash;</td><td>Send</td><td>Hold the tab row&rsquo;s song name to rename it in place.</td></tr>
             <tr><td><code>/drums/ui/quickpick/beat</code></td><td>int</td><td>Send</td><td>Tap beat slot 1-10 on the full QuickPick screen, as a finger does (only while that screen is open).</td></tr>
-            <tr><td><code>/drums/ui/quickpick/preset</code></td><td>int</td><td>Send</td><td>Tap sound preset slot 1-10 on the full QuickPick screen, as a finger does, so the kit shows it is loading before it loads (only while that screen is open).</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset</code></td><td>int</td><td>Send</td><td>Tap Player Preset slot 1-10 on the full QuickPick screen, as a finger does, so the kit shows it is loading before it loads (only while that screen is open).</td></tr>
             <tr><td><code>/drums/ui/quickpick/fullapp</code></td><td>int</td><td>Send</td><td>Press Edit in Full App on the open full QuickPick screen.</td></tr>
             <tr><td><code>/drums/ui/quickpick/fill</code></td><td>int</td><td>Send</td><td>Press the Fill button on the open QuickPick screen, as a tap does: a fill on every player that plays the beat.</td></tr>
             <tr><td><code>/drums/ui/quickpick/fill/solo</code></td><td>int</td><td>Send</td><td>Double-tap the QuickPick Fill button: lock Fill on as a drum solo. A Fill press during the solo ends it.</td></tr>
@@ -1514,19 +1514,19 @@
             <tr><td><code>/drums/ui/menu/press</code></td><td>string</td><td>Send</td><td>Automation: press and release at a point "x,y" (points) in the open menu.</td></tr>
             <tr><td><code>/drums/ui/sync/geom</code></td><td>string</td><td>Read</td><td>Diagnostic: where the sync source tag is drawn, the label it shows and the widths that chose it.</td></tr>
             <tr><td><code>/drums/ui/quickpick/beat/hold</code></td><td>int</td><td>Send</td><td>Press and hold beat slot 1-10 on the full QuickPick screen to open its save and restore menu.</td></tr>
-            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold sound preset slot 1-10 on the full QuickPick screen to open its save and restore menu.</td></tr>
+            <tr><td><code>/drums/ui/quickpick/preset/hold</code></td><td>int</td><td>Send</td><td>Press and hold Player Preset slot 1-10 on the full QuickPick screen to open its save and restore menu.</td></tr>
             <tr><td><code>/drums/ui/quickpick/menu</code></td><td>int</td><td>Set / read</td><td>Open (1) or close (0) QuickPick’s three-dot menu; reads its rows while it is open.</td></tr>
             <tr><td><code>/drums/ui/preferences/store</code></td><td>string</td><td>Send</td><td>Press a button in App Settings’ Store section (purchase, restore or visit); reads the section’s status.</td></tr>
             <tr><td><code>/drums/ui/song/step</code></td><td>int</td><td>Send</td><td>Press the top bar’s song arrow: -1 previous, +1 next (in QuickPick, the previous or next beat).</td></tr>
-            <tr><td><code>/drums/ui/sounds/layer</code></td><td>string</td><td>Set / read</td><td>Sounds tab view: presets (Sound Presets list), kit (Sound Kit page) or element (Drum Element editor).</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/state</code></td><td>string</td><td>Read</td><td>Sound Presets header and tools status.</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/rows</code></td><td>string</td><td>Read</td><td>Sound Presets list rows as drawn.</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/chip</code></td><td>string</td><td>Send</td><td>Tap a Sound Presets filter chip by its label.</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/search</code></td><td>string</td><td>Send</td><td>Type into the Sound Presets search field.</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/letter</code></td><td>string</td><td>Send</td><td>Tap a letter row in the Sound Presets list (section|letter).</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/tap</code></td><td>string</td><td>Send</td><td>Tap a sound preset row by name.</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/hold</code></td><td>string</td><td>Send</td><td>Press and hold a sound preset row by name (Rename and Delete on your own presets).</td></tr>
-            <tr><td><code>/drums/ui/sounds/presets/press</code></td><td>string</td><td>Send</td><td>Press a Sound Presets button: new, save, saveas, edit, unsaved, unsavedsaveas or recallsmaster.</td></tr>
+            <tr><td><code>/drums/ui/sounds/layer</code></td><td>string</td><td>Set / read</td><td>Sounds tab view: presets (Player Presets list), kit (Sound Kit page) or element (Drum Element editor).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/state</code></td><td>string</td><td>Read</td><td>Player Presets header and tools status.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/rows</code></td><td>string</td><td>Read</td><td>Player Presets list rows as drawn.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/chip</code></td><td>string</td><td>Send</td><td>Tap a Player Presets filter chip by its label.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/search</code></td><td>string</td><td>Send</td><td>Type into the Player Presets search field.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/letter</code></td><td>string</td><td>Send</td><td>Tap a letter row in the Player Presets list (section|letter).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/tap</code></td><td>string</td><td>Send</td><td>Tap a Player Preset row by name.</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/hold</code></td><td>string</td><td>Send</td><td>Press and hold a Player Preset row by name (Rename and Delete on your own presets).</td></tr>
+            <tr><td><code>/drums/ui/sounds/presets/press</code></td><td>string</td><td>Send</td><td>Press a Player Presets button: new, save, saveas, edit, unsaved, unsavedsaveas or recallsmaster.</td></tr>
             <tr><td><code>/drums/ui/alert/button</code></td><td>string</td><td>Set / read</td><td>Press a button on the visible alert by its label; reads the alert status.</td></tr>
             <tr><td><code>/drums/ui/alert/restore</code></td><td>int</td><td>Set / read</td><td>Press Restore Purchases on the visible trial or purchase card.</td></tr>
             <tr><td><code>/drums/ui/sounds/element/save</code></td><td>int</td><td>Send</td><td>Press Save Element in the Drum Element editor.</td></tr>
@@ -1573,8 +1573,8 @@
             <tr><td><code>/drums/perf/mixerboard/buildms</code></td><td>float</td><td>Read</td><td>Time taken to build the last staged mixer state (ms).</td></tr>
             <tr><td><code>/drums/perf/mixerboard/revert</code></td><td>int</td><td>Read</td><td>Reverted mixes restored with their kits at a block start since launch.</td></tr>
             <tr><td><code>/drums/perf/mixerboard/revertfallback</code></td><td>int</td><td>Read</td><td>Reverted mixes restored through the fallback path since launch.</td></tr>
-            <tr><td><code>/drums/perf/mixerboard/sound</code></td><td>int</td><td>Read</td><td>Player sound preset mixes applied with their kits at a block start since launch.</td></tr>
-            <tr><td><code>/drums/perf/mixerboard/soundfallback</code></td><td>int</td><td>Read</td><td>Player sound preset mixes applied through the fallback path since launch.</td></tr>
+            <tr><td><code>/drums/perf/mixerboard/sound</code></td><td>int</td><td>Read</td><td>Player Player Preset mixes applied with their kits at a block start since launch.</td></tr>
+            <tr><td><code>/drums/perf/mixerboard/soundfallback</code></td><td>int</td><td>Read</td><td>Player Player Preset mixes applied through the fallback path since launch.</td></tr>
             <tr><td><code>/drums/perf/linekit/nextline</code></td><td>int</td><td>Read</td><td>Kits applied on the bar line following the one their song landed on since launch.</td></tr>
             <tr><td><code>/drums/perf/recall/follow</code></td><td>int</td><td>Read</td><td>Program Changes that landed on their bar line with kits following on the next bar line since launch.</td></tr>
             <tr><td><code>/drums/perf/linestage/switchon</code></td><td>int</td><td>Read</td><td>Players switched on with their patterns and kits on the bar line by a staged song since launch.</td></tr>
@@ -1627,7 +1627,7 @@
             <tr><td><code>/drums/perf/songpick/fallback</code></td><td>int</td><td>Read</td><td>Song picks that fell back to a direct load since launch.</td></tr>
             <tr><td><code>/drums/perf/songpick/online</code></td><td>int</td><td>Read</td><td>Background song picks handed to the recall engine to land on a bar or section boundary since launch.</td></tr>
             <tr><td><code>/drums/perf/songpick/lagms</code></td><td>int</td><td>Read</td><td>Time from arming to landing for the last song pick (milliseconds).</td></tr>
-            <tr><td><code>/drums/perf/tick/kitfollow/parts</code></td><td>string</td><td>Read</td><td>Last and longest message-thread time of each step after a kit or sound preset lands (microseconds), or none with no full-app window.</td></tr>
+            <tr><td><code>/drums/perf/tick/kitfollow/parts</code></td><td>string</td><td>Read</td><td>Last and longest message-thread time of each step after a kit or Player Preset lands (microseconds), or none with no full-app window.</td></tr>
             <tr><td><code>/drums/perf/tick/songrefresh/parts</code></td><td>string</td><td>Read</td><td>Last and longest message-thread time of each step of the editor rebuild after a song lands (microseconds), or none with no full-app window.</td></tr>
             <tr><td><code>/drums/perf/tick/recall/last/us</code></td><td>float</td><td>Read</td><td>Time spent in the most recent recall engine tick (microseconds).</td></tr>
             <tr><td><code>/drums/perf/tick/recall/max/us</code></td><td>float</td><td>Read</td><td>Longest recall engine tick since launch or reset (microseconds).</td></tr>

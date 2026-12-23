@@ -203,10 +203,10 @@
              (newest first), and change the date and the sentence. Keep each entry to one
              short sentence. Use &mdash; for a dash and &rsquo; for an apostrophe. -->
         <ul class="features">
-          <li><strong>Dec 21, 2026</strong> &mdash; Switching from QuickPick to the full app now always opens what QuickPick is playing, even before you tap a new beat or kit, setting aside any earlier kept session instead of reopening it.</li>
-          <li><strong>Dec 21, 2026</strong> &mdash; Loading a song file from the menu or OSC now keeps its own song name when it lands instead of showing Unsaved.</li>
-          <li><strong>Dec 21, 2026</strong> &mdash; The standalone app now keeps its audio engine warm while stopped in the foreground and caches scaled artwork and EQ setup off the audio thread, eliminating cold-start playback spikes after pauses.</li>
-          <li><strong>Dec 21, 2026</strong> &mdash; Song slot loads, MIDI Program Changes and song files now build in the background without blocking playback, follow your Recall Mode on bar boundaries, and let Undo and Redo land a pending pick cleanly.</li>
+          <li><strong>Dec 22, 2026</strong> &mdash; Each player bus now has its own Trim, so every fader rests at 0&nbsp;dB.</li>
+          <li><strong>Dec 22, 2026</strong> &mdash; Every factory Player Preset now comes with a measured Trim, set to the same &minus;26&nbsp;LUFS loudness.</li>
+          <li><strong>Dec 22, 2026</strong> &mdash; The kit-with-mix preset is now called a Player Preset on every screen, in QuickPick and Pro alike.</li>
+          <li><strong>Dec 22, 2026</strong> &mdash; Switching songs and drum kits now lands with less delay.</li>
         </ul>
         <p><a href="larry-seyer-drums-updates.html">See all Larry Seyer Drums updates &rarr;</a></p>
       </div>
@@ -381,11 +381,11 @@
             </figure>
           </div>
           <h3>Sounds</h3>
-          <p class="shot-gallery__intro">Choose a sound preset for each player, edit its drum kit, then tune any drum on its own.</p>
+          <p class="shot-gallery__intro">Choose a Player Preset for each player, edit its drum kit, then tune any drum on its own.</p>
           <div class="shot-grid">
             <figure class="shot" data-shot="sounds">
-              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-sounds.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-sounds.webp" alt="Larry Seyer Drums: Sounds page: player 1&rsquo;s sound presets in a searchable list with filter chips, the current preset ticked"></a>
-              <figcaption>Sounds &mdash; sound presets for each player</figcaption>
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-sounds.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-sounds.webp" alt="Larry Seyer Drums: Sounds page: player 1&rsquo;s Player Presets in a searchable list with filter chips, the current preset ticked"></a>
+              <figcaption>Sounds &mdash; Player Presets for each player</figcaption>
             </figure>
             <figure class="shot" data-shot="drumkit-editor">
               <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-drumkit-editor.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-drumkit-editor.webp" alt="Larry Seyer Drums: The drumkit editor: every drum in the kit as a pad, with striker tabs and a kit picker above"></a>
@@ -400,7 +400,7 @@
               <figcaption>Drum element editor &mdash; tuning, level and envelope</figcaption>
             </figure>
             <figure class="shot" data-shot="overflow-sounds">
-              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-sounds.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-sounds.webp" alt="Larry Seyer Drums: The three-dot menu open on the Sounds page, with the sound preset actions expanded"></a>
+              <a class="shot__link" href="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-sounds.webp"><img class="shot__img" loading="lazy" decoding="async" width="1100" height="1502" src="../../images/projects/larry-seyer-drums-shots/mac-portrait-overflow-sounds.webp" alt="Larry Seyer Drums: The three-dot menu open on the Sounds page, with the Player Preset actions expanded"></a>
               <figcaption>The three-dot menu on Sounds</figcaption>
             </figure>
           </div>
@@ -535,9 +535,9 @@
         <h2>Pricing</h2>
 
         <ul class="features mb-md">
-          <li><strong>Two modes</strong>LSD is one app, two modes. QuickPick: 10 beats &times; 10 sound presets = 100 combinations, with no time limit. On the Mac, you can also play those ten kits from your own MIDI in your DAW.</li>
+          <li><strong>Two modes</strong>LSD is one app, two modes. QuickPick: 10 beats &times; 10 Player Presets = 100 combinations, with no time limit. On the Mac, you can also play those ten kits from your own MIDI in your DAW.</li>
           <li><strong>14-day trial</strong>Full App is a 14-day trial that starts when you first press Full App, not when you install the app. After the trial, QuickPick is still yours.</li>
-          <li><strong>Full Unlock: $199.99</strong>A one-time unlock. The QuickPick patterns stay fixed until Full Unlock, which lets you save your own beats and sound presets.</li>
+          <li><strong>Full Unlock: $199.99</strong>A one-time unlock. The QuickPick patterns stay fixed until Full Unlock, which lets you save your own beats and Player Presets.</li>
           <li><strong>What&rsquo;s inside</strong>The complete Larry Seyer Acoustic Drums library, originally $399, is now inside a full drum production app, with four independent drum players. A new algorithmic reverb replaces the original impulse-response reverb.</li>
           <li><strong>Coming later</strong>DrumKit Packs and <a href="larry-seyer-drums-expansions.html">Future Instrument Expansions</a> come later through the Apple App Stores.</li>
         </ul>
@@ -555,13 +555,13 @@
             <p class="pricing__price">Free <small>forever</small></p>
             <ul class="features">
               <li>QuickPick on Mac, iPhone, and iPad. Windows and Linux versions are planned for later (Linux coming later, licensed separately)</li>
-              <li>10 fixed factory beats and 10 fixed factory sound presets</li>
+              <li>10 fixed factory beats and 10 fixed factory Player Presets</li>
               <li>Each beat is one section pattern from a pattern type, such as Basic Beat Verse</li>
-              <li>Any beat plays with any sound preset &mdash; 100 combinations</li>
-              <li>Sound presets include the drum kit, mixer, reverb, compressor, and EQ settings</li>
-              <li>Remembers your last selected beat and sound preset</li>
+              <li>Any beat plays with any Player Preset &mdash; 100 combinations</li>
+              <li>Player Presets include the drum kit, mixer, reverb, compressor, and EQ settings</li>
+              <li>Remembers your last selected beat and Player Preset</li>
               <li>Factory pattern contents stay fixed until you unlock the full version</li>
-              <li>Portrait: beats on the left, sound presets on the right. Landscape: beats above sound presets</li>
+              <li>Portrait: beats on the left, Player Presets on the right. Landscape: beats above Player Presets</li>
               <li>Transport controls stay visible at the top</li>
               <li>Free to use without a time limit, including after the full-app trial ends</li>
             </ul>
@@ -587,13 +587,13 @@
             <ul class="features">
               <li>Continued access to the full Larry Seyer Drums workflow after the trial</li>
               <li>All four players, each able to play drums &mdash; up to four drummers at once</li>
-              <li>Save your own beats and sound presets into the QuickPick patterns</li>
+              <li>Save your own beats and Player Presets into the QuickPick patterns</li>
               <li>All of the Larry Seyer Acoustic Drum Library drums</li>
               <li>The full synth drum system</li>
               <li>Every drum pattern</li>
               <li>All Seyer FX modules</li>
             </ul>
-            <p class="pricing__note">Full Unlock is $199.99 on the Apple App Stores. The Full Unlock includes every factory pack in the app, with all 161 factory sound presets: 152 acoustic and 9 synth, built on 152 acoustic drum kits. New DrumKit Packs are sold separately and are not part of the 161. DrumKit Packs and Future Instrument Expansions will be available through the Apple App Stores when they are ready. DrumKit Packs unlock in the app; they are not separate downloads.</p>
+            <p class="pricing__note">Full Unlock is $199.99 on the Apple App Stores. The Full Unlock includes every factory pack in the app, with all 161 factory Player Presets: 152 acoustic and 9 synth, built on 152 acoustic drum kits. New DrumKit Packs are sold separately and are not part of the 161. DrumKit Packs and Future Instrument Expansions will be available through the Apple App Stores when they are ready. DrumKit Packs unlock in the app; they are not separate downloads.</p>
           </div>
 
           <!-- DrumKit packs -->
@@ -601,7 +601,7 @@
             <h3>DrumKit Packs</h3>
             <p class="pricing__price">$14.99 <small>/ pack of 10 sounds</small></p>
             <ul class="features">
-              <li>A DrumKit Pack is ten new sound presets. Larry designs each one: a kit from the library, plus its mixer, reverb and effect settings</li>
+              <li>A DrumKit Pack is ten new Player Presets. Larry designs each one: a kit from the library, plus its mixer, reverb and effect settings</li>
               <li>Anyone can buy one &mdash; free QuickPick users and Full Unlock owners alike</li>
               <li>Free users put pack sounds onto the ten QuickPick sound buttons, next to the ten free sounds</li>
               <li>Full Unlock owners buy packs as add-ons at any time</li>
@@ -610,7 +610,7 @@
               <li>Sold only in the app, through the Apple App Stores. Unlocked in the app &mdash; not a separate download, and not sold from this website</li>
               <li>DrumKit Packs are planned. No pack exists yet; new packs will be made one at a time over time</li>
             </ul>
-            <p class="pricing__note">Each DrumKit Pack adds ten new sound presets. New DrumKit Packs are sold separately, to free users and Full Unlock owners alike. They are not part of the 161 factory sound presets included with the Full Unlock.</p>
+            <p class="pricing__note">Each DrumKit Pack adds ten new Player Presets. New DrumKit Packs are sold separately, to free users and Full Unlock owners alike. They are not part of the 161 factory Player Presets included with the Full Unlock.</p>
           </div>
 
           <!-- Future instrument expansions -->
@@ -620,7 +620,7 @@
             <ul class="features">
               <li>Optional expansions that add new instrument types and libraries: Percussion, Shakers, Hands, and a planned full-featured brush kit library with its own complete set of kits</li>
               <li>Available through the Apple App Stores when ready &mdash; not included in the $199.99 Full Unlock</li>
-              <li>Different from DrumKit Packs, which add ten new sound presets to the existing drum players</li>
+              <li>Different from DrumKit Packs, which add ten new Player Presets to the existing drum players</li>
               <li>Percussion, Shakers, and Hands are being recorded now; projected availability currently Summer 2027 (planned, not a hard date). The brush kit library is planned; no release date has been announced</li>
               <li>Pricing not decided &mdash; details will be announced when an expansion is ready</li>
               <li><a href="larry-seyer-drums-expansions.html">Recording progress &amp; availability</a></li>
