@@ -1390,6 +1390,7 @@
         "/drums/ui/importexport/action": "Press the open Export/Import Everything step's action (choose a destination, or Restore).",
         "/drums/ui/importexport/backup": "Open Import Everything's parts step for a backup file (add to, merge or replace).",
         "/drums/ui/menu/tap": "Tap a menu row.",
+        "/drums/ui/menu/star": "Tap the star on a visible menu row to mark it as a favorite.",
         "/drums/ui/menu/tapflash": "Tap a menu row with its highlight.",
         "/drums/ui/menu/flashrow": "Highlighted menu row (-1 when none).",
         "/drums/ui/menu/dismiss": "Close the open menu.",
