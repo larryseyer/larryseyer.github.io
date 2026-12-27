@@ -77,7 +77,7 @@
     <section class="section" id="osc">
       <div class="container">
         <h1>Larry Seyer Drums OSC Reference</h1>
-        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1866 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
+        <p class="mb-md">Larry Seyer Drums has a complete OSC (Open Sound Control) implementation for controlling virtually every aspect of its operation from another app, a control surface, a script or another computer. This page lists all 1869 commands. <a href="larry-seyer-drums.html">Back to Larry Seyer Drums</a>.</p>
 
         <h2 id="osc-connecting">Connecting</h2>
         <ul class="features">
@@ -491,7 +491,8 @@
             <tr><td><code>/drums/song/pool/style/delete</code></td><td>int</td><td>Set / read</td><td>Ask to delete a pool column&rsquo;s style.</td></tr>
             <tr><td><code>/drums/song/pool/styleroots</code></td><td>string</td><td>Read</td><td>Folders styles are read from.</td></tr>
             <tr><td><code>/drums/song/pool/columns</code></td><td>string</td><td>Read</td><td>Pool columns and their styles.</td></tr>
-            <tr><td><code>/drums/song/pool/blankverse</code></td><td>int</td><td>Set / read</td><td>Create a blank pattern set for a pool column.</td></tr>
+            <tr><td><code>/drums/song/pool/newstyle</code></td><td>int</td><td>Set / read</td><td>Press a pool column&rsquo;s + (1-4) to open the New style sheet.</td></tr>
+            <tr><td><code>/drums/song/pool/editpart</code></td><td>string</td><td>Set / read</td><td>Open a part of a pool column&rsquo;s own style in the editor: "column|part" (column 1-4). With no part, open the Edit a Part sheet.</td></tr>
             <tr><td><code>/drums/song/select/multi</code></td><td>string</td><td>Set / read</td><td>Select several blocks.</td></tr>
             <tr><td><code>/drums/song/select/multi/move</code></td><td>string</td><td>Set / read</td><td>Move the selected blocks: "lane:bar".</td></tr>
             <tr><td><code>/drums/song/select/timerange</code></td><td>string</td><td>Read</td><td>Selected time range.</td></tr>
@@ -601,9 +602,11 @@
             <tr><td><code>/drums/song/editor/record/notes</code></td><td>string</td><td>Read</td><td>Every recorded note in the open editor: drum, where it was played, where it is heard, velocity and hi-hat position.</td></tr>
             <tr><td><code>/drums/song/editor/record/layout</code></td><td>string</td><td>Read</td><td>Positions of the open editor&rsquo;s Record controls.</td></tr>
             <tr><td><code>/drums/song/editor/record/panel</code></td><td>int</td><td>Set / read</td><td>Open (1) or shut (0) the recording settings panel under Record&rsquo;s arrow in the open editor.</td></tr>
-            <tr><td><code>/drums/song/editor/donemenu</code></td><td>string</td><td>Read</td><td>The rows of the open editor&rsquo;s Done menu.</td></tr>
-            <tr><td><code>/drums/song/editor/saveaspattern</code></td><td>string</td><td>Set / read</td><td>Save the open editor&rsquo;s pattern, as you hear it, as a new saved pattern with this name; the editor stays open.</td></tr>
-            <tr><td><code>/drums/song/editor/saveasstyle</code></td><td>string</td><td>Set / read</td><td>Save the open editor&rsquo;s pattern as the Verse of a new style with this name and generate its other sections and fills.</td></tr>
+            <tr><td><code>/drums/song/editor/feel/panel</code></td><td>int</td><td>Set / read</td><td>Open (1) or shut (0) the panel under Feel&rsquo;s arrow on a phone held sideways, or under More&rsquo;s arrow on an upright phone, in the open editor.</td></tr>
+            <tr><td><code>/drums/song/editor/savemenu</code></td><td>string</td><td>Read</td><td>The rows of the open editor&rsquo;s Save menu.</td></tr>
+            <tr><td><code>/drums/song/editor/homeline</code></td><td>string</td><td>Read</td><td>The line in the open editor that says where the beat is kept.</td></tr>
+            <tr><td><code>/drums/song/editor/save</code></td><td>string</td><td>Set / read</td><td>Save in the open editor: "save", "saveas", "rename" or "delete". Reads how the last save went.</td></tr>
+            <tr><td><code>/drums/song/editor/savesheet</code></td><td>string</td><td>Set / read</td><td>Use the open save sheet: "style|part" or "new:name|part" chooses and saves, add "|wait" to only choose, "cancel" cancels, "fills" shows the fills.</td></tr>
             <tr><td><code>/drums/song/editor/undo</code></td><td>&mdash;</td><td>Send</td><td>Undo one step in the open Block Editor.</td></tr>
             <tr><td><code>/drums/song/editor/redo</code></td><td>&mdash;</td><td>Send</td><td>Redo one step in the open Block Editor.</td></tr>
             <tr><td><code>/drums/record/arm</code></td><td>string</td><td>Set / read</td><td>Arm MIDI recording on a block ("lane bar count", 0-based), or "off" to end the take; reads back ok or why it was rejected.</td></tr>
@@ -1316,7 +1319,6 @@
             <tr><td><code>/drums/ui/player/preset/menu</code></td><td>int</td><td>Send</td><td>Open a player&rsquo;s preset menu.</td></tr>
             <tr><td><code>/drums/ui/player/soundkit/menu</code></td><td>int</td><td>Send</td><td>Open a player&rsquo;s sound kit menu.</td></tr>
             <tr><td><code>/drums/ui/player/mode/menu</code></td><td>int</td><td>Send</td><td>Open a player&rsquo;s mode picker.</td></tr>
-            <tr><td><code>/drums/ui/player/compact</code></td><td>string</td><td>Set / read</td><td>Compact player view actions.</td></tr>
             <tr><td><code>/drums/ui/preferences</code></td><td>int 0/1</td><td>Set / read</td><td>Close (0) or open (1) App Settings.</td></tr>
             <tr><td><code>/drums/ui/preferences/reveal</code></td><td>string</td><td>Send</td><td>Scroll App Settings to a section.</td></tr>
             <tr><td><code>/drums/ui/preferences/scroll</code></td><td>float</td><td>Set / read</td><td>Scroll App Settings.</td></tr>
@@ -1361,6 +1363,7 @@
             <tr><td><code>/drums/ui/mixer/subtab</code></td><td>string</td><td>Set / read</td><td>Mixer sub-tab: panwid, sends, eq, cmp or level.</td></tr>
             <tr><td><code>/drums/ui/mixer/selection</code></td><td>string</td><td>Read</td><td>Mixer selection.</td></tr>
             <tr><td><code>/drums/ui/mixer/compact</code></td><td>int</td><td>Set / read</td><td>Compact mixer channel view.</td></tr>
+            <tr><td><code>/drums/ui/mixer/form</code></td><td>string</td><td>Set / read</td><td>Show faders or knobs on the Mixer of a phone held sideways, for this run only: "faders" or "knobs". Reads "off" in another layout.</td></tr>
             <tr><td><code>/drums/ui/mixer/player</code></td><td>int</td><td>Set / read</td><td>Player whose strips the mixer shows (1-4).</td></tr>
             <tr><td><code>/drums/ui/mixer/tabs</code></td><td>string</td><td>Read</td><td>Mixer player tabs.</td></tr>
             <tr><td><code>/drums/ui/mixer/gesture</code></td><td>string</td><td>Send</td><td>A mixer click or gesture.</td></tr>
