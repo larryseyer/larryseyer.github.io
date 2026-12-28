@@ -821,7 +821,8 @@
         "/drums/click/output/state": "Status of the chosen output pair.",
         "/drums/click/listen": "Play one bar of the click.",
         "/drums/click/stats": "Clicks played since launch and their levels.",
-        "/drums/song/click": "Press the Songs page click button."
+        "/drums/song/click": "Press the Songs page click button.",
+        "/drums/song/endbutton": "Press the Songs page Song End button (Loop Song or Stop at End)."
       }
     },
     {
